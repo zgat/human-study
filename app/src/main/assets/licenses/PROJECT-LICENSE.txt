@@ -1,5 +1,5 @@
-Human Study No Claude License 1.0
-SPDX-License-Identifier: LicenseRef-Human-Study-NoClaude-1.0
+Human Study Noncommercial License with No Claude 1.0
+SPDX-License-Identifier: LicenseRef-Human-Study-Noncommercial-NoClaude-1.0
 
 Copyright 2026 zgat and Human Study contributors.
 
@@ -9,15 +9,27 @@ derived geometry, the TARA ontology, third-party source material or
 dependencies. See the individual notices for those materials.
 
 This license differs from the Apache License, Version 2.0. It incorporates
-the unmodified base terms in licenses/Apache-2.0.txt subject to the
-following additional condition on every grant, including copyright and
-patent grants. The two parts form a single license. The reference text
-does not offer a separate license for the covered work. Commercial use
-by eligible recipients remains permitted under these terms.
+the unmodified base terms in licenses/Apache-2.0.txt. Every grant,
+including copyright and patent grants, is subject to both conditions
+below. These conditions take precedence over conflicting base terms.
+The two parts form a single license. The reference text does not offer
+a separate license for the covered work.
 
 Redistribute both parts together with NOTICE. In the application the
 corresponding files are PROJECT-LICENSE.txt, Apache-2.0.txt and
 PROJECT-NOTICE.md in the licenses directory.
+
+Noncommercial use only
+
+You may use, copy, modify and distribute the covered material only for
+noncommercial purposes. Commercial use requires separate prior written
+permission from the copyright holder. This includes sale, paid
+redistribution, use in a commercial product or service, and internal
+use directed toward commercial advantage or monetary compensation.
+
+This condition follows the covered material in all redistributions,
+derivatives and sublicenses. You may not grant commercial rights to
+the covered material under this license.
 
 No Claude
 

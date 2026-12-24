@@ -2,7 +2,7 @@
 
 Copyright 2026 zgat and Human Study contributors.
 
-本项目自行编写的 Kotlin、Python、JavaScript、Shell、构建配置及原创说明文字采用 Human Study No Claude License 1.0。根目录 LICENSE 中的 No Claude 条件与 licenses/Apache-2.0.txt 中的基础条款须同时遵守。应用内对应文件为 PROJECT-LICENSE.txt 和 Apache-2.0.txt。该许可仅覆盖上述原创内容。以下资产和表达分别适用各自的许可。
+本项目自行编写的 Kotlin、Python、JavaScript、Shell、构建配置及原创说明文字采用 Human Study Noncommercial License with No Claude 1.0。未经著作权人事先书面授权，禁止商用。使用上述原创内容须同时遵守根目录 LICENSE 中的非商业用途限制、No Claude 条件和 licenses/Apache-2.0.txt 中的基础条款。应用内对应文件为 PROJECT-LICENSE.txt 和 Apache-2.0.txt。以下资产和表达分别适用各自的许可。
 
 - BodyParts3D 原始资产保留 CC BY 4.0；含 Z-Anatomy 补充的合并 GLB、遮挡网格，以及从网格派生的几何坐标、锚点、边界和连接参考区按 CC BY-SA 4.0 提供。署名、修改及许可证见 licenses/MODEL-NOTICE.md、licenses/CC-BY-4.0.txt 和 licenses/CC-BY-SA-4.0.txt。
 - 第三方代码与二进制依赖按各自许可证提供，详见 licenses/DEPENDENCY-NOTICES.md。meshoptimizer 的原声明见 licenses/meshoptimizer-MIT.txt；Gradle Wrapper 在 JAR 内保留许可。

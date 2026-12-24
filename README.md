@@ -113,7 +113,9 @@ python3 tools/device.py -- install -r 下载目录/human-study-0.5.9-arm64.apk
 
 ## 1.6 使用许可
 
-原创代码、工具、构建配置与说明文字采用 [Human Study No Claude License 1.0](LICENSE)。使用时须同时遵守 No Claude 条件和[基础条款](licenses/Apache-2.0.txt)。Anthropic、其关联方及代表其行事的主体不获授权。其他符合条件的使用者可在许可范围内商用原创代码，并可自行选择工具。旧版本已授予的权利不受影响。
+**未经著作权人事先书面授权，禁止商用。** [项目许可](LICENSE)仅允许出于非商业目的使用、修改和分发原创代码、工具、构建配置及说明文字。销售、收费分发、集成到商业产品或服务，以及以获取商业利益为目的的内部使用均须另行取得授权。
+
+No Claude 条款不向 Anthropic、其关联方及条款列明的其他主体授权。独立用户在许可范围内可自行选择工具。分发时须附上完整项目许可、[基础条款](licenses/Apache-2.0.txt)和 [NOTICE](NOTICE)。上述两项限制继续适用于衍生版本中的项目原创内容。旧版本已授予的权利不受影响。
 
 模型及网格派生坐标保留 CC BY-SA 4.0 等来源许可。第三方依赖各自保留许可。TARA 正式发布本体及原文字段保留 **CC BY-NC-ND 4.0**，仅限非商业使用，禁止分发演绎材料。代码许可不授予标准定位表达及其他引用资料的再许可权。详见 [NOTICE](NOTICE)、[TARA 来源说明](licenses/TARA-NOTICE.md) 和 [模型来源](licenses/MODEL-NOTICE.md)。
 
