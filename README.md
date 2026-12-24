@@ -111,8 +111,10 @@ python3 tools/device.py -- install -r 下载目录/human-study-0.5.9-arm64.apk
 
 验证条件、通过项目和未完成范围见 [验收报告](docs/验收报告.md)。[0.5.9 Release](https://github.com/zgat/human-study/releases/tag/v0.5.9) 提供可安装 APK、包含模型的源码包及 SHA256SUMS。
 
-## 1.6 开源许可
+## 1.6 使用许可
 
-自行编写的应用代码与工具采用 [Apache-2.0](LICENSE)。模型及网格派生坐标保留 CC BY-SA 4.0 等来源许可；第三方依赖各自保留许可。TARA 正式发布本体及其原文字段保留 **CC BY-NC-ND 4.0**，包含非商业和禁止分发演绎材料的条件，不按代码许可再授权。标准定位表达与其他引用资料也不因代码开源而获得 Apache 再许可，详见 [NOTICE](NOTICE)、[TARA 来源说明](licenses/TARA-NOTICE.md) 和 [模型来源](licenses/MODEL-NOTICE.md)。
+原创代码、工具、构建配置与说明文字采用 [Human Study No Claude License 1.0](LICENSE)。使用时须同时遵守 No Claude 条件和[基础条款](licenses/Apache-2.0.txt)。Anthropic、其关联方及代表其行事的主体不获授权。其他符合条件的使用者可在许可范围内商用原创代码，并可自行选择工具。旧版本已授予的权利不受影响。
+
+模型及网格派生坐标保留 CC BY-SA 4.0 等来源许可。第三方依赖各自保留许可。TARA 正式发布本体及原文字段保留 **CC BY-NC-ND 4.0**，仅限非商业使用，禁止分发演绎材料。代码许可不授予标准定位表达及其他引用资料的再许可权。详见 [NOTICE](NOTICE)、[TARA 来源说明](licenses/TARA-NOTICE.md) 和 [模型来源](licenses/MODEL-NOTICE.md)。
 
 本仓库包含可直接构建的两档 GLB、中文内容、材质与固定 Filament AAR；常规构建无需下载原模型或标准资料。完整资产重建方法见 [模型构建](tools/assets/README.md) 与 [内容构建](tools/content/README.md)。测试方法见 [设备验证](tools/qa/README.md)。

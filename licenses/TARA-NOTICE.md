@@ -57,7 +57,7 @@ TARA（Topological Atlas and Repository for Acupoint Research）是 NIH/NCCIH �
 
 ## 1.4 许可及再利用边界
 
-随附本体第 44 行的原始声明为：`dcterms:license "https://creativecommons.org/licenses/by-nc-nd/4.0/" ;`。TARA 原文按该声明保留 **Creative Commons Attribution-NonCommercial-NoDerivatives 4.0 International（CC BY-NC-ND 4.0）**，不按本项目应用代码的 Apache-2.0 或模型的 CC BY-SA 4.0 再许可。许可概要：https://creativecommons.org/licenses/by-nc-nd/4.0/；完整英文条款：https://creativecommons.org/licenses/by-nc-nd/4.0/legalcode.en 。离线原文见同目录 `CC-BY-NC-ND-4.0.txt`，原始获取地址为 https://creativecommons.org/licenses/by-nc-nd/4.0/legalcode.txt ，字节数 19127，SHA-256 为 `38762e3777f4ec00a6f769062a7c3f704fb78ce08303ecff88558da4c49cf9ea`。
+随附本体第 44 行的原始声明为：`dcterms:license "https://creativecommons.org/licenses/by-nc-nd/4.0/" ;`。TARA 原文按该声明保留 **Creative Commons Attribution-NonCommercial-NoDerivatives 4.0 International（CC BY-NC-ND 4.0）**，不按项目代码许可或模型的 CC BY-SA 4.0 再许可。许可概要：https://creativecommons.org/licenses/by-nc-nd/4.0/；完整英文条款：https://creativecommons.org/licenses/by-nc-nd/4.0/legalcode.en 。离线原文见同目录 `CC-BY-NC-ND-4.0.txt`，原始获取地址为 https://creativecommons.org/licenses/by-nc-nd/4.0/legalcode.txt ，字节数 19127，SHA-256 为 `38762e3777f4ec00a6f769062a7c3f704fb78ce08303ecff88558da4c49cf9ea`。
 
 保留该发布本体的许可声明不表示第三方原文的权利已全部核清，也不产生更宽泛的再许可。
 

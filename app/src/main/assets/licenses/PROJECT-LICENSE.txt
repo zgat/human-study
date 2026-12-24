@@ -1,0 +1,61 @@
+Human Study No Claude License 1.0
+SPDX-License-Identifier: LicenseRef-Human-Study-NoClaude-1.0
+
+Copyright 2026 zgat and Human Study contributors.
+
+This license applies only to the original software, build configuration,
+tools and documentation identified in NOTICE. It does not cover models,
+derived geometry, the TARA ontology, third-party source material or
+dependencies. See the individual notices for those materials.
+
+This license differs from the Apache License, Version 2.0. It incorporates
+the unmodified base terms in licenses/Apache-2.0.txt subject to the
+following additional condition on every grant, including copyright and
+patent grants. The two parts form a single license. The reference text
+does not offer a separate license for the covered work. Commercial use
+by eligible recipients remains permitted under these terms.
+
+Redistribute both parts together with NOTICE. In the application the
+corresponding files are PROJECT-LICENSE.txt, Apache-2.0.txt and
+PROJECT-NOTICE.md in the licenses directory.
+
+No Claude
+
+Every grant in this license is conditional on this section. No rights
+are granted to Anthropic, PBC, its successors or assigns, or entities
+controlling, controlled by, or under common control with any of them.
+Control means the power to direct management or policies, or ownership
+of more than half of the voting rights.
+
+This exclusion also covers people and organizations acting on their
+behalf or at their direction, and systems they own, operate or control
+when acting for their benefit. These include Claude, Claude Code,
+ClaudeBot, Claude-Web, Claude-User, Claude-SearchBot, anthropic-ai and
+successor systems. All of the above are excluded parties.
+
+The rights holder reserves all rights against excluded parties for any
+purpose, including crawling, indexing, text and data mining, training,
+fine-tuning, distillation, evaluation and synthetic data generation.
+This is an express reservation under Article 4(3) of Directive (EU)
+2019/790 and equivalent laws where applicable.
+
+You may not grant rights or knowingly supply the covered material or
+derivatives, including derived datasets and model weights, to an excluded
+party. Public hosting alone is permitted. Independent users may choose
+their own tools for uses otherwise permitted by this license. Doing so
+gives excluded parties no right to retain, train on or otherwise reuse
+the material.
+
+Keep this license and the copyright notices with redistributed copies
+and derivatives. This exclusion must follow the covered material in
+all distributions and sublicenses. A breach of this section terminates
+the violator's rights without affecting compliant recipients. An eligible
+recipient who remedies an inadvertent breach within 30 days of written
+notice regains those rights.
+
+Scope
+
+These terms do not change third-party licenses, rights previously
+granted under earlier licenses, or uses allowed by law without permission.
+If any provision is unenforceable, the others remain in effect to the
+extent permitted by law.
