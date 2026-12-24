@@ -52,19 +52,20 @@ class SourceSkinTest(unittest.TestCase):
             sign = 1 if side == 'left' else -1
             self.assertTrue(np.all(sign * path[:, 0] < sign * evidence['upperArmMedialReferenceXMetres']))
 
-    def test_evidence_does_not_claim_fourth_interspace_or_midaxillary_calibration(self):
+    def test_both_points_inside_local_interspace_without_claiming_clinical_calibration(self):
         for side, (_, evidence) in self.references.items():
-            self.assertFalse(evidence['basePositionChanged'])
+            self.assertTrue(evidence['basePositionChanged'])
             self.assertFalse(evidence['baseHeightAndMidaxillaryLineVerified'])
-            self.assertFalse(evidence['fourthInterspaceHeightCorrected'])
+            self.assertTrue(evidence['fourthInterspaceHeightCorrected'])
             self.assertIn('provisional', evidence['reviewStatus'])
-            self.assertIn('没有校正第四肋间高度', evidence['limitationZh'])
+            self.assertIn('仍待专业审校', evidence['limitationZh'])
             reference = evidence['fourthInterspaceGeometryReference']
             self.assertGreater(reference['fourthRibLowerSectionPointMetres'][1],
                                reference['fifthRibUpperSectionPointMetres'][1])
-            # The existing point is substantially below the model's local
-            # lateral fourth-interspace reference. Preserve that known limit.
-            self.assertLess(reference['baseYMinusReferenceMetres'], -.020)
+            self.assertEqual(len(evidence['localSectionsMetres']), 2)
+            for section in evidence['localSectionsMetres']:
+                self.assertLess(section['lowerY'], evidence['basePositionMetres'][1])
+                self.assertGreater(section['upperY'], evidence['basePositionMetres'][1])
             self.assertIn(generator.find(f'{side} fourth rib'), evidence['sourceStructureIds'])
             self.assertIn(generator.find(f'{side} fifth rib'), evidence['sourceStructureIds'])
 
@@ -113,7 +114,7 @@ class SourceSkinTest(unittest.TestCase):
                                                anchor['position'], atol=1e-7, rtol=0)
                     self.assertAlmostEqual(np.linalg.norm(anchor['normal']), 1., places=6)
                     self.assertEqual(anchor['sourceMeshDistanceMetres'], 0.)
-                    self.assertFalse(anchor['placementEvidence']['fourthInterspaceHeightCorrected'])
+                    self.assertTrue(anchor['placementEvidence']['fourthInterspaceHeightCorrected'])
             self.assertEqual(changed_positions, ['gb23-left-1', 'gb23-right-1'])
             self.assertEqual((content / 'landmarks.json').read_bytes(), landmark_bytes)
             self.assertEqual(after['counts']['medicallyReviewedInstances'], 0)

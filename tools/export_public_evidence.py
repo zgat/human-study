@@ -18,11 +18,12 @@ import xml.etree.ElementTree as ET
 ROOT = Path(__file__).resolve().parents[1]
 PUBLIC_MANIFESTS = (
     "content-anchor-audit.json", "content-artifacts.json", "content-functions.json",
-    "content-sources.json", "content-validation.json", "cutaway-material.json",
+    "content-sources.json", "content-validation.json", "cutaway-material.json", "eye-material.json",
     "fascia-content.json", "meridian-palette.json", "model-build.json",
     "model-connective-supplement.json", "model-fascia-expansion.json", "model-landmarks.json", "model-muscle-content.json",
     "model-muscle-fix.json", "model-muscle-simplification.json", "model-muscle-topology.json",
     "model-skin-occlusion.json", "model-supplement.json", "model-taxonomy.json",
+    "model-registration.json", "model-tissue-occlusion.json",
     "model-trapezius-fix.json", "model-validation.json", "route-rendering.json",
 )
 GENERATED_FILES = {"test-summary.json", "build-evidence.json", "delivery-evidence.json"}

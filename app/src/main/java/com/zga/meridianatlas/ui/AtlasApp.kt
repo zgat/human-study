@@ -191,7 +191,7 @@ private fun AtlasWorkspace(state: AtlasUiState, model: AtlasViewModel) {
         model.layer { it.copy(fasciaChains = true, details = true,
             enabledFascialConnections = it.enabledFascialConnections + connection.id) }
         selectedFascialTarget = target.id
-        viewer.focusOn(target.position, .4f, target.normal)
+        viewer.focusOn(target.position, .4f, connection.annotationSide ?: target.normal)
         panel = null
     }
     fun focusPoint(target: Acupoint, instanceIndex: Int = 0) = model.visibilityTransaction {
@@ -210,10 +210,16 @@ private fun AtlasWorkspace(state: AtlasUiState, model: AtlasViewModel) {
                 }.map { it.id }.toSet()
                 model.layer { layer -> layer.copy(skin = false, muscle = true, organ = true, bone = true, cutawaySide = CutawaySide.NONE,
                     isolateId = null, focusIds = localIds, hiddenIds = layer.hiddenIds - localIds) }
+            } else if (anchor.surfaceId == "FJ2811" && (!state.layer.skin ||
+                    state.layer.cutawaySide.sign * position.x > 0 || anchor.surfaceId in state.layer.hiddenIds)) {
+                // Temporarily restore the pinna when the selected half is cut away.
+                model.layer { it.copy(skin = true, cutawaySide = CutawaySide.NONE,
+                    focusIds = emptySet(), hiddenIds = it.hiddenIds - setOf("FJ2810", "FJ2811")) }
             } else if (state.layer.focusIds.isNotEmpty()) {
                 model.layer { it.copy(focusIds = emptySet()) }
             }
-            viewer.focusOn(position, if (anchor.viewId in setOf("oral", "nasal")) .13f else .36f, anchor.normal)
+            val internal = anchor.viewId == "oral" || anchor.viewId == "nasal"
+            viewer.focusOn(position, if (internal) .13f else .36f, anchor.normal, surfacePoint = !internal)
         }
     }
     DisposableEffect(viewer, lifecycleOwner) {

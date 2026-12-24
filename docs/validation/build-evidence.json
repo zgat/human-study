@@ -1,5 +1,5 @@
 {
-  "applicationVersion": "0.5.9",
+  "applicationVersion": "0.5.11",
   "versions": {
     "gradle": "8.14.3",
     "agp": "8.13.2",
@@ -9,14 +9,12 @@
     "sdkPackage": "platforms;android-37.0",
     "minSdk": 29,
     "targetSdk": 36,
-    "buildTools": "35.0.0"
+    "verificationBuildTools": "37.0.0"
   },
   "commands": [
-    "./tools/build.sh :app:testDebugUnitTest :app:assembleDebug :app:assembleDebugAndroidTest",
-    "./tools/build.sh :app:assembleRelease",
-    "./tools/build.sh :app:lint",
-    "python3 tools/verify_delivery.py outputs/human-study-0.5.9-arm64.apk",
-    "./tools/build.sh :app:assembleDebugAndroidTest"
+    "python3 tools/assets/build_cutaway_material.py --material eye",
+    "bash tools/build.sh --offline --max-workers=4 --no-parallel -Pkapt.incremental.apt=false :app:testDebugUnitTest :app:assembleDebugAndroidTest :app:assembleRelease --continue --stacktrace",
+    "python3 tools/verify_delivery.py outputs/human-study-0.5.11-arm64.apk"
   ],
   "releaseParameters": {
     "variant": "release",
@@ -25,13 +23,14 @@
     ],
     "r8": true,
     "shrinkResources": true,
-    "signing": "local-debug-test-key"
+    "signing": "local-debug-test-key",
+    "buildDirectoryOverride": true
   },
   "inputFiles": [
     {
       "path": "app/build.gradle.kts",
-      "bytes": 2648,
-      "sha256": "b3fa348b91f3bdddb1d77f53e3f9841d3fb819122b2066bf53d258c9a5563ec5"
+      "bytes": 2649,
+      "sha256": "c2b2dd6b252dada9b21fa64aec54fdc5f05df79e03ec7f22198d02d4032f57e7"
     },
     {
       "path": "app/libs/filament-v1.78.0-android.aar",
@@ -100,8 +99,8 @@
     },
     {
       "path": "app/src/androidTest/java/com/zga/meridianatlas/HalfBodyFaceDeviceTest.kt",
-      "bytes": 20282,
-      "sha256": "a52e8372afd8a692bb4e4198d41ad19741fff074c4572e14506355147c60d75e"
+      "bytes": 22099,
+      "sha256": "127498f3c2d2ec5a974513daada486524625e5892b44cf56d01262665e0936a2"
     },
     {
       "path": "app/src/androidTest/java/com/zga/meridianatlas/LabelContinuityDeviceTest.kt",
@@ -160,18 +159,18 @@
     },
     {
       "path": "app/src/main/assets/anatomy.json",
-      "bytes": 2136568,
-      "sha256": "9cf2b598b0e4cd61ed3f2f8092bcc65f7cd471d02f37b9f50307e45ba52ab93b"
+      "bytes": 2145357,
+      "sha256": "aa40b400792a59eeb17086c7e786c6bb8ffe7b68926654cb11fffb8dec1e15ab"
     },
     {
       "path": "app/src/main/assets/content/acupoints.json",
-      "bytes": 1966476,
-      "sha256": "ce6b3a9d157fbb40d826b74eedc8c6f5d6eae88f121c85ec3c1189829ece576d"
+      "bytes": 2003241,
+      "sha256": "c6e5c27d4474f195868969ec60e00c1f17951e8b7102cdb54738483c9ee78925"
     },
     {
       "path": "app/src/main/assets/content/fascia.json",
-      "bytes": 1970286,
-      "sha256": "fad1312eae8ddb0cf0f7ecb0a53248703510b7f17cc34ede9ed966fefd88328e"
+      "bytes": 1975400,
+      "sha256": "fb5ce8a19b93330fefee34737dfbb92116dbf6ce3da2fcae7cc8c1131aa8d635"
     },
     {
       "path": "app/src/main/assets/content/landmarks.json",
@@ -180,8 +179,8 @@
     },
     {
       "path": "app/src/main/assets/content/meridians.json",
-      "bytes": 183811,
-      "sha256": "9e1a589bda74113cfc0c0c875a9446eae7155f3509b388cb0d9cd6523010df3d"
+      "bytes": 185937,
+      "sha256": "c4ef515cebdd465880753afdf0b2cd86684e79d09daf987b052484ea818d937a"
     },
     {
       "path": "app/src/main/assets/content/organ-landmarks.json",
@@ -192,6 +191,11 @@
       "path": "app/src/main/assets/content/sources.json",
       "bytes": 35142,
       "sha256": "690417de6b1e760a0615ee76fb105d158dbdf005975a99347f1c2c142fa02a2a"
+    },
+    {
+      "path": "app/src/main/assets/licenses/Apache-2.0.txt",
+      "bytes": 11358,
+      "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
     },
     {
       "path": "app/src/main/assets/licenses/CC-BY-4.0.txt",
@@ -220,23 +224,23 @@
     },
     {
       "path": "app/src/main/assets/licenses/MODEL-NOTICE.md",
-      "bytes": 3556,
-      "sha256": "e4ba37f2e99e55591bd621bc84660c8e09220c3d3a632605ac412f9448e4ecfd"
+      "bytes": 3625,
+      "sha256": "c353be0b9c31cbba129882020fc74894109e13a00332e44ec090b263c658bf21"
     },
     {
-      "path": "app/src/main/assets/licenses/PROJECT-Apache-2.0.txt",
-      "bytes": 11358,
-      "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
+      "path": "app/src/main/assets/licenses/PROJECT-LICENSE.txt",
+      "bytes": 3565,
+      "sha256": "138ed68fb8720b6e588d061ffb29d0bc3d6a8085dbe344a2f772ed3d3e781596"
     },
     {
       "path": "app/src/main/assets/licenses/PROJECT-NOTICE.md",
-      "bytes": 2156,
-      "sha256": "06c4571d6dc20fd3e83852377da800d9191bef6be3c89b26516ddbadb89da451"
+      "bytes": 2426,
+      "sha256": "237c5de946e66cdf871ec01ef220d5b376c63b5b4332a81500a55e4b5f16e43d"
     },
     {
       "path": "app/src/main/assets/licenses/TARA-NOTICE.md",
-      "bytes": 7915,
-      "sha256": "ec87ef063bd1fe74915634720b8c12a7e542161f09e60359c84d5aafb818b963"
+      "bytes": 7897,
+      "sha256": "086f1ae3104c5ebc5f40f1ff8f296c574bbcf0aa9901affe4aa5012c8c10a984"
     },
     {
       "path": "app/src/main/assets/licenses/Z-Anatomy-upstream.txt",
@@ -254,19 +258,29 @@
       "sha256": "5b5bed871f55c1256e6a556cabc9ac05181bcc29aebfdee830f54b3a8a582543"
     },
     {
+      "path": "app/src/main/assets/materials/eye.filamat",
+      "bytes": 17851,
+      "sha256": "7dd2be6448352a2a8921e8391715f7365f6350079342e7fc3d261f2957a9621e"
+    },
+    {
       "path": "app/src/main/assets/models/body-low.glb",
-      "bytes": 51370856,
-      "sha256": "732db523e4fc217f575c944b7ca1dcfd169231d01aa4b128f7c992428bea1042"
+      "bytes": 51370900,
+      "sha256": "6448babd3a0cdbb074e8b39223e02595555384ed03de4f936268a5e1c452a141"
     },
     {
       "path": "app/src/main/assets/models/body-standard.glb",
-      "bytes": 63196840,
-      "sha256": "a9db567003aefceae40bab4930dfc709b95031025fad59a8018465b2dbb8b0ba"
+      "bytes": 63196884,
+      "sha256": "79ba3b1b6352abb4abba67e116eead3afcf0d37d5cd94bca830cd5390ebe6822"
     },
     {
       "path": "app/src/main/assets/models/skin-occlusion.bin",
       "bytes": 1800008,
       "sha256": "69d81671883717189708d2609aac4eb180d6c0ab17c535d83941c7fb640f80a4"
+    },
+    {
+      "path": "app/src/main/assets/models/tissue-occlusion.bin",
+      "bytes": 6990338,
+      "sha256": "9c4dc1d43fb4e0e15eb93b4dfb802735a999c4c3e93d6540149b843238ccc48b"
     },
     {
       "path": "app/src/main/assets/third_party/tara/acupoints-1.7.2.ttl",
@@ -300,13 +314,13 @@
     },
     {
       "path": "app/src/main/java/com/zga/meridianatlas/model/AtlasModels.kt",
-      "bytes": 3955,
-      "sha256": "3f37e77282fe19e913f766a2c6759400819ea6ebce8610c80d9500d4c42d762c"
+      "bytes": 3983,
+      "sha256": "d984cefb369133f287d30bdcb412e04ffa31ec7eb07e24f7212a1dc9726137a5"
     },
     {
       "path": "app/src/main/java/com/zga/meridianatlas/model/CutawayPolicy.kt",
-      "bytes": 2098,
-      "sha256": "a2189e95b9c5236427cbdd789805ccd9f494fdf79f361630ccc55a9289557dd6"
+      "bytes": 2122,
+      "sha256": "c007f241697ec427b90cb2e899e953711b620cc2e384d446e100cc193eb35f50"
     },
     {
       "path": "app/src/main/java/com/zga/meridianatlas/model/FascialModels.kt",
@@ -345,8 +359,8 @@
     },
     {
       "path": "app/src/main/java/com/zga/meridianatlas/ui/AtlasApp.kt",
-      "bytes": 56105,
-      "sha256": "2b6608455cbb2527d26fda014dd83f80d8dd4bec7551b75cfbad8d8c65148fe9"
+      "bytes": 56667,
+      "sha256": "d6ad7a434d04614d0a65cf0831faa65404f54ac3415dc643fb49cea23108cb64"
     },
     {
       "path": "app/src/main/java/com/zga/meridianatlas/ui/AtlasCatalogue.kt",
@@ -370,8 +384,8 @@
     },
     {
       "path": "app/src/main/java/com/zga/meridianatlas/ui/FasciaOverlay.kt",
-      "bytes": 9494,
-      "sha256": "5320d15485156724601575970cdb7df9d6825e8fe5969ee19bd5c4760c94782a"
+      "bytes": 10128,
+      "sha256": "54c00933e13dbe1e8aa55d19de1df17c8e6f0cc28e42942ff7e224463d91e2b9"
     },
     {
       "path": "app/src/main/java/com/zga/meridianatlas/ui/FasciaPanel.kt",
@@ -410,13 +424,13 @@
     },
     {
       "path": "app/src/main/java/com/zga/meridianatlas/viewer/AnatomyAppearance.kt",
-      "bytes": 1816,
-      "sha256": "795fa0814a951018e2c85b636fd3c196356a95dbea793a5eadb2222dcb107eb7"
+      "bytes": 2606,
+      "sha256": "b3fbb595c35f7cd263fc188c427d2be199172665dff859916de0991d87311188"
     },
     {
       "path": "app/src/main/java/com/zga/meridianatlas/viewer/AnatomySurfaceView.kt",
-      "bytes": 47548,
-      "sha256": "714987d824d44fc4484cd7627c38620a219a0a38638d47eb0b078e17e93a8bf2"
+      "bytes": 49791,
+      "sha256": "daa54b31c9154aaab21192e7ae3542d51ce62767823dc1cad098116bb2168f58"
     },
     {
       "path": "app/src/main/java/com/zga/meridianatlas/viewer/CameraMotion.kt",
@@ -439,14 +453,24 @@
       "sha256": "225d97da91bf749b7cca42729187acd606fcd8587b8687a72526bdda22e3141b"
     },
     {
+      "path": "app/src/main/java/com/zga/meridianatlas/viewer/SurfaceFocus.kt",
+      "bytes": 2308,
+      "sha256": "4ec8a0c4f4e375f18390b26d9723414f8bf36cec8379b72c0a0eafc327a19917"
+    },
+    {
       "path": "app/src/main/java/com/zga/meridianatlas/viewer/SurfaceRoutes.kt",
       "bytes": 2605,
       "sha256": "58964d68308d3022627ba26da3290ed2d8e6af8dd903edbb73de7267d73f0707"
     },
     {
+      "path": "app/src/main/java/com/zga/meridianatlas/viewer/TissueOcclusion.kt",
+      "bytes": 2602,
+      "sha256": "8d5c4028bcfe536dc67ae00ad164c736cdb6db42f2056d57fd39af71648a2e18"
+    },
+    {
       "path": "app/src/main/java/com/zga/meridianatlas/viewer/ViewerMath.kt",
-      "bytes": 3801,
-      "sha256": "78783aba87c803259fb2b5b3f50991d5b029085578cd7af398f10fd1ac24fe74"
+      "bytes": 3901,
+      "sha256": "db9cabe4a63c3971d1b52630cdf404ee58cedcf2b2539bffd2255372ca2ddaab"
     },
     {
       "path": "app/src/main/res/drawable/ic_atlas_foreground.xml",
@@ -510,8 +534,8 @@
     },
     {
       "path": "app/src/test/java/com/zga/meridianatlas/VisibilityPolicyTest.kt",
-      "bytes": 11780,
-      "sha256": "66b46edf3b9543b6937595aff1d9fb4f150bfb120fbe2c0efffbc28b354e8669"
+      "bytes": 11796,
+      "sha256": "e2537cd2669d5343f59c58bbc6c73dd258684aebb5f25c67188327dbbc450ab9"
     },
     {
       "path": "app/src/test/java/com/zga/meridianatlas/ui/DoubleBackExitStateTest.kt",
@@ -540,8 +564,8 @@
     },
     {
       "path": "app/src/test/java/com/zga/meridianatlas/viewer/AnatomyAppearanceTest.kt",
-      "bytes": 1782,
-      "sha256": "f87cca2166499483e7254f0e59d354edb2237b875339efd76ff961671e42826a"
+      "bytes": 2794,
+      "sha256": "6efcee603f0f21017c5067c526eb18f2c6f5ccdedb33da84dfec57613e710cb4"
     },
     {
       "path": "app/src/test/java/com/zga/meridianatlas/viewer/CameraMotionTest.kt",
@@ -559,6 +583,11 @@
       "sha256": "9b32c6d0e058be6e4a0cb1dbe051dba4ad49523f208795160de36205d8d79a4a"
     },
     {
+      "path": "app/src/test/java/com/zga/meridianatlas/viewer/SurfaceFocusTest.kt",
+      "bytes": 2189,
+      "sha256": "c925b1fa298e4853e389f76c6dd761142bfb88dc234c49c2bd012d298492e2af"
+    },
+    {
       "path": "app/src/test/java/com/zga/meridianatlas/viewer/SurfaceRouteAssetTest.kt",
       "bytes": 6003,
       "sha256": "51ccdd395daec60b7fabca8b61ae25f69a5a5474e4fb4c93ead4ab404b2303fa"
@@ -567,6 +596,11 @@
       "path": "app/src/test/java/com/zga/meridianatlas/viewer/SurfaceRoutesTest.kt",
       "bytes": 1852,
       "sha256": "8c0068f4000cc6914cf437d93f45d34edf0da7b11eda419f7f6430978ed80700"
+    },
+    {
+      "path": "app/src/test/java/com/zga/meridianatlas/viewer/TissueOcclusionTest.kt",
+      "bytes": 1902,
+      "sha256": "57ff70ee0c1e515683c6c89129a56a77247dfe4a9516439b9059bb3f78c2a4c8"
     },
     {
       "path": "app/src/test/java/com/zga/meridianatlas/viewer/ViewerMathTest.kt",
@@ -579,6 +613,11 @@
       "sha256": "b688c4266d77c22b568a43f0529ab1b023b01765a426d113ae688a2cb13200b7"
     },
     {
+      "path": "gradle/wrapper/gradle-wrapper.jar",
+      "bytes": 43764,
+      "sha256": "7d3a4ac4de1c32b59bc6a4eb8ecb8e612ccd0cf1ae1e99f66902da64df296172"
+    },
+    {
       "path": "gradle/wrapper/gradle-wrapper.properties",
       "bytes": 253,
       "sha256": "b3f0251c0bc35050e7e8e9d3b0a9e0c43d5b0001b784c63a2d8863d7a59fcf04"
@@ -589,15 +628,40 @@
       "sha256": "6120cd7184e920474c98fafa5b5ff100c0db528054bd4cb3651d90edc16afe8d"
     },
     {
+      "path": "gradlew",
+      "bytes": 8755,
+      "sha256": "fb49f8cb2e5b1d83fba3dcc2c0dd0934c5655cbaf8bd1510ada7cc02692095ca"
+    },
+    {
       "path": "settings.gradle.kts",
       "bytes": 279,
       "sha256": "3883e45745b9d40a1f068aa3c19caa6dfce1de6af3fbc59cf1ad9ba5a7797bea"
+    },
+    {
+      "path": "tools/assets/build_cutaway_material.py",
+      "bytes": 3575,
+      "sha256": "2b53a2641646c04a6bb97de33ac9db10aa22a98e3d364391c62f85186ad4c6e9"
+    },
+    {
+      "path": "tools/assets/cutaway.mat",
+      "bytes": 957,
+      "sha256": "c24901a2a1f5f7621ad548de44bef381ef19e0357a772bb3481fd77e0c9da72e"
+    },
+    {
+      "path": "tools/assets/eye.mat",
+      "bytes": 3529,
+      "sha256": "711427f28306eb8b332196010c8a7b36abb4ace5c43d6f8db5cf1f89307d42ee"
+    },
+    {
+      "path": "tools/build.sh",
+      "bytes": 653,
+      "sha256": "c47c70aa304b6701caa5f6666247b9ed1f046ed6e740ec48a2dbe21d1f9ea41e"
     }
   ],
   "releaseArtifact": {
-    "path": "outputs/human-study-0.5.9-arm64.apk",
-    "bytes": 125642908,
-    "sha256": "bc490a7b837c500d342bb099f52f1797be7ea638184cd12bae5ac72edb36d708"
+    "path": "outputs/human-study-0.5.11-arm64.apk",
+    "bytes": 127949811,
+    "sha256": "801869607ea793182db4c8e115c25459fb5ad72c33be0fe882754ee18e733c4d"
   },
-  "scopeZh": "构建输入与当前APK字节核验；不表示目标版本已重新执行历史整轮功能或性能测试。"
+  "scopeZh": "清单覆盖应用、测试、模型、材质与构建配置。所列命令使用默认输出路径，本次验证将 app 构建产物写入隔离目录。离线构建需先缓存依赖。"
 }

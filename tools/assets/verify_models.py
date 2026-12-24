@@ -132,8 +132,34 @@ def main():
     assert taxonomy.get('initialAppendGeometryByteExact',taxonomy['existingGeometryByteExact']) and taxonomy['skinOcclusionUnchanged']
     exceptions=set(taxonomy.get('geometryExceptionIds',[]))
     assert digest(occlusion_path)==taxonomy['skinOcclusionSha256']
+    # Check the new registration against the complete pre-registration inventory.
+    # Historical invariants below are evaluated at the corresponding pipeline stage.
+    expansion_path=ROOT/'manifests/model-fascia-expansion.json'
+    original={q:geometry(ASSETS/f'models/body-{q}.glb')[0] for q in ('standard','low')}
+    previous_anatomy=digest(ASSETS/'anatomy.json')
+    if manifest.get('registrationManifest'):
+        registration=json.loads((ROOT/manifest['registrationManifest']).read_text())
+        assert registration['algorithmSha256']==digest(ROOT/'tools/assets/local_registration.py')
+        assert registration['anatomySha256']==previous_anatomy
+        previous_anatomy=registration['previousAnatomySha256']
+        expansion=json.loads(expansion_path.read_text())
+        for q,actual in original.items():
+            step=registration['qualities'][q]
+            assert step['after']==digest(ASSETS/f'models/body-{q}.glb')
+            old=expansion['modelsBefore'][q]['nodes'].copy()
+            old.update({m['id']:m['targetPayloads'] for m in expansion['addedMeshes']})
+            assert old.keys()==actual['nodes'].keys()
+            assert set(step['nodes'])=={k for k in old if k.startswith('ZA_')}
+            for key,entry in step['nodes'].items():
+                assert entry['minJacobian']>.4
+                assert actual['nodes'][key]==entry['payloads']
+                assert old[key]['indices']==entry['payloads']['indices']
+                for attr in ('normal','position'):
+                    assert old[key][attr]['count']==entry['payloads'][attr]['count']
+                actual['nodes'][key]=old[key]
+            assert actual['nodes']==old
     for quality in ['standard','low']:
-        actual,_=geometry(ASSETS/f'models/body-{quality}.glb')
+        actual=original[quality]
         previous=taxonomy['modelsBefore'][quality]['nodes']
         assert all(actual['nodes'][key]==value for key,value in previous.items() if key not in exceptions)
     if exceptions:
@@ -141,9 +167,8 @@ def main():
         assert fixed['status']=='passed' and fixed['other1235GeometryPayloadsByteExact']
         assert exceptions==set(fixed['replacedIds'])
         for quality in ['standard','low']:
-            actual,_=geometry(ASSETS/f'models/body-{quality}.glb')
+            actual=original[quality]
             assert all(actual['nodes'][key]==value for key,value in fixed['modelsBefore'][quality]['nodes'].items() if key not in exceptions)
-    expansion_path=ROOT/'manifests/model-fascia-expansion.json'
     if expansion_path.exists():
         expansion=json.loads(expansion_path.read_text())
         assert expansion['status']=='passed' and expansion['baselineStructures']==1239
@@ -152,8 +177,8 @@ def main():
         assert expansion['existingGeometryPayloadsByteExact']
         assert expansion['existingNodePrimitiveMaterialAccessorJsonUnchanged']
         assert expansion['newTierGeometryByteExact'] and expansion['skinOcclusionUnchanged']
-        assert digest(ASSETS/'anatomy.json')==expansion['anatomyMetadata']['sha256']
-        actual_by_quality={q:geometry(ASSETS/f'models/body-{q}.glb')[0] for q in ['standard','low']}
+        assert previous_anatomy==expansion['anatomyMetadata']['sha256']
+        actual_by_quality=original
         for quality,actual in actual_by_quality.items():
             assert all(actual['nodes'][key]==value for key,value in expansion['modelsBefore'][quality]['nodes'].items())
         for item in expansion['addedMeshes']:
@@ -182,9 +207,9 @@ def main():
                         'Chinese labels','major muscle mesh coverage','skin-only alpha blending',
                         'all muscle learning fields and source links','MSO1 skin occlusion header, hash and finite nondegenerate triangles',
                         'low-tier skin exact POSITION/NORMAL/index equality with standard tier',
-                        'explicit systems and tissue/source concept metadata','previous geometry payloads byte-exact outside four authorized trapezius fixes',
+                        'explicit systems and tissue/source concept metadata','historical trapezius fix and subsequent expansion lineage',
                         'explicitly enumerated genuine source connective-tissue additions',
-                        'old anchor geometry unchanged and new source sheets identical across both tiers',
+                        'regional registration limited to Z-Anatomy supplements, indices preserved and Jacobians positive',
                         'skin occlusion file unchanged'],
               'limitsZh':['未验证真实 Android 帧率。','未进行医学专业审校或完整视觉验收。']}
     (ROOT/'manifests/model-validation.json').write_text(json.dumps(report,ensure_ascii=False,indent=2)+'\n')

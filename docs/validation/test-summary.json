@@ -1,9 +1,9 @@
 {
   "schemaVersion": 1,
-  "targetApplicationVersion": "0.5.9",
+  "targetApplicationVersion": "0.5.11",
   "evidenceApplicationVersion": "0.2.2",
   "targetVersionFullSuiteExecuted": false,
-  "versionBoundaryZh": "以下历史整轮计数来自已完成的0.2.2功能回归；当前目标版本0.5.9没有因此被记作执行了整套测试。改名后的单元测试、安装与冒烟结果另列。",
+  "versionBoundaryZh": "0.5.11 已完成本地构建和离屏外观检查。几何复核与平板抽查沿用 0.5.10 的记录，两档 GLB 与内容数据逐字节一致。",
   "historicalRegression": {
     "buildVariant": "debug",
     "unit": {
@@ -30,19 +30,19 @@
     "models": [
       {
         "path": "app/src/main/assets/models/body-standard.glb",
-        "bytes": 63196840,
-        "sha256": "a9db567003aefceae40bab4930dfc709b95031025fad59a8018465b2dbb8b0ba"
+        "bytes": 63196884,
+        "sha256": "79ba3b1b6352abb4abba67e116eead3afcf0d37d5cd94bca830cd5390ebe6822"
       },
       {
         "path": "app/src/main/assets/models/body-low.glb",
-        "bytes": 51370856,
-        "sha256": "732db523e4fc217f575c944b7ca1dcfd169231d01aa4b128f7c992428bea1042"
+        "bytes": 51370900,
+        "sha256": "6448babd3a0cdbb074e8b39223e02595555384ed03de4f936268a5e1c452a141"
       }
     ],
     "anatomy": {
       "path": "app/src/main/assets/anatomy.json",
-      "bytes": 2136568,
-      "sha256": "9cf2b598b0e4cd61ed3f2f8092bcc65f7cd471d02f37b9f50307e45ba52ab93b"
+      "bytes": 2145357,
+      "sha256": "aa40b400792a59eeb17086c7e786c6bb8ffe7b68926654cb11fffb8dec1e15ab"
     },
     "structuresBySystem": {
       "organ": 382,
@@ -87,186 +87,44 @@
     "limitsZh": "这是所标版本的Debug短时统计；不作为目标版本、十分钟稳定性或Release性能证明。"
   },
   "currentUnitTests": {
-    "applicationVersion": "0.5.9",
-    "buildVariant": "debug",
-    "tests": 156,
+    "tests": 162,
     "failures": 0,
     "errors": 0,
     "skipped": 0,
-    "passed": 156,
-    "suites": [
-      {
-        "name": "com.zga.meridianatlas.CutawayPolicyTest",
-        "tests": 7,
-        "failures": 0,
-        "errors": 0,
-        "skipped": 0,
-        "reportSha256": "18b6e246b6e377a94ad1f69f41aa5b92aa081a4c5f1c1dfd9f2ccae4facc266d"
-      },
-      {
-        "name": "com.zga.meridianatlas.MeridianCatalogueContentTest",
-        "tests": 5,
-        "failures": 0,
-        "errors": 0,
-        "skipped": 0,
-        "reportSha256": "85f10483e8c15fd3b9d6535008493a3aa47f32b1334b82b92f667ce9ac5c3783"
-      },
-      {
-        "name": "com.zga.meridianatlas.MeridianSelectionPolicyTest",
-        "tests": 5,
-        "failures": 0,
-        "errors": 0,
-        "skipped": 0,
-        "reportSha256": "8c166009d08d36e79b1626e1defd6aba2232703c886577505ea48ad77a22354e"
-      },
-      {
-        "name": "com.zga.meridianatlas.SearchIndexTest",
-        "tests": 3,
-        "failures": 0,
-        "errors": 0,
-        "skipped": 0,
-        "reportSha256": "b844051618fed0f7986de442d9d50e05f5d394f591872a990b02ce22abe7620e"
-      },
-      {
-        "name": "com.zga.meridianatlas.StructureGroupsTest",
-        "tests": 8,
-        "failures": 0,
-        "errors": 0,
-        "skipped": 0,
-        "reportSha256": "c48600cedc2f20712da6942a0920fa2c92f7716d1f1157f1c5c0c07a90c3daa8"
-      },
-      {
-        "name": "com.zga.meridianatlas.TaraContentTest",
-        "tests": 6,
-        "failures": 0,
-        "errors": 0,
-        "skipped": 0,
-        "reportSha256": "ec9b797f0d148790c9b96d56b6008586383016c27d401644cb087eab6b3f0e2d"
-      },
-      {
-        "name": "com.zga.meridianatlas.VisibilityHistoryTest",
-        "tests": 19,
-        "failures": 0,
-        "errors": 0,
-        "skipped": 0,
-        "reportSha256": "72f761ad1f8d89b7f00815212ea0f7005870996422190f033b00f3e9f527b853"
-      },
-      {
-        "name": "com.zga.meridianatlas.VisibilityPolicyTest",
-        "tests": 16,
-        "failures": 0,
-        "errors": 0,
-        "skipped": 0,
-        "reportSha256": "fc4734efa1b1fcb890440155573a2ab8f58c52285cb3bec91d9b31ce891251d9"
-      },
-      {
-        "name": "com.zga.meridianatlas.ui.DoubleBackExitStateTest",
-        "tests": 7,
-        "failures": 0,
-        "errors": 0,
-        "skipped": 0,
-        "reportSha256": "c1b4b57f00b6ca2d885561bcd35501edb2bbb9514486bc7952a1074947538325"
-      },
-      {
-        "name": "com.zga.meridianatlas.ui.FasciaOverlayTest",
-        "tests": 10,
-        "failures": 0,
-        "errors": 0,
-        "skipped": 0,
-        "reportSha256": "de8a5480775ad544ce1a537d99deadf5d14d6418a2ac56e353d6915b1a1dfbdf"
-      },
-      {
-        "name": "com.zga.meridianatlas.ui.LabelLayoutTest",
-        "tests": 11,
-        "failures": 0,
-        "errors": 0,
-        "skipped": 0,
-        "reportSha256": "7815e19b85412106602e6b7c3f8ab6ca4d8428d8451fa3e2e801b770ed1a68ac"
-      },
-      {
-        "name": "com.zga.meridianatlas.ui.OverlayPolicyTest",
-        "tests": 9,
-        "failures": 0,
-        "errors": 0,
-        "skipped": 0,
-        "reportSha256": "e288bdceaf605c35b4c627b01ed72ab7040104da153e005fa12207afd06db998"
-      },
-      {
-        "name": "com.zga.meridianatlas.ui.SelectionCardPlacementTest",
-        "tests": 14,
-        "failures": 0,
-        "errors": 0,
-        "skipped": 0,
-        "reportSha256": "fb8eab4e466f3d02803cd0dd99f929acfe1e6213628b14170eb72f4888bffb25"
-      },
-      {
-        "name": "com.zga.meridianatlas.viewer.AnatomyAppearanceTest",
-        "tests": 2,
-        "failures": 0,
-        "errors": 0,
-        "skipped": 0,
-        "reportSha256": "d42d0f5f96096163fc603ad6ad891fbada5d9cc07063e28dd3d26e3a9a80f19e"
-      },
-      {
-        "name": "com.zga.meridianatlas.viewer.CameraMotionTest",
-        "tests": 8,
-        "failures": 0,
-        "errors": 0,
-        "skipped": 0,
-        "reportSha256": "a910145e0bc4c10466a7c888530d0aa6c532926791f90ecb75a3e20c25a4bfbf"
-      },
-      {
-        "name": "com.zga.meridianatlas.viewer.OrbitLightingTest",
-        "tests": 7,
-        "failures": 0,
-        "errors": 0,
-        "skipped": 0,
-        "reportSha256": "361c65287cc22b6eabe5a57a281389ff8cd78aac9cb192540136e698cf38d915"
-      },
-      {
-        "name": "com.zga.meridianatlas.viewer.SkinOccluderTest",
-        "tests": 10,
-        "failures": 0,
-        "errors": 0,
-        "skipped": 0,
-        "reportSha256": "8bb70ff07c81305d8d73b6d44a1f121dbc7b813840bdc9c803492b9005eaca1c"
-      },
-      {
-        "name": "com.zga.meridianatlas.viewer.SurfaceRouteAssetTest",
-        "tests": 1,
-        "failures": 0,
-        "errors": 0,
-        "skipped": 0,
-        "reportSha256": "ce6a124089b67b2d721c13dee8d3ce772b605807c59019499c3aedf84a27a886"
-      },
-      {
-        "name": "com.zga.meridianatlas.viewer.SurfaceRoutesTest",
-        "tests": 2,
-        "failures": 0,
-        "errors": 0,
-        "skipped": 0,
-        "reportSha256": "2758a7dfb3dd5e9afd13ead79eb42a1a44198a70fd0977fb118655a1f6cc6e93"
-      },
-      {
-        "name": "com.zga.meridianatlas.viewer.ViewerMathTest",
-        "tests": 6,
-        "failures": 0,
-        "errors": 0,
-        "skipped": 0,
-        "reportSha256": "2241a89be32eb17235921a9c45527b5a27c26ecfb86077ac94d9cc6791e96134"
-      }
-    ],
-    "scopeZh": "本轮JUnit XML计数与摘要；不替代该版本的设备功能回归、安装或性能测试。"
+    "passed": 162
   },
-  "currentTargetedDeviceRegression": {
-    "applicationVersion": "0.5.9",
-    "report": "side-actions.json",
-    "tests": 15,
-    "passed": 15,
-    "failed": 0,
-    "skipped": 0,
-    "buildVariant": "debug",
-    "historicalFullSuiteRerun": false,
-    "releaseInstallationVerified": true
+  "currentGeometryChecks": {
+    "applicationVersion": "0.5.10",
+    "pythonTests": 81,
+    "positionReplay": 843,
+    "surfaceFocusChecks": 836,
+    "viewAnglesAdjusted": 51,
+    "relationSegmentsPerTier": 144,
+    "boneCrossingsDetected": 0,
+    "shortIntervalThresholdMm": 0.05,
+    "positionChanges": 104,
+    "registeredSupplements": 134,
+    "limitationsZh": "几何分析和局部真机抽查，未做专业逐点医学审校。"
+  },
+  "eyeAppearanceChecks": {
+    "backend": "Filament 1.78.0 / Metal",
+    "models": [
+      "standard",
+      "low"
+    ],
+    "views": [
+      "front",
+      "closeup",
+      "three-quarter",
+      "profile",
+      "left-cut",
+      "right-cut"
+    ],
+    "pythonTests": 81,
+    "androidTestCompiled": true,
+    "androidTestExecuted": false,
+    "androidInstalled": true,
+    "installedOn": {"model": "OPD2404", "androidApi": 37, "versionCode": 21, "apkHashMatched": true, "runtimeTested": false},
+    "limitationsZh": "使用应用模型与同一材质源码在 macOS 离屏检查。未验证 Android OpenGL 真机画面。"
   }
 }

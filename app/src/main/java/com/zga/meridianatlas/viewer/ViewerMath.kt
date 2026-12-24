@@ -44,6 +44,7 @@ internal object AnchorProjector {
         anchors: List<ProjectionAnchor>, projection: DoubleArray, view: DoubleArray,
         eye: Vec3, width: Int, height: Int,
         occluder: SkinOccluder? = null,
+        tissueOccluder: SkinOccluder? = null,
     ): List<ProjectedAnchor> = anchors.map { anchor ->
         val p = anchor.position
         val vx = view[0] * p.x + view[4] * p.y + view[8] * p.z + view[12]
@@ -69,8 +70,8 @@ internal object AnchorProjector {
             yPx = (1f - ny) * height / 2f,
             depth = (-vz).toFloat(),
             frontFacing = front,
-            visible = visible,
-            occluded = visible && anchor.occlusionTest && occluder?.isOccluded(eye, p) == true,
+            visible = visible && (anchor.viewSide == null || !anchor.isBlocked(eye, null, null)),
+            occluded = visible && anchor.isBlocked(eye, occluder, tissueOccluder),
         )
     }
 }

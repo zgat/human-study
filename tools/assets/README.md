@@ -34,17 +34,19 @@ Z-Anatomy 只引入明确白名单中的74个肌肉网格及60个结缔组织网
 
 皮肤 FJ2810 的内外层间距约 2 mm，因此流畅档皮肤复用标准档几何。`manifests/model-low-skin-fix.json` 是此前皮肤修复阶段的历史证据，其中整包 SHA 不表示后续肌肉修复后的当前 GLB；当前文件与输入哈希以 `model-build.json`、`model-validation.json` 为准。
 
-## 1.3 半身剖露材质
+## 1.3 半身剖露与眼部材质
 
-运行时按原始人体坐标的 `x=0` 正中矢状面裁切指定半侧皮肤、肌肉及眼和口唇等外表面片元；不是根据部件中心隐藏整块网格。深部内脏、骨骼、牙齿和穴位坐标保持原样，切换左右或模型精度时沿用同一裁切状态。颜色、深度和点选均使用同一 masked 材质；不生成切面填充或新增解剖组织。
+两种材质都按原始人体坐标的 `x=0` 正中矢状面裁切指定半侧皮肤、肌肉及眼和口唇等外表面片元。颜色、深度和点选使用一致的裁切规则。深部内脏、骨骼、牙齿和穴位坐标保持原样，切换模型精度时沿用同一裁切状态。
 
-APK 和源码包包含已编译的 `materials/cutaway.filamat`，常规 Android 构建无需重新编译。修改 `cutaway.mat` 后必须使用与运行时匹配的官方 Filament 1.78.0 `matc`：
+体表眼睛复用两侧角膜、虹膜和巩膜的六个网格。着色器以虹膜中心为基准，沿视线在近似球面上计算颜色，减轻两档网格交界处的暗圈。原始顶点、深度和穴位锚点保持不变。更换模型后需核对 `AnatomyAppearance.surfaceEyes` 的结构编号、`eye.mat` 的左右中心及半径。
+
+APK 和源码包包含已编译的 `materials/cutaway.filamat` 和 `materials/eye.filamat`，常规 Android 构建无需重新编译。修改材质源文件后可用与运行时匹配的官方 Filament 1.78.0 `matc` 生成两份材质。仅重建眼部材质时追加 `--material eye`。
 
 ```sh
 python3 tools/assets/build_cutaway_material.py --matc /path/to/filament-1.78.0/bin/matc
 ```
 
-输入、参数、产物和 SHA-256 记录在 `manifests/cutaway-material.json`。本工作区采用的 macOS 官方工具包 SHA-256 已与 GitHub 发布页公布摘要核对；该工具包位于忽略的 `.tools/`，不作为应用运行依赖。
+输入、参数、产物和 SHA-256 记录在 `manifests/cutaway-material.json` 和 `manifests/eye-material.json`。编译工具只在重建材质时使用。
 
 ## 1.4 验证范围
 

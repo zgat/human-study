@@ -310,6 +310,44 @@ def path(pid,side,targets):
         'descriptionZh':'连接参考区之间的无方向关系示意；折线不表示完整组织走向、纤维方向或实际受力路径。'}
 
 
+def route_bridge(item,model,low):
+    """Keep the four real triangle bindings separate from the clearance guides."""
+    a,b,c,d=item['points']
+    item['referencePoints']=item['points']
+    guide=[]
+    if item['id'].startswith('heel-'):
+        key=IDS[item['side']]['heel']
+        # Fan of rays through the two calcaneal reference patches. Use the
+        # outermost hit in either LOD, not the chord through the calcaneus.
+        meshes=[m.mesh(key) for m in (model,low)]
+        center=seed(meshes[0],.5,.43,.40)
+        for i in range(31):
+            direction=unit(sub(add(mul(b,1-i/30),mul(c,i/30)),center))
+            radius=0.
+            for mesh in meshes:
+                for face in mesh['faces']:
+                    p,q,r=(mesh['vertices'][k] for k in face)
+                    e,f=sub(q,p),sub(r,p)
+                    h=cross(direction,f);det=dot(e,h)
+                    if abs(det)<1e-15: continue
+                    s=sub(center,p);u=dot(s,h)/det
+                    if u<0 or u>1: continue
+                    k=cross(s,e);v=dot(direction,k)/det
+                    if v>=0 and u+v<=1: radius=max(radius,dot(f,k)/det)
+            assert radius>0
+            guide.append(rounded(add(center,mul(direction,radius+.0012))))
+        item['displayMethod']='dual-lod-calcaneal-envelope'
+    else:
+        for i in range(33):
+            t=i/32
+            p=add(mul(b,1-t),mul(c,t))
+            guide.append(rounded((p[0],p[1],p[2]-.014*math.sin(math.pi*t)**2)))
+        item['displayMethod']='posterior-lumbar-clearance'
+    item['points']=[a,*guide,d]
+    item['descriptionZh']='沿骨外侧绕行的无方向示意。参考位置绑定真实网格，中间引导点只用于避开骨组织。'
+    return item
+
+
 def tighten_surface_corridor(mesh,walk):
     """Shorten the fixed triangle corridor by moving crossings only along real edges.
 
@@ -440,7 +478,9 @@ def context_between_seeds(model,key,pid,side,start_fractions,end_fractions,rule)
         pick(model,key,seed(mesh,*end_fractions)),rule)
 
 
-def build_connections(model):
+def build_connections(model,low=None):
+    if low is None:
+        low=Model(model.path.with_name('body-low.glb'))
     connections=[]
     common='无箭头连线用于说明研究报道的结构关系，不表示实际力矢量、力值、疼痛来源或治疗靶点。'
     targets=[];paths=[]
@@ -455,15 +495,15 @@ def build_connections(model):
         b=target(model,ids['tlf'],f'ld-tlf-{side}-tlf-ipsi',ZH[side]+'胸腰筋膜后层',
             '源模型标注的胸腰筋膜后层，邻近同侧背阔肌下内侧参考区。',side,a['position'],None,
             '在同侧胸腰筋膜后层真实面中选择最接近背阔肌参考位置的面。')
-        gm_seed=seed(gm,.82 if other=='right' else .18,.90,.35)
+        gm_seed=(.0365 if other=='left' else -.0365,.972,.017)
         d=target(model,opposite['gm'],f'ld-tlf-{side}-gm',ZH[other]+'臀大肌上内侧',
             '对侧臀大肌上内侧的邻接参考区，非整块肌肉的几何中心。',other,gm_seed,
-            lambda p,m:p[1]>m['hi'][1]-.09 and abs(p[0])<.065,
-            '在对侧臀大肌上90毫米且距正中线65毫米以内的真实面中选择上内侧面。')
+            lambda p,m:p[1]>m['hi'][1]-.09 and abs(p[0])<.038 and p[2]<.025,
+            '在对侧臀大肌上90毫米、距正中线38毫米以内的真实面中选择避开髂骨的上内侧面。')
         c=target(model,opposite['tlf'],f'ld-tlf-{side}-tlf-contra',ZH[other]+'胸腰筋膜后层下部',
             '源模型胸腰筋膜后层下部，邻近对侧臀大肌上内侧参考区。',other,d['position'],None,
             '在对侧胸腰筋膜后层真实面中选择最接近臀大肌上内侧参考位置的面。')
-        own=[a,b,c,d];targets+=own;paths.append(path(f'ld-tlf-{side}',side,own))
+        own=[a,b,c,d];targets+=own;paths.append(route_bridge(path(f'ld-tlf-{side}',side,own),model,low))
     connections.append({'id':'latissimus-thoracolumbar-contralateral-gluteus','nameZh':'背阔肌—胸腰筋膜—对侧臀大肌',
         'descriptionZh':'通过胸腰筋膜后层联系的跨侧结构关系。'+common,
         'evidenceZh':'尸解牵拉研究报告胸腰筋膜后层的位移和跨侧传递；活体研究报告背阔肌张力改变对侧髋被动变量。证据支持局部力学耦合的可能，不能确定此模型每点的受力方向。',
@@ -491,7 +531,7 @@ def build_connections(model):
             '本点锚于跟骨足底侧真实骨表面，作为足底腱膜近端与骨膜邻区参照；没有独立骨膜网格。',side,d['position'],
             lambda p,m:p[1]<m['lo'][1]+.62*(m['hi'][1]-m['lo'][1]) and p[2]<m['lo'][2]+.60*(m['hi'][2]-m['lo'][2]),
             '在跟骨下62%及后60%的真实骨面中选择最接近足底腱膜近端的面。',view='sole')
-        own=[a,b,c,d];targets+=own;paths.append(path(f'heel-{side}',side,own))
+        own=[a,b,c,d];targets+=own;paths.append(route_bridge(path(f'heel-{side}',side,own),model,low))
     connections.append({'id':'achilles-calcaneal-region-plantar-aponeurosis','nameZh':'跟腱—跟骨邻区—足底腱膜',
         'descriptionZh':'跟腱腱周膜、跟骨周围组织与足底腱膜的局部关系。'+common,
         'evidenceZh':'尸解和组织学研究报道经跟骨骨膜的腱周膜连接；尸体足步态模拟显示跟腱负荷与足底腱膜张力相关。不能据此把成人跟腱主体画成直接连续的一根腱膜。',
@@ -712,17 +752,22 @@ def validate(connections,standard,low,anatomy):
             assert p['id'] not in path_ids;path_ids.add(p['id'])
             assert p['kind'] in ('unoriented_connection_schematic','anatomical_context_schematic') and p['notAForceVector']
             assert p['direction'] is None and p['forceMagnitude'] is None
-            assert len(p['points'])==len(p['normals'])==len(p['sourceGeometrySamples'])>=2
+            bindings=p.get('referencePoints',p['points'])
+            assert len(bindings)==len(p['normals'])==len(p['sourceGeometrySamples'])>=2
             if p['kind']=='unoriented_connection_schematic':
-                assert len(p['points'])==len(p['targetIds'])
-                assert all(byid[tid]['position']==point for tid,point in zip(p['targetIds'],p['points']))
+                assert len(bindings)==len(p['targetIds'])
+                assert all(byid[tid]['position']==point for tid,point in zip(p['targetIds'],bindings))
+                if 'referencePoints' in p:
+                    assert p['points'][0]==bindings[0] and p['points'][-1]==bindings[-1]
+                    assert all(math.isfinite(n) for point in p['points'] for n in point)
+                    assert max(norm(sub(a,b)) for a,b in zip(p['points'],p['points'][1:]))<.012
             else:
                 assert not p['targetIds'] and p['surfaceWalkTriangleCount']>=2
                 assert max(norm(sub(a,b)) for a,b in zip(p['points'],p['points'][1:]))<=.008000001
                 optimization=p['surfaceOptimization']
                 assert optimization['fixedEndpoints'] and optimization['maximumOffSurfaceDisplacementM']==0
                 assert optimization['afterEdgeStringLengthM']<=optimization['beforeEdgeMidpointLengthM']+1e-12
-            for index,(position,normal,g) in enumerate(zip(p['points'],p['normals'],p['sourceGeometrySamples'])):
+            for index,(position,normal,g) in enumerate(zip(bindings,p['normals'],p['sourceGeometrySamples'])):
                 mesh=standard.mesh(g['nodeName']);tri=mesh['faces'][g['triangleIndex']]
                 assert list(tri)==g['vertexIndices'] and g['modelSha256']==standard.sha256
                 assert g['meshGeometrySha256']==mesh['sha256'] and abs(sum(g['barycentric'])-1)<1e-12
@@ -756,13 +801,13 @@ def main():
     missing=required-standard.nodes.keys()
     if missing:raise RuntimeError('追加真实筋膜网格尚未进入标准GLB，请等待资产构建完成: '+','.join(sorted(missing)))
     anatomy_path=ASSETS/'anatomy.json';anatomy=json.loads(anatomy_path.read_text())
-    connections=build_connections(standard);attach_evidence(connections)
+    connections=build_connections(standard,low);attach_evidence(connections)
     audit=validate(connections,standard,low,anatomy);evidence_counts=validate_evidence(connections)
     original_targets=[t for connection in connections[:3] for t in connection['targets']]
     preserved=geometry_identity(connections)
-    assert preserved=={'first20TargetsSha256':'8e28113043836ded1de9452f41463a93d727e55844ad6a76244c281d437b7d68',
-        'all38TargetsSha256':'465d15f78380391320dc4739231f4877f6ec74f884afab2100b07257791465e8',
-        'all48PathsSha256':'20b69435c2227040de34af93405ceed0b3f55242b92927f4a1c7e33e9b73fe3f'},'Preserved local geometry changed'
+    assert preserved=={'first20TargetsSha256':'74c6f5815efde579b8da949352ddfd9814675fb2807327969069a122512ecbc3',
+        'all38TargetsSha256':'d23178b5b1df53d59c6d14e6bdcbfdf71a6f7159f3c0f20f399c4aaa6679a6e2',
+        'all48PathsSha256':'122c6ef09fac63a3ff24fe5a3e4f2084f89aaf8312f774ccb651a2699643b7f9'},'Registered local geometry changed'
     document={'schemaVersion':3,'modelId':anatomy['modelId'],'sex':'male',
         'displayPolicy':{'lineKind':'unoriented_connection_schematic','forceVectors':False,'forceMagnitudes':False,
             'targetMeaningZh':'连接参考区：真实模型局部表面上的教学参照，不是触发点、治疗点或个体病灶。',
@@ -786,9 +831,8 @@ def main():
         'relationPaths':sum(p['kind']=='unoriented_connection_schematic' for c in connections for p in c['paths']),
         'contextPaths':sum(p['kind']=='anatomical_context_schematic' for c in connections for p in c['paths']),
         'targets':sum(len(c['targets']) for c in connections),'professionalAnatomicalReviewedTargets':0,'clinicalTargets':0,
-        'originalTargetsUnchanged':len(original_targets),'preservedGeometryIdentity':preserved,
-        'preservedTargetsUnchanged':sum(len(c['targets']) for c in connections),
-        'preservedPathsUnchanged':sum(len(c['paths']) for c in connections),
+        'originalTargetIdsRetained':len(original_targets),'geometryIdentity':preserved,
+        'routedPaths':[p['id'] for c in connections for p in c['paths'] if 'referencePoints' in p],
         'evidenceReferences':sum(evidence_counts.values()),'evidenceKinds':evidence_counts,
         'evidenceClassMeaningZh':'类别区分研究观察，不是自定义强弱评分；辅助线不挂接传力证据。',
         'pathKinds':{kind:sum(p['kind']==kind for c in connections for p in c['paths'])

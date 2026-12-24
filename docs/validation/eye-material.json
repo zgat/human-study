@@ -1,0 +1,44 @@
+{
+  "schemaVersion": 1,
+  "filamentVersion": "1.78.0",
+  "compiler": {
+    "name": "matc",
+    "reportedMaterialVersion": "78",
+    "sha256": "fcbaebc71f9945bad3e45b024afde9b4456d62e4e9372eeedb96b9743717ee44",
+    "host": "Darwin/arm64",
+    "officialMacArchive": {
+      "url": "https://github.com/google/filament/releases/download/v1.78.0/filament-v1.78.0-mac.tgz",
+      "sha256": "dc2fbc7681998842e85ccc211ed1292b15631a97731fa49ef07c2698870ce9c5",
+      "digestSource": "https://github.com/google/filament/releases/expanded_assets/v1.78.0"
+    }
+  },
+  "parameters": [
+    "-a",
+    "opengl",
+    "-p",
+    "mobile",
+    "-S"
+  ],
+  "source": {
+    "path": "tools/assets/eye.mat",
+    "sha256": "711427f28306eb8b332196010c8a7b36abb4ace5c43d6f8db5cf1f89307d42ee"
+  },
+  "output": {
+    "path": "app/src/main/assets/materials/eye.filamat",
+    "bytes": 17851,
+    "sha256": "7dd2be6448352a2a8921e8391715f7365f6350079342e7fc3d261f2957a9621e"
+  },
+  "coordinates": {
+    "units": "metres",
+    "plane": "x=0 sagittal",
+    "left": "+X",
+    "right": "-X"
+  },
+  "materialParameters": [
+    "cutSign"
+  ],
+  "behaviorZh": "皮肤可见且同侧角膜、虹膜和巩膜完整时，按原模型虹膜中心显示眼白、棕色虹膜、瞳孔和高光。半身透视沿用正中矢状面裁切。",
+  "limitationsZh": [
+    "外观用于体表辨识，瞳孔和反光由材质模拟，未加入独立解剖部件。"
+  ]
+}

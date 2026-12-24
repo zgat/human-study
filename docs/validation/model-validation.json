@@ -4,22 +4,22 @@
   "models": [
     {
       "path": "app/src/main/assets/models/body-standard.glb",
-      "sha256": "a9db567003aefceae40bab4930dfc709b95031025fad59a8018465b2dbb8b0ba",
-      "bytes": 63196840,
+      "sha256": "79ba3b1b6352abb4abba67e116eead3afcf0d37d5cd94bca830cd5390ebe6822",
+      "bytes": 63196884,
       "structures": 1291,
       "vertices": 1701130,
       "triangles": 2744721
     },
     {
       "path": "app/src/main/assets/models/body-low.glb",
-      "sha256": "732db523e4fc217f575c944b7ca1dcfd169231d01aa4b128f7c992428bea1042",
-      "bytes": 51370856,
+      "sha256": "6448babd3a0cdbb074e8b39223e02595555384ed03de4f936268a5e1c452a141",
+      "bytes": 51370900,
       "structures": 1291,
       "vertices": 1382485,
       "triangles": 2095851
     }
   ],
-  "anatomySha256": "9cf2b598b0e4cd61ed3f2f8092bcc65f7cd471d02f37b9f50307e45ba52ab93b",
+  "anatomySha256": "aa40b400792a59eeb17086c7e786c6bb8ffe7b68926654cb11fffb8dec1e15ab",
   "checks": [
     "source SHA-256",
     "ZIP CRC",
@@ -35,9 +35,9 @@
     "MSO1 skin occlusion header, hash and finite nondegenerate triangles",
     "low-tier skin exact POSITION/NORMAL/index equality with standard tier",
     "explicit systems and tissue/source concept metadata",
-    "previous geometry payloads byte-exact outside four authorized trapezius fixes",
+    "historical trapezius fix and subsequent expansion lineage",
     "explicitly enumerated genuine source connective-tissue additions",
-    "old anchor geometry unchanged and new source sheets identical across both tiers",
+    "regional registration limited to Z-Anatomy supplements, indices preserved and Jacobians positive",
     "skin occlusion file unchanged"
   ],
   "limitsZh": [

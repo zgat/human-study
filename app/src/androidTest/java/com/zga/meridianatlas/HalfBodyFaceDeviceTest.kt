@@ -91,6 +91,8 @@ class HalfBodyFaceDeviceTest {
 
     private fun cutMaterialIds(viewer: AnatomySurfaceView): Set<String> {
         val ids = field<Map<Int, String>>(viewer, "entityIds")
+        // Opaque skin also uses the masked shader at cutSign=0.
+        val skin = field<Set<String>>(viewer, "referenceSkinIds")
         var result = emptySet<String>()
         compose.runOnUiThread {
             val engine = AnatomySurfaceView::class.java.getDeclaredField("engine").apply { isAccessible = true }.get(viewer) as Engine
@@ -103,8 +105,11 @@ class HalfBodyFaceDeviceTest {
                 val primitive = item.javaClass.getDeclaredField("primitive").apply { isAccessible = true }.getInt(item)
                 val material = item.javaClass.getDeclaredField("selected").apply { isAccessible = true }.get(item) as MaterialInstance
                 val instance = manager.getInstance(entity)
-                ids[entity].takeIf { material.name == "atlas-cutaway" && instance != 0 &&
-                    manager.getMaterialInstanceAt(instance, primitive)?.name == "atlas-cutaway" }
+                ids[entity]?.takeIf { id ->
+                    id !in skin && instance != 0 &&
+                        (material.name == "atlas-cutaway" || material.name == "atlas-eye-cutaway") &&
+                        manager.getMaterialInstanceAt(instance, primitive)?.name == material.name
+                }
             }.toSet()
         }
         return result
@@ -218,6 +223,36 @@ class HalfBodyFaceDeviceTest {
         }
         return ForeheadPixels(x, y, radius, count, red.toDouble()/count, green.toDouble()/count,
             blue.toDouble()/count, rs.sorted()[count/2], gs.sorted()[count/2], bs.sorted()[count/2], muscleRed.toDouble()/count)
+    }
+
+    @Test fun skinShowsDarkPupilsAgainstTheScleraOnBothIntactSidesAndQualities() {
+        val viewer = surface()
+        for (quality in ModelQuality.entries) {
+            compose.runOnUiThread { model.quality(quality) }
+            awaitModel()
+            for (cut in listOf(CutawaySide.NONE, CutawaySide.LEFT, CutawaySide.RIGHT)) {
+                quick(if (cut == CutawaySide.NONE) "体表" else cut.title)
+                compose.runOnUiThread {
+                    model.layer { it.copy(points = false, lines = false, labels = false) }
+                    viewer.focusOn(Vec3(0f, 1.596f, .155f), .235f, Vec3(0f, 0f, 1f), animated = false)
+                }
+                val bitmap = copyModelPixels(viewer)
+                try {
+                    fun medianGreen(x: Float, z: Float): Int {
+                        val (u, v) = projectPixel(viewer, Vec3(x, 1.59585f, z))
+                        return (-1..1).flatMap { i -> (-1..1).map { j ->
+                            Color.green(bitmap.getPixel(u + i, v + j))
+                        } }.sorted()[4]
+                    }
+                    for (x in listOf(.02975f, -.03105f)) {
+                        if (x * cut.sign > 0) continue
+                        val pupil = medianGreen(x, .166f)
+                        val sclera = medianGreen(x + if (x > 0) -.0085f else .0085f, .162f)
+                        assertTrue("$quality $cut x=$x pupil=$pupil sclera=$sclera", sclera - pupil >= 40)
+                    }
+                } finally { bitmap.recycle() }
+            }
+        }
     }
 
     @Test fun actualHeadPixelsKeepTheIntactForeheadFreeOfProtrudingRedMuscles() {

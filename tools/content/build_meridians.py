@@ -58,7 +58,9 @@ for route in metadata:
 (OUT/'organ-landmarks.json').write_text(json.dumps({'schemaVersion':1,'modelId':'bodyparts3d-male-v4','organs':organs,'reviewStatus':'geometry-derived-provisional'},ensure_ascii=False,indent=2)+'\n')
 assert len(metadata)==20
 (OUT/'meridians.json').write_text(json.dumps({'schemaVersion':1,'modelId':'bodyparts3d-male-v4','counts':{'primary':12,'extraordinary':8,'total':20},'meridians':metadata},ensure_ascii=False,indent=2)+'\n')
-sources_path=OUT/'sources.json'; sources=json.loads(sources_path.read_text());sources['sources']=[x for x in sources['sources'] if x['id']!='bucm-meridian-overview'];sources['sources'].append({'id':'bucm-meridian-overview','title':'经络总论：经络系统组成','publisher':'北京中医药大学','url':'https://jxjyxb.bucm.edu.cn/BZYAttachs/courseware/zhenjiuxue/a1/a1_4.htm','usageZh':'经络分类、十四经与奇经八脉关系；路线几何为本项目教学示意，非该资料提供的三维坐标。','retrievedDate':'2026-10-20','licenseStatus':'no-open-license-confirmed'})
+sources_path=OUT/'sources.json'; sources=json.loads(sources_path.read_text());items={x['id']:x for x in sources['sources']}
+items['bucm-meridian-overview']=({'id':'bucm-meridian-overview','title':'经络总论：经络系统组成','publisher':'北京中医药大学','url':'https://jxjyxb.bucm.edu.cn/BZYAttachs/courseware/zhenjiuxue/a1/a1_4.htm','usageZh':'经络分类、十四经与奇经八脉关系；路线几何为本项目教学示意，非该资料提供的三维坐标。','retrievedDate':'2026-10-20','licenseStatus':'no-open-license-confirmed'})
+sources['sources']=list(items.values())
 sources_path.write_text(json.dumps(sources,ensure_ascii=False,indent=2)+'\n')
 (ROOT/'manifests/content-sources.json').write_text(json.dumps(sources,ensure_ascii=False,indent=2)+'\n')
 print('20 routes; paths',sum(len(r['paths']) for r in metadata))

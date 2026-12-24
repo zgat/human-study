@@ -4,7 +4,8 @@ package com.zga.meridianatlas.model
 object CutawayPolicy {
     private val facialSurfaceNames = setOf(
         "left cornea", "right cornea", "left sclera", "right sclera",
-        "left iris", "right iris", "lip", "gingiva of upper jaw", "gingiva of lower jaw"
+        "left iris", "right iris", "lip", "gingiva of upper jaw", "gingiva of lower jaw",
+        "external ear"
     )
     private val toothName = Regex("\\b(tooth|teeth)\\b")
     private val ocularChamberName = Regex("anterior chamber of (left|right) eyeball")

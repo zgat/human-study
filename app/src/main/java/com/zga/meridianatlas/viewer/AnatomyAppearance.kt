@@ -5,6 +5,24 @@ import kotlin.math.pow
 
 /** Display materials, not measured tissue optics or reconstructed skin detail. */
 internal object AnatomyAppearance {
+    // Cornea, iris and sclera respectively in both bundled BodyParts3D meshes.
+    private val leftEye = setOf("FJ1289", "FJ1297", "FJ1317")
+    private val rightEye = setOf("FJ1340", "FJ1348", "FJ1368")
+    private val bothEyes = leftEye + rightEye
+
+    /** Never paint an iris back over a hidden part, or onto the transparent reference shell. */
+    fun surfaceEyes(skinVisible: Boolean, visibleIds: Set<String>?): Set<String> {
+        if (!skinVisible) return emptySet()
+        val left = visibleIds == null || visibleIds.containsAll(leftEye)
+        val right = visibleIds == null || visibleIds.containsAll(rightEye)
+        return when {
+            left && right -> bothEyes
+            left -> leftEye
+            right -> rightEye
+            else -> emptySet()
+        }
+    }
+
     internal data class Tissue(val srgb: Int, val roughness: Float, val metallic: Float = 0f) {
         /** glTF baseColorFactor and Filament float parameters are linear, rather than display RGB. */
         fun color(alpha: Float = 1f): FloatArray = floatArrayOf(

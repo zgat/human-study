@@ -1,0 +1,64 @@
+// BodyParts3D 4.0, Y-up, metres. Keep the same sagittal mask in all passes.
+material {
+    name : "Atlas surface eye",
+    shadingModel : unlit,
+    blending : masked,
+    maskThreshold : 0.5,
+    alphaToCoverage : false,
+    doubleSided : true,
+    useDefaultDepthVariant : false,
+    parameters : [ { type : float, name : cutSign } ],
+    variantFilter : [ skinning, fog, vsm, ssr, stereo ]
+}
+fragment {
+    void material(inout MaterialInputs material) {
+        prepareMaterial(material);
+        highp vec3 p = getUserWorldPosition();
+        material.baseColor.a = materialParams.cutSign * p.x > 0.0 ? 0.0 : 1.0;
+
+        // The right-eye meshes have small islands on the other side. Use each
+        // fragment's side and the two iris centres, never the mesh bounding box.
+        highp vec3 center = vec3(p.x > 0.0 ? 0.02975 : -0.03105, 1.59585, 0.15160);
+        highp vec3 offset = (p - center) * 1000.0;
+        highp vec3 view = getWorldViewVector();
+        // Shade the first intersection even when a ray hits the back wall
+        // through the small seam between cornea and sclera on the low LOD.
+        highp vec3 tangent = offset - dot(offset, view) * view;
+        highp vec3 projected = tangent + view * sqrt(max(0.0, 13.5 * 13.5 - dot(tangent, tangent)));
+        vec3 sphere = normalize(projected);
+        // Coordinates in millimetres relative to the iris plane (z = 0.162 m).
+        highp vec3 mm = projected - vec3(0.0, 0.0, 10.4);
+
+        // Suggest the iris behind the opaque corneal shell without sorting
+        // transparent surfaces or adding a new layer in front of the eyelids.
+        highp vec2 iris = mm.xy - view.xy * clamp(mm.z, 0.0, 4.0) * 0.65;
+        highp float r = length(iris);
+        highp float aa = max(0.13, 0.55 * fwidth(r));
+        float front = smoothstep(-6.0, -3.0, mm.z);
+        float disk = (1.0 - smoothstep(6.03 - aa, 6.03 + aa, r)) * front;
+        float pupil = 1.0 - smoothstep(2.22 - aa, 2.22 + aa, r);
+
+        // Fade the fine radial detail first as the face gets smaller.
+        highp float angle = atan(iris.y, iris.x + 0.0001);
+        float grain = (sin(angle * 37.0 + r) + sin(angle * 57.0 - 1.5 * r))
+                * (1.0 - smoothstep(0.16, 0.44, aa));
+        float amber = smoothstep(2.1, 2.9, r) * (1.0 - smoothstep(3.2, 5.35, r));
+        vec3 brown = vec3(0.074, 0.030, 0.014) + vec3(0.068, 0.030, 0.010) * amber;
+        brown *= (1.0 + grain * 0.12) * (1.0 - 0.70 * smoothstep(4.90, 5.67, r));
+        vec3 pigment = mix(brown, vec3(0.006, 0.004, 0.004), pupil);
+        vec3 white = mix(vec3(0.57, 0.55, 0.505), vec3(0.31, 0.205, 0.18),
+                smoothstep(6.0, 12.4, length(mm.xy)));
+        float lid = 1.0 - 0.65 * smoothstep(0.0, 5.2, mm.y + 0.025 * mm.x * mm.x);
+        lid *= 1.0 - 0.24 * smoothstep(2.2, 5.8, -mm.y + 0.019 * mm.x * mm.x);
+        vec3 color = mix(white, pigment, disk) * lid;
+
+        // A small camera-relative reflection travels across the curved surface.
+        highp vec2 glint = mm.xy - (vec2(-1.65, 1.80) + 5.3 * getWorldFromViewMatrix()[2].xy + 1.3 * view.xy);
+        highp float d = length(glint * vec2(0.9, 1.15));
+        float sparkle = (1.0 - smoothstep(0.43 - aa, 0.73 + aa, d))
+                * (1.0 - smoothstep(0.45, 1.20, aa)) * front;
+        // Soft frontal illumination stays stable across faceted source triangles.
+        float illumination = 0.24 + 0.57 * max(0.0, dot(view, sphere));
+        material.baseColor.rgb = mix(color * illumination, vec3(1.0), sparkle * 0.94);
+    }
+}

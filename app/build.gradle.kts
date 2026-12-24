@@ -11,8 +11,8 @@ android {
         applicationId = "com.zga.meridianatlas"
         minSdk = 29
         targetSdk = 36
-        versionCode = 19
-        versionName = "0.5.9"
+        versionCode = 21
+        versionName = "0.5.11"
         ndk { abiFilters += "arm64-v8a" }
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }

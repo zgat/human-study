@@ -52,6 +52,15 @@ internal fun visibleFascialSegments(ids: List<String>, projected: Map<String, Pr
     return segments
 }
 
+// A thin posterior sheet can be viewed from its deep face when isolated. The
+// surface annotation belongs to the posterior face even without the spine.
+internal val FascialConnection.annotationSide: Vec3?
+    get() = when (id) {
+        "latissimus-thoracolumbar-contralateral-gluteus" -> Vec3(0f, 0f, -1f)
+        "palmaris-longus-flexor-retinaculum" -> Vec3(0f, 0f, 1f)
+        else -> null
+    }
+
 internal fun buildFascialOverlay(connections: List<FascialConnection>, layer: LayerState): FascialOverlayData {
     if (!layer.fasciaChains) return FascialOverlayData(emptyList(), emptyList(), emptyList())
     val anchors = mutableListOf<ProjectionAnchor>()
@@ -60,7 +69,9 @@ internal fun buildFascialOverlay(connections: List<FascialConnection>, layer: La
     // The existing occlusion mesh is the intact skin. It is valid only while that skin is
     // opaque and complete; using it after observation hides the exposed deep structures.
     val skinOcclusion = layer.skin && layer.cutawaySide == CutawaySide.NONE
-    connections.filter { it.id in layer.enabledFascialConnections }.forEach { connection ->
+    connections.filter { connection -> connection.id in layer.enabledFascialConnections &&
+        (layer.focusIds.isEmpty() || connection.structureIds.all { it in layer.focusIds })
+    }.forEach { connection ->
         connection.paths.forEach pathLoop@ { path ->
             val surfaceContext = path.kind == "anatomical_context_schematic"
             val visible = when (path.kind) {
@@ -80,14 +91,16 @@ internal fun buildFascialOverlay(connections: List<FascialConnection>, layer: La
                 // their authored anatomical depth, including when the skin is hidden.
                 val id = "fascia-route:${connection.id}|${path.id}|$index"
                 val normal = if (surfaceContext && path.normals.size == path.points.size) path.normals[index] else null
-                anchors += ProjectionAnchor(id, point, normal, occlusionTest = skinOcclusion)
+                anchors += ProjectionAnchor(id, point, normal, occlusionTest = skinOcclusion,
+                    viewSide = connection.annotationSide)
                 id
             }
             lines += FascialOverlayLine(ids, connection.color, connection.id, path.kind)
         }
         if (layer.fasciaTargets) connection.targets.forEach { target ->
             val id = "fascial-target:${target.id}"
-            anchors += ProjectionAnchor(id, target.position, occlusionTest = skinOcclusion)
+            anchors += ProjectionAnchor(id, target.position, occlusionTest = skinOcclusion,
+                viewSide = connection.annotationSide)
             targets += FascialOverlayTarget(id, target, connection.color, connection.id)
         }
     }

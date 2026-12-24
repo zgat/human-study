@@ -94,7 +94,7 @@ class VisibilityPolicyTest {
     }
 
     @Test fun facialSurfacesFollowSkinOrOrganLayersWithoutExposingDeepOrgansInSurfaceView() {
-        val faces = listOf("left cornea", "right sclera", "left iris", "lip", "gingiva of lower jaw")
+        val faces = listOf("left cornea", "right sclera", "left iris", "lip", "gingiva of lower jaw", "external ear")
             .mapIndexed { index, name -> structure("face-$index", "organ").copy(nameEn = name) }
         val lens = structure("lens", "organ").copy(nameEn = "left lens")
         val tooth = structure("tooth", "bone").copy(nameEn = "left upper secondary canine tooth")

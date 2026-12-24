@@ -88,6 +88,7 @@ class AnatomySurfaceView(context: Context) : SurfaceView(context), AutoCloseable
     private val assetLoader: AssetLoader
     private val resourceLoader: ResourceLoader
     private val cutawayMaterial: Material
+    private val eyeMaterial: Material
     private val skybox: Skybox
     private val indirectLight: IndirectLight
     private val lights = ArrayList<Int>()
@@ -149,6 +150,9 @@ class AnatomySurfaceView(context: Context) : SurfaceView(context), AutoCloseable
     private var currentProjections: List<ProjectedAnchor> = emptyList()
     private var pickRevision = 0L
     private var skinOccluder: SkinOccluder? = null
+    private var tissueOccluder: SkinOccluder? = null
+    private var tissueIndex: TissueOcclusion? = null // projectionWorker only
+    private var tissueIds: Set<String>? = null
     private var surfaceRouteProjector: SurfaceRouteProjector? = null
     private var lastRenderNs = 0L
     private var lastProjectionNs = 0L
@@ -188,10 +192,12 @@ class AnatomySurfaceView(context: Context) : SurfaceView(context), AutoCloseable
         materialProvider = UbershaderProvider(engine)
         assetLoader = AssetLoader(engine, materialProvider, EntityManager.get())
         resourceLoader = ResourceLoader(engine, true)
-        cutawayMaterial = context.assets.open("materials/cutaway.filamat").use { stream ->
+        fun loadMaterial(name: String) = context.assets.open("materials/$name.filamat").use { stream ->
             val bytes = stream.readBytes()
             Material.Builder().payload(ByteBuffer.wrap(bytes), bytes.size).build(engine)
         }
+        cutawayMaterial = loadMaterial("cutaway")
+        eyeMaterial = loadMaterial("eye")
         skybox = Skybox.Builder().color(0.025f, 0.038f, 0.055f, 1f).build(engine)
         scene.skybox = skybox
         val ambient = OrbitLighting.ambientIrradiance
@@ -290,6 +296,7 @@ class AnatomySurfaceView(context: Context) : SurfaceView(context), AutoCloseable
         requireMainThread()
         if (closed || visibleIds == ids) return
         visibleIds = ids.toSet()
+        invalidateTissueDepth()
         applyVisibility()
         applyHighlight()
     }
@@ -328,6 +335,7 @@ class AnatomySurfaceView(context: Context) : SurfaceView(context), AutoCloseable
         if (closed || (opaqueSkinOcclusionEnabled == enabled && exteriorStructureIds == exteriorIds)) return
         opaqueSkinOcclusionEnabled = enabled
         exteriorStructureIds = exteriorIds.toSet()
+        invalidateTissueDepth()
         applyVisibility()
     }
 
@@ -343,8 +351,18 @@ class AnatomySurfaceView(context: Context) : SurfaceView(context), AutoCloseable
         if (closed || (cutawaySide == side && cutawayStructureIds == outerIds)) return
         cutawaySide = side
         cutawayStructureIds = outerIds.toSet()
+        invalidateTissueDepth()
         applyVisibility()
         applyHighlight()
+    }
+
+    private fun invalidateTissueDepth() {
+        tissueIds = null
+        tissueOccluder = null
+        if (anchors.none { it.isFascial && !it.occlusionTest }) return
+        ++projectionContentRevision
+        projectionDirty = true
+        projectedPose = null
     }
 
     fun setAnchors(anchors: List<ProjectionAnchor>) {
@@ -393,7 +411,8 @@ class AnatomySurfaceView(context: Context) : SurfaceView(context), AutoCloseable
     }
 
     /** Saves the current orbit once so a sequence of selected points has a stable return view. */
-    fun focusOn(position: Vec3, distance: Float = 0.35f, normal: Vec3? = null, animated: Boolean = true) {
+    fun focusOn(position: Vec3, distance: Float = 0.35f, normal: Vec3? = null, animated: Boolean = true,
+        surfacePoint: Boolean = false) {
         requireMainThread()
         if (closed) return
         if (savedPose == null) savedPose = pose
@@ -405,8 +424,10 @@ class AnatomySurfaceView(context: Context) : SurfaceView(context), AutoCloseable
             else if (dx * dx + dz * dz > 0.0001f) atan2(dx, dz) else pose.yaw
         val pitch = if (normal != null && length > 0.00001f)
             asin((normal.y / length).coerceIn(-1f, 1f)) else 0f
-        moveCamera(pose.copy(target = position, yaw = yaw, pitch = pitch,
-            distance = distance.coerceIn(0.08f, maxDistance)), animated)
+        val destination = pose.copy(target = position, yaw = yaw, pitch = pitch,
+            distance = distance.coerceIn(0.08f, maxDistance))
+        moveCamera(if (surfacePoint && normal != null) destination.exposeSurface(normal, skinOccluder)
+            else destination, animated)
     }
 
     fun restoreCamera() {
@@ -462,7 +483,7 @@ class AnatomySurfaceView(context: Context) : SurfaceView(context), AutoCloseable
         requireMainThread()
         if (closed) return false
         val anchor = anchors.firstOrNull { it.id == id } ?: return false
-        return !anchor.occlusionTest || skinOccluder?.isOccluded(pose.eye(), anchor.position) != true
+        return !anchor.isBlocked(pose.eye(), skinOccluder, tissueOccluder)
     }
 
     private fun moveCamera(destination: OrbitPose, animated: Boolean = true) {
@@ -556,6 +577,7 @@ class AnatomySurfaceView(context: Context) : SurfaceView(context), AutoCloseable
         materialProvider.destroyMaterials()
         materialProvider.destroy()
         engine.destroyMaterial(cutawayMaterial)
+        engine.destroyMaterial(eyeMaterial)
         resourceLoader.destroy()
         lights.forEach {
             scene.remove(it)
@@ -577,6 +599,7 @@ class AnatomySurfaceView(context: Context) : SurfaceView(context), AutoCloseable
         anchors = emptyList()
         priorityAnchorIds = emptySet()
         skinOccluder = null
+        tissueOccluder = null
         surfaceRouteProjector = null
         cameraBookmarks.clear()
         savedPose = null
@@ -759,10 +782,12 @@ class AnatomySurfaceView(context: Context) : SurfaceView(context), AutoCloseable
         if (loadingResources) return
         val manager = engine.renderableManager
         val updatedMaterials = hashSetOf<Long>()
+        val surfaceEyes = AnatomyAppearance.surfaceEyes(referenceSkinIds.any(::isNormallyVisible), visibleIds)
         entitiesById.forEach { (id, entities) ->
             val catalogSkin = id in referenceSkinIds
             val reference = isReferenceSkin(id)
             val selected = id in selectedIds && isNormallyVisible(id)
+            val eye = !selected && id in surfaceEyes
             val cutaway = cutawaySide != 0 && id in cutawayStructureIds && isNormallyVisible(id)
             entities.forEach entityLoop@ { entity ->
                 val instance = manager.getInstance(entity)
@@ -772,15 +797,20 @@ class AnatomySurfaceView(context: Context) : SurfaceView(context), AutoCloseable
                     val appearance = AnatomyAppearance.forMaterialName(original.name)
                     if (appearance != null && updatedMaterials.add(original.nativeObject)) appearance.applyTo(original)
                     val skin = catalogSkin || original.name == "skin"
-                    if (!skin && !reference && !selected && !cutaway) continue
+                    if (!skin && !eye && !reference && !selected && !cutaway) continue
                     // The source skin is BLEND for the optional reference shell. Normal skin
                     // instead uses the lit masked material, giving it the opaque depth/AO pass.
                     val opaqueSkin = skin && !reference
                     // Our GLBs use standard glTF PBR, whose ubershader declares this factor.
-                    val replacement = if (cutaway || opaqueSkin) cutawayMaterial.createInstance("atlas-cutaway")
-                        else MaterialInstance.duplicate(original, "atlas-override")
-                    if (cutaway || opaqueSkin) {
+                    val replacement = when {
+                        eye -> eyeMaterial.createInstance(if (cutaway) "atlas-eye-cutaway" else "atlas-eye")
+                        cutaway || opaqueSkin -> cutawayMaterial.createInstance("atlas-cutaway")
+                        else -> MaterialInstance.duplicate(original, "atlas-override")
+                    }
+                    if (eye || cutaway || opaqueSkin) {
                         replacement.setParameter("cutSign", if (cutaway) cutawaySide.toFloat() else 0f)
+                    }
+                    if (!eye && (cutaway || opaqueSkin)) {
                         val color = appearance?.color() ?: cutawayBaseColors[id]?.getOrNull(primitive)
                             ?: floatArrayOf(1f, 1f, 1f, 1f)
                         replacement.setParameter("baseColorFactor", color[0], color[1], color[2], color[3])
@@ -879,18 +909,36 @@ class AnatomySurfaceView(context: Context) : SurfaceView(context), AutoCloseable
         val height = viewportHeight
         val contentRevision = projectionContentRevision
         val occluder = skinOccluder
+        val exposedIds = if (anchorSnapshot.any { it.isFascial && !it.occlusionTest })
+            tissueIds ?: visibleIds?.filterTo(mutableSetOf(), ::isRendered)?.also { tissueIds = it }
+            else null
         val routeProjector = surfaceRouteProjector
         lastProjectionNs = now
         projectionInFlight = true
         projectionDirty = false
         projectionWorker.execute {
             val prepared = routeProjector?.conform(anchorSnapshot) ?: anchorSnapshot
+            val tissues = try {
+                if (exposedIds != null) {
+                    val index = tissueIndex ?: context.assets.open("models/tissue-occlusion.bin").use {
+                        TissueOcclusion(it.readBytes()).also { loaded -> tissueIndex = loaded }
+                    }
+                    index.forVisible(exposedIds)
+                } else {
+                    tissueIndex?.forVisible(emptySet())
+                    null
+                }
+            } catch (failure: Exception) {
+                Log.e("MeridianAtlas", "Tissue depth unavailable", failure)
+                null
+            }
             val projected = AnchorProjector.project(prepared, projectionSnapshot, viewSnapshot,
-                eye, width, height, occluder)
+                eye, width, height, occluder, tissues)
             main.post {
                 if (!closed) {
                     projectionInFlight = false
                     if (contentRevision == projectionContentRevision) {
+                        tissueOccluder = tissues
                         // Reproject with the current camera, not the worker's older camera frame.
                         projectionCache = ProjectionCache(contentRevision, prepared, projected.map { it.occluded })
                         projectedPose = null
@@ -914,7 +962,7 @@ class AnatomySurfaceView(context: Context) : SurfaceView(context), AutoCloseable
                 .filter { anchor -> anchor.id !in priorityAnchorIds && (currentIds == null || anchor.id in currentIds) }
         }.orEmpty()
         val selected = AnchorProjector.project(anchors.filter { it.id in priorityAnchorIds },
-            projection, viewMatrix, pose.eye(), viewportWidth, viewportHeight, skinOccluder)
+            projection, viewMatrix, pose.eye(), viewportWidth, viewportHeight, skinOccluder, tissueOccluder)
         currentProjections = projected + selected
         onProjection(currentProjections)
         projectedPose = pose

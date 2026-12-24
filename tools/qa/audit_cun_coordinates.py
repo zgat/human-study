@@ -200,6 +200,11 @@ def independent_model_references(g):
             refs[name] = {'position': [float(midpoint[0]), float(y), float(midpoint[2])],
                 'sourceStructureIds': [fid], 'extraction': 'Actual source patella maximum/minimum Y',
                 'limitation': '真实髌骨网格极值；尚未经专业复核髌底内外侧端和体表髌尖。'}
+        fid = g.find(f'{side} femur'); v = g.vertices(fid)
+        proximal = v[v[:, 1] > v[:, 1].max() - .090]
+        refs['trochanter'] = {'position': proximal[np.argmax(abs(proximal[:, 0]))].tolist(),
+            'sourceStructureIds': [fid], 'extraction': 'Lateral extremum of the proximal 90 mm of the femur',
+            'limitation': '股骨近端外侧极值代理，未专业确认大转子体表标志。'}
         fid = g.find(f'{side} hip bone'); v = g.vertices(fid)
         q = v[(abs(v[:, 0]) < .02) & (v[:, 2] > .11)]
         refs['pubic-top'] = {'position': [sign * .005, float(q[:, 1].max()), float(q[:, 2].max())],
@@ -249,7 +254,7 @@ def fresh_regional_review(point, constraint, instance, g, points, code, referenc
     """Current-coordinate checks independent of the frozen regional audit.
 
     Only explicit standard chains yield millimetre expectations. In particular,
-    absent greater-trochanter/gluteal-fold/甲角/hairline references stay absent.
+    absent gluteal-fold/甲角/hairline references stay absent.
     """
     position = np.asarray(instance['anchor']['position'], dtype=float)
     side = instance['side'] if instance['side'] in references else 'left'
@@ -338,10 +343,8 @@ def fresh_regional_review(point, constraint, instance, g, points, code, referenc
         actual['missingReferences'] = ['local-direction-cun-scale-and-surface-path']
         return actual
     if pid in {'gb31', 'gb32'}:
-        actual.update(reference=refs['popliteal-plane'], heightAbovePoplitealProxyMm=float((position[1] - refs['popliteal-plane']['position'][1]) * 1000),
-            reason='标准股外大转子—腘纹19寸链缺少经独立确认的大转子标志；保留腘纹代理上实际高度，禁止借前股18寸给出合格数值。',
-            missingReferences=['greater-trochanter', 'reviewed-popliteal-crease'], requiredSegmentCun=19)
-        return actual
+        return measure('trochanter', 'popliteal-plane', 19, 'popliteal-plane', 'superior',
+                       'lateral-thigh-19-proxy', 'greater_trochanter')
     if pid in {'bl37', 'bl38'}:
         gluteal = named('bl36')
         gluteal['limitation'] = '保留的BL36仅作臀沟参考穴代理，未独立识别真实臀沟。'
@@ -447,8 +450,8 @@ def inspect_constraint(point, constraint, instance, g, points, code, references=
             'baseAlignmentResidualMm': float(np.linalg.norm(reconstructed[0][0] - base) * 1000) if reconstructed else None,
             'endpointAlignmentResidualMm': float(np.linalg.norm(reconstructed[-1][1] - position) * 1000) if reconstructed else None,
             'basePointId': 'gb22', 'basePositionMetres': base,
-            'baseHeightAndMidaxillaryLineVerified': False, 'fourthInterspaceHeightCorrected': False,
-            'reason': '只复核既有GB22基点到GB23的26mm连续皮肤教学弧长；腋部模型缺口、基点高度及腋中线仍未校，不能计作完整1B-cun医学校准。'}
+            'baseHeightAndMidaxillaryLineVerified': False, 'fourthInterspaceHeightCorrected': evidence.get('fourthInterspaceHeightCorrected', False),
+            'reason': '按连续三角面复核26毫米体表弧长。肋间高度另以骨网格核对，腋中线与个体寸距尚未专业标定。'}
     if point['id'] == 'gb28':
         return {'instanceId': instance['id'], 'status': 'named-landmark-not-established',
             'independentMeasurement': True,
@@ -625,7 +628,7 @@ def app_review_zh(entry):
         label = constraint['normalizedClause'].strip('；;，,。')
         statuses = {r['status'] for r in reviews}
         if 'relative-surface-spacing-only-base-not-localized' in statuses:
-            sentences.append(f'{label}：沿现有渊腋基点的连续体表教学弧长为{millimetres([r.get("actualDistanceMm") for r in reviews])}毫米；渊腋的第四肋间高度与腋中线仍待校。')
+            sentences.append(f'{label}，从渊腋向前的连续体表教学弧长为{millimetres([r.get("actualDistanceMm") for r in reviews])}毫米。腋中线与个体寸距仍待专业标定。')
         elif numeric:
             expected = millimetres([r['expectedDistanceMm'] for r in numeric])
             bad = [r for r in numeric if abs(r.get('signedDeviationMm', 0)) > NUMERIC_TOLERANCE_MM]

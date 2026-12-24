@@ -1,10 +1,4 @@
-"""Relative GB23 spacing on the source skin, without moving the unreviewed GB22.
-
-The exact horizontal mesh contour below is a teaching measurement, not a new
-fourth-interspace or midaxillary localization. The source skin near the expected
-upper axilla merges into the arm; this module must not hide that limitation by
-moving the GB22 reference forward or binding it to an upper-arm triangle.
-"""
+"""Fourth interspace on the chest side of the fused axillary fold, BodyParts3D 4.0."""
 from __future__ import annotations
 
 from collections import defaultdict
@@ -13,9 +7,20 @@ import numpy as np
 POINT_IDS = frozenset({'gb23'})
 TEACHING_CUN_METRES = .104 / 4
 EPS = 1e-10
-LIMITATION_ZH = ('腋部模型受限，渊腋基点的高度及腋中线位置仍待专业校对；'
-                 '辄筋仅沿现有基点所在的真实皮肤横截曲线校正相对教学间距，'
-                 '没有校正第四肋间高度，不能作为个体取穴坐标。')
+LIMITATION_ZH = ('两点按模型第4肋间复核，沿皮肤向前相隔26毫米。'
+                 '上臂与躯干在腋部相接，腋中线采用胸壁侧可见折沿近似，仍待专业审校。')
+
+# Pinned skin vertices on the exposed thoracic side of the axillary fold.
+# Both ends must lie inside the local fourth gap in coronal AND radial sections.
+FOLD = {'left': (86340, (.166093, 1.3030812, .119421)),
+        'right': (15461, (-.167927, 1.3037612, .119134))}
+
+def base_binding(side, vertices):
+    number, expected = FOLD[side]
+    point = vertices[number-1]
+    if np.linalg.norm(point-expected) > 1e-7:
+        raise ValueError('Axillary landmark no longer matches the source mesh')
+    return {'sourceVertex': number, 'position': np.round(point, 7).tolist()}
 
 
 def section_points(vertices, faces, axis, value):
@@ -155,6 +160,16 @@ def locate(side, base_anchor, mesh_for):
     result = trace_contour(vertices, faces, source_vertex, TEACHING_CUN_METRES,
                            sign, lateral_limit)
 
+    local_sections = []
+    for point in [base, result['position']]:
+        levels = []
+        for v, f in [(fourth, fourth_faces), (fifth, fifth_faces)]:
+            cut = section_points(v, f, 2, point[2])
+            levels.append(cut[sign * cut[:, 0] > 0, 1])
+        bottom, top = float(max(levels[1])), float(min(levels[0]))
+        if not bottom < point[1] < top:
+            raise ValueError('Point outside local fourth interspace')
+        local_sections.append(dict(z=float(point[2]), lowerY=bottom, upperY=top))
     lateral_fourth = fourth[np.argmax(sign * fourth[:, 0])]
     lateral_fifth = fifth[np.argmax(sign * fifth[:, 0])]
     reference_z = float((lateral_fourth[2] + lateral_fifth[2]) / 2)
@@ -170,15 +185,16 @@ def locate(side, base_anchor, mesh_for):
         raise ValueError('Cannot identify the local projected fourth interspace')
     expected_y = float((lower_fourth[1] + upper_fifth[1]) / 2)
     evidence = {
-        'construction': 'existing-gb22-horizontal-skin-contour-relative-spacing-only',
+        'construction': 'fourth-interspace-axillary-fold-horizontal-source-contour',
+        'localSectionsMetres': local_sections,
         'reviewStatus': 'provisional-pending-professional-localization-review',
         'basePointId': 'gb22', 'basePositionMetres': base.tolist(),
-        'baseSourceVertex': source_vertex + 1, 'basePositionChanged': False,
+        'baseSourceVertex': source_vertex + 1, 'basePositionChanged': True,
         'baseHeightAndMidaxillaryLineVerified': False,
-        'fourthInterspaceHeightCorrected': False,
+        'fourthInterspaceHeightCorrected': True,
         'teachingCunMetres': TEACHING_CUN_METRES,
         'teachingCunBasis': 'Existing ST16 chest teaching column |X|=0.104 m / 4; model-specific teaching reference, not a measured or medically calibrated B-cun.',
-        'measurement': 'Anterior (+Z) traversal of one continuous horizontal source-skin triangle contour at the unchanged GB22 height; sum of in-triangle segments, not endpoint chord or screen pixels.',
+        'measurement': 'Sum of continuous, anterior horizontal source-skin segments from GB22 within the fourth interspace.',
         'pathArcLengthMetres': result['arcLengthMetres'],
         'pathChordLengthMetres': float(np.linalg.norm(result['position'] - base)),
         'pathPointsMetres': result['points'].tolist(), 'pathSegments': result['segments'],

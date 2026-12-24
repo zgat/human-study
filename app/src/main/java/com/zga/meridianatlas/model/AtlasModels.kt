@@ -4,7 +4,7 @@ data class Vec3(val x: Float, val y: Float, val z: Float)
 enum class ModelQuality { LOW, STANDARD }
 enum class CameraPreset { FRONT, BACK, LEFT, RIGHT, RESET }
 data class ProjectionAnchor(val id: String, val position: Vec3, val normal: Vec3? = null,
-    val occlusionTest: Boolean = true)
+    val occlusionTest: Boolean = true, val viewSide: Vec3? = null)
 data class ProjectedAnchor(val id: String, val xPx: Float, val yPx: Float, val depth: Float,
     val frontFacing: Boolean, val visible: Boolean, val occluded: Boolean = false)
 data class FrameStats(val fps: Float, val frameTimeMs: Float, val frameCount: Long = 0L)

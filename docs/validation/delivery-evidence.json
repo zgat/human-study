@@ -1,9 +1,9 @@
 {
-  "applicationVersion": "0.5.9",
+  "applicationVersion": "0.5.11",
   "apk": {
-    "path": "outputs/human-study-0.5.9-arm64.apk",
-    "bytes": 125642908,
-    "sha256": "bc490a7b837c500d342bb099f52f1797be7ea638184cd12bae5ac72edb36d708"
+    "path": "outputs/human-study-0.5.11-arm64.apk",
+    "bytes": 127949811,
+    "sha256": "801869607ea793182db4c8e115c25459fb5ad72c33be0fe882754ee18e733c4d"
   },
   "package": "com.zga.meridianatlas",
   "checks": {
@@ -27,18 +27,18 @@
   "assets": [
     {
       "path": "anatomy.json",
-      "bytes": 2136568,
-      "sha256": "9cf2b598b0e4cd61ed3f2f8092bcc65f7cd471d02f37b9f50307e45ba52ab93b"
+      "bytes": 2145357,
+      "sha256": "aa40b400792a59eeb17086c7e786c6bb8ffe7b68926654cb11fffb8dec1e15ab"
     },
     {
       "path": "content/acupoints.json",
-      "bytes": 1966476,
-      "sha256": "ce6b3a9d157fbb40d826b74eedc8c6f5d6eae88f121c85ec3c1189829ece576d"
+      "bytes": 2003241,
+      "sha256": "c6e5c27d4474f195868969ec60e00c1f17951e8b7102cdb54738483c9ee78925"
     },
     {
       "path": "content/fascia.json",
-      "bytes": 1970286,
-      "sha256": "fad1312eae8ddb0cf0f7ecb0a53248703510b7f17cc34ede9ed966fefd88328e"
+      "bytes": 1975400,
+      "sha256": "fb5ce8a19b93330fefee34737dfbb92116dbf6ce3da2fcae7cc8c1131aa8d635"
     },
     {
       "path": "content/landmarks.json",
@@ -47,8 +47,8 @@
     },
     {
       "path": "content/meridians.json",
-      "bytes": 183811,
-      "sha256": "9e1a589bda74113cfc0c0c875a9446eae7155f3509b388cb0d9cd6523010df3d"
+      "bytes": 185937,
+      "sha256": "c4ef515cebdd465880753afdf0b2cd86684e79d09daf987b052484ea818d937a"
     },
     {
       "path": "content/organ-landmarks.json",
@@ -59,6 +59,11 @@
       "path": "content/sources.json",
       "bytes": 35142,
       "sha256": "690417de6b1e760a0615ee76fb105d158dbdf005975a99347f1c2c142fa02a2a"
+    },
+    {
+      "path": "licenses/Apache-2.0.txt",
+      "bytes": 11358,
+      "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
     },
     {
       "path": "licenses/CC-BY-4.0.txt",
@@ -87,23 +92,23 @@
     },
     {
       "path": "licenses/MODEL-NOTICE.md",
-      "bytes": 3556,
-      "sha256": "e4ba37f2e99e55591bd621bc84660c8e09220c3d3a632605ac412f9448e4ecfd"
+      "bytes": 3625,
+      "sha256": "c353be0b9c31cbba129882020fc74894109e13a00332e44ec090b263c658bf21"
     },
     {
-      "path": "licenses/PROJECT-Apache-2.0.txt",
-      "bytes": 11358,
-      "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
+      "path": "licenses/PROJECT-LICENSE.txt",
+      "bytes": 3565,
+      "sha256": "138ed68fb8720b6e588d061ffb29d0bc3d6a8085dbe344a2f772ed3d3e781596"
     },
     {
       "path": "licenses/PROJECT-NOTICE.md",
-      "bytes": 2156,
-      "sha256": "06c4571d6dc20fd3e83852377da800d9191bef6be3c89b26516ddbadb89da451"
+      "bytes": 2426,
+      "sha256": "237c5de946e66cdf871ec01ef220d5b376c63b5b4332a81500a55e4b5f16e43d"
     },
     {
       "path": "licenses/TARA-NOTICE.md",
-      "bytes": 7915,
-      "sha256": "ec87ef063bd1fe74915634720b8c12a7e542161f09e60359c84d5aafb818b963"
+      "bytes": 7897,
+      "sha256": "086f1ae3104c5ebc5f40f1ff8f296c574bbcf0aa9901affe4aa5012c8c10a984"
     },
     {
       "path": "licenses/Z-Anatomy-upstream.txt",
@@ -121,19 +126,29 @@
       "sha256": "5b5bed871f55c1256e6a556cabc9ac05181bcc29aebfdee830f54b3a8a582543"
     },
     {
+      "path": "materials/eye.filamat",
+      "bytes": 17851,
+      "sha256": "7dd2be6448352a2a8921e8391715f7365f6350079342e7fc3d261f2957a9621e"
+    },
+    {
       "path": "models/body-low.glb",
-      "bytes": 51370856,
-      "sha256": "732db523e4fc217f575c944b7ca1dcfd169231d01aa4b128f7c992428bea1042"
+      "bytes": 51370900,
+      "sha256": "6448babd3a0cdbb074e8b39223e02595555384ed03de4f936268a5e1c452a141"
     },
     {
       "path": "models/body-standard.glb",
-      "bytes": 63196840,
-      "sha256": "a9db567003aefceae40bab4930dfc709b95031025fad59a8018465b2dbb8b0ba"
+      "bytes": 63196884,
+      "sha256": "79ba3b1b6352abb4abba67e116eead3afcf0d37d5cd94bca830cd5390ebe6822"
     },
     {
       "path": "models/skin-occlusion.bin",
       "bytes": 1800008,
       "sha256": "69d81671883717189708d2609aac4eb180d6c0ab17c535d83941c7fb640f80a4"
+    },
+    {
+      "path": "models/tissue-occlusion.bin",
+      "bytes": 6990338,
+      "sha256": "9c4dc1d43fb4e0e15eb93b4dfb802735a999c4c3e93d6540149b843238ccc48b"
     },
     {
       "path": "third_party/tara/acupoints-1.7.2.ttl",

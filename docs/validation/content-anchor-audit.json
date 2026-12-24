@@ -11,7 +11,7 @@
       "nameZh": "中府",
       "instances": 2,
       "methods": [
-        "regional-cun-and-rib-landmark-surface-projection"
+        "horizontal-first-interspace-level-provisional"
       ],
       "reviewStatus": "provisional"
     },
@@ -20,7 +20,7 @@
       "nameZh": "云门",
       "instances": 2,
       "methods": [
-        "regional-cun-and-rib-landmark-surface-projection"
+        "coracoid-anterior-prominence-provisional"
       ],
       "reviewStatus": "provisional"
     },
@@ -416,7 +416,7 @@
       "nameZh": "屋翳",
       "instances": 2,
       "methods": [
-        "regional-cun-and-rib-landmark-surface-projection"
+        "radial-interspace-2-provisional"
       ],
       "reviewStatus": "provisional"
     },
@@ -425,7 +425,7 @@
       "nameZh": "膺窗",
       "instances": 2,
       "methods": [
-        "regional-cun-and-rib-landmark-surface-projection"
+        "radial-interspace-3-provisional"
       ],
       "reviewStatus": "provisional"
     },
@@ -443,7 +443,7 @@
       "nameZh": "乳根",
       "instances": 2,
       "methods": [
-        "regional-cun-and-rib-landmark-surface-projection"
+        "radial-interspace-5-provisional"
       ],
       "reviewStatus": "provisional"
     },
@@ -704,7 +704,7 @@
       "nameZh": "大都",
       "instances": 2,
       "methods": [
-        "tarsal-metatarsal-surface-projection"
+        "local-limb-landmark-ray-provisional"
       ],
       "reviewStatus": "provisional"
     },
@@ -731,7 +731,7 @@
       "nameZh": "商丘",
       "instances": 2,
       "methods": [
-        "tarsal-metatarsal-surface-projection"
+        "local-limb-landmark-ray-provisional"
       ],
       "reviewStatus": "provisional"
     },
@@ -839,7 +839,7 @@
       "nameZh": "食窦",
       "instances": 2,
       "methods": [
-        "regional-cun-and-rib-landmark-surface-projection"
+        "radial-interspace-5-provisional"
       ],
       "reviewStatus": "provisional"
     },
@@ -848,7 +848,7 @@
       "nameZh": "天溪",
       "instances": 2,
       "methods": [
-        "regional-cun-and-rib-landmark-surface-projection"
+        "radial-interspace-4-provisional"
       ],
       "reviewStatus": "provisional"
     },
@@ -857,7 +857,7 @@
       "nameZh": "胸乡",
       "instances": 2,
       "methods": [
-        "regional-cun-and-rib-landmark-surface-projection"
+        "radial-interspace-3-provisional"
       ],
       "reviewStatus": "provisional"
     },
@@ -866,7 +866,7 @@
       "nameZh": "周荣",
       "instances": 2,
       "methods": [
-        "regional-cun-and-rib-landmark-surface-projection"
+        "radial-interspace-2-provisional"
       ],
       "reviewStatus": "provisional"
     },
@@ -992,7 +992,7 @@
       "nameZh": "腕骨",
       "instances": 2,
       "methods": [
-        "segment-bone-proportional-cun"
+        "local-limb-landmark-ray-provisional"
       ],
       "reviewStatus": "provisional"
     },
@@ -1001,7 +1001,7 @@
       "nameZh": "阳谷",
       "instances": 2,
       "methods": [
-        "segment-bone-proportional-cun"
+        "local-limb-landmark-ray-provisional"
       ],
       "reviewStatus": "provisional"
     },
@@ -1406,7 +1406,7 @@
       "nameZh": "上髎",
       "instances": 2,
       "methods": [
-        "sacral-region-landmark-projection-provisional"
+        "posterior-sacral-aperture-provisional"
       ],
       "reviewStatus": "provisional"
     },
@@ -1415,7 +1415,7 @@
       "nameZh": "次髎",
       "instances": 2,
       "methods": [
-        "sacral-region-landmark-projection-provisional"
+        "posterior-sacral-aperture-provisional"
       ],
       "reviewStatus": "provisional"
     },
@@ -1424,7 +1424,7 @@
       "nameZh": "中髎",
       "instances": 2,
       "methods": [
-        "sacral-region-landmark-projection-provisional"
+        "posterior-sacral-aperture-provisional"
       ],
       "reviewStatus": "provisional"
     },
@@ -1433,7 +1433,7 @@
       "nameZh": "下髎",
       "instances": 2,
       "methods": [
-        "sacral-region-landmark-projection-provisional"
+        "posterior-sacral-aperture-provisional"
       ],
       "reviewStatus": "provisional"
     },
@@ -1640,7 +1640,7 @@
       "nameZh": "承山",
       "instances": 2,
       "methods": [
-        "segment-bone-proportional-cun"
+        "local-limb-landmark-ray-provisional"
       ],
       "reviewStatus": "provisional"
     },
@@ -1928,7 +1928,7 @@
       "nameZh": "步廊",
       "instances": 2,
       "methods": [
-        "regional-cun-and-rib-landmark-surface-projection"
+        "radial-interspace-5-provisional"
       ],
       "reviewStatus": "provisional"
     },
@@ -1937,7 +1937,7 @@
       "nameZh": "神封",
       "instances": 2,
       "methods": [
-        "regional-cun-and-rib-landmark-surface-projection"
+        "radial-interspace-4-provisional"
       ],
       "reviewStatus": "provisional"
     },
@@ -1946,7 +1946,7 @@
       "nameZh": "灵墟",
       "instances": 2,
       "methods": [
-        "regional-cun-and-rib-landmark-surface-projection"
+        "radial-interspace-3-provisional"
       ],
       "reviewStatus": "provisional"
     },
@@ -1955,7 +1955,7 @@
       "nameZh": "神藏",
       "instances": 2,
       "methods": [
-        "regional-cun-and-rib-landmark-surface-projection"
+        "radial-interspace-2-provisional"
       ],
       "reviewStatus": "provisional"
     },
@@ -1964,7 +1964,7 @@
       "nameZh": "彧中",
       "instances": 2,
       "methods": [
-        "regional-cun-and-rib-landmark-surface-projection"
+        "radial-interspace-1-provisional"
       ],
       "reviewStatus": "provisional"
     },
@@ -1973,7 +1973,7 @@
       "nameZh": "俞府",
       "instances": 2,
       "methods": [
-        "regional-cun-and-rib-landmark-surface-projection"
+        "inferior-clavicular-edge-provisional"
       ],
       "reviewStatus": "provisional"
     },
@@ -1982,7 +1982,7 @@
       "nameZh": "天池",
       "instances": 2,
       "methods": [
-        "regional-cun-and-rib-landmark-surface-projection"
+        "radial-interspace-4-provisional"
       ],
       "reviewStatus": "provisional"
     },
@@ -2054,7 +2054,7 @@
       "nameZh": "中冲",
       "instances": 2,
       "methods": [
-        "digit-phalanx-tip-surface-projection"
+        "local-limb-landmark-ray-provisional"
       ],
       "reviewStatus": "provisional"
     },
@@ -2090,7 +2090,7 @@
       "nameZh": "阳池",
       "instances": 2,
       "methods": [
-        "segment-bone-proportional-cun"
+        "local-limb-landmark-ray-provisional"
       ],
       "reviewStatus": "provisional"
     },
@@ -2234,7 +2234,7 @@
       "nameZh": "角孙",
       "instances": 2,
       "methods": [
-        "auricular-posterior-regional-projection"
+        "local-pinna-landmark-provisional"
       ],
       "reviewStatus": "provisional"
     },
@@ -2324,7 +2324,7 @@
       "nameZh": "曲鬓",
       "instances": 2,
       "methods": [
-        "regional-face-landmark-projection"
+        "local-pinna-landmark-provisional"
       ],
       "reviewStatus": "provisional"
     },
@@ -2459,7 +2459,7 @@
       "nameZh": "渊腋",
       "instances": 2,
       "methods": [
-        "regional-cun-and-rib-landmark-surface-projection"
+        "fourth-interspace-thoracic-fold-provisional"
       ],
       "reviewStatus": "provisional"
     },
@@ -2468,7 +2468,7 @@
       "nameZh": "辄筋",
       "instances": 2,
       "methods": [
-        "side-chest-relative-surface-spacing-only-provisional"
+        "fourth-interspace-contour-provisional"
       ],
       "reviewStatus": "provisional"
     },
@@ -2477,7 +2477,7 @@
       "nameZh": "日月",
       "instances": 2,
       "methods": [
-        "regional-cun-and-rib-landmark-surface-projection"
+        "anterior-seventh-eighth-rib-end-proxy-provisional"
       ],
       "reviewStatus": "provisional"
     },
@@ -2540,7 +2540,7 @@
       "nameZh": "风市",
       "instances": 2,
       "methods": [
-        "segment-bone-proportional-cun"
+        "local-limb-landmark-ray-provisional"
       ],
       "reviewStatus": "provisional"
     },
@@ -2549,7 +2549,7 @@
       "nameZh": "中渎",
       "instances": 2,
       "methods": [
-        "segment-bone-proportional-cun"
+        "local-limb-landmark-ray-provisional"
       ],
       "reviewStatus": "provisional"
     },
@@ -2675,7 +2675,7 @@
       "nameZh": "行间",
       "instances": 2,
       "methods": [
-        "tarsal-metatarsal-surface-projection"
+        "local-limb-landmark-ray-provisional"
       ],
       "reviewStatus": "provisional"
     },
@@ -2693,7 +2693,7 @@
       "nameZh": "中封",
       "instances": 2,
       "methods": [
-        "segment-bone-proportional-cun"
+        "local-limb-landmark-ray-provisional"
       ],
       "reviewStatus": "provisional"
     },
@@ -2720,7 +2720,7 @@
       "nameZh": "膝关",
       "instances": 2,
       "methods": [
-        "segment-bone-proportional-cun"
+        "local-limb-landmark-ray-provisional"
       ],
       "reviewStatus": "provisional"
     },
@@ -2783,7 +2783,7 @@
       "nameZh": "期门",
       "instances": 2,
       "methods": [
-        "regional-cun-and-rib-landmark-surface-projection"
+        "radial-interspace-6-provisional"
       ],
       "reviewStatus": "provisional"
     },
@@ -3197,7 +3197,7 @@
       "nameZh": "膻中",
       "instances": 1,
       "methods": [
-        "midline-landmark-proportional-cun"
+        "bilateral-parasternal-level-provisional"
       ],
       "reviewStatus": "provisional"
     },
@@ -3206,7 +3206,7 @@
       "nameZh": "玉堂",
       "instances": 1,
       "methods": [
-        "midline-landmark-proportional-cun"
+        "bilateral-parasternal-level-provisional"
       ],
       "reviewStatus": "provisional"
     },
@@ -3215,7 +3215,7 @@
       "nameZh": "紫宫",
       "instances": 1,
       "methods": [
-        "midline-landmark-proportional-cun"
+        "bilateral-parasternal-level-provisional"
       ],
       "reviewStatus": "provisional"
     },
@@ -3224,7 +3224,7 @@
       "nameZh": "华盖",
       "instances": 1,
       "methods": [
-        "midline-landmark-proportional-cun"
+        "bilateral-parasternal-level-provisional"
       ],
       "reviewStatus": "provisional"
     },
@@ -3305,7 +3305,7 @@
       "nameZh": "耳尖",
       "instances": 2,
       "methods": [
-        "craniofacial-landmark-projection-provisional"
+        "local-pinna-landmark-provisional"
       ],
       "reviewStatus": "provisional"
     },
@@ -3368,7 +3368,7 @@
       "nameZh": "翳明",
       "instances": 2,
       "methods": [
-        "cervical-surface-landmark-provisional"
+        "local-pinna-landmark-provisional"
       ],
       "reviewStatus": "provisional"
     },
@@ -3386,7 +3386,7 @@
       "nameZh": "牵正",
       "instances": 2,
       "methods": [
-        "craniofacial-landmark-projection-provisional"
+        "local-pinna-landmark-provisional"
       ],
       "reviewStatus": "provisional"
     },
@@ -3539,7 +3539,7 @@
       "nameZh": "中泉",
       "instances": 2,
       "methods": [
-        "dorsal-wrist-surface-projection"
+        "local-limb-landmark-ray-provisional"
       ],
       "reviewStatus": "provisional"
     },
@@ -3593,7 +3593,7 @@
       "nameZh": "八邪",
       "instances": 8,
       "methods": [
-        "interdigital-web-surface-projection"
+        "interdigital-web-dorsal-skin-ray"
       ],
       "reviewStatus": "provisional"
     },
@@ -3723,12 +3723,5 @@
       ],
       "reviewStatus": "provisional"
     }
-  ],
-  "sourceAsset": {
-    "path": "app/src/main/assets/content/acupoints.json",
-    "bytes": 1966476,
-    "sha256": "ce6b3a9d157fbb40d826b74eedc8c6f5d6eae88f121c85ec3c1189829ece576d"
-  },
-  "auditScope": "entry-method-metadata-only-not-new-medical-calibration",
-  "boundaryZh": "本清单仅核对最终资产中的条目、实例及定位方法元数据；不代表重新完成逐穴定位或专业医学审校。"
+  ]
 }

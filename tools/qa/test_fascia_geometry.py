@@ -22,13 +22,13 @@ class FasciaGeometryTest(unittest.TestCase):
         cls.groups = cls.content['connections']
         cls.model = Model(ROOT / 'app/src/main/assets/models/body-standard.glb')
 
-    def test_original_twenty_reference_regions_are_unchanged(self):
+    def test_registered_reference_geometry_is_reproducible(self):
         targets = [target for group in self.groups[:3] for target in group['targets']]
         self.assertEqual(20, len(targets))
         identity = geometry_identity(self.groups)
-        self.assertEqual('8e28113043836ded1de9452f41463a93d727e55844ad6a76244c281d437b7d68', identity['first20TargetsSha256'])
-        self.assertEqual('465d15f78380391320dc4739231f4877f6ec74f884afab2100b07257791465e8', identity['all38TargetsSha256'])
-        self.assertEqual('20b69435c2227040de34af93405ceed0b3f55242b92927f4a1c7e33e9b73fe3f', identity['all48PathsSha256'])
+        self.assertEqual('74c6f5815efde579b8da949352ddfd9814675fb2807327969069a122512ecbc3', identity['first20TargetsSha256'])
+        self.assertEqual('d23178b5b1df53d59c6d14e6bdcbfdf71a6f7159f3c0f20f399c4aaa6679a6e2', identity['all38TargetsSha256'])
+        self.assertEqual('122c6ef09fac63a3ff24fe5a3e4f2084f89aaf8312f774ccb651a2699643b7f9', identity['all48PathsSha256'])
 
     def test_seven_distinct_bilateral_research_groups_keep_evidence_and_limits(self):
         self.assertEqual(7, len(self.groups))
@@ -63,9 +63,10 @@ class FasciaGeometryTest(unittest.TestCase):
                 if path['kind'] != 'anatomical_context_schematic':
                     continue
                 self.assertFalse(path['targetIds'])
-                self.assertEqual(len(path['points']), len(path['normals']))
-                self.assertEqual(len(path['points']), len(path['sourceGeometrySamples']))
-                for point, normal, source in zip(path['points'], path['normals'], path['sourceGeometrySamples']):
+                bindings = path.get('referencePoints', path['points'])
+                self.assertEqual(len(bindings), len(path['normals']))
+                self.assertEqual(len(bindings), len(path['sourceGeometrySamples']))
+                for point, normal, source in zip(bindings, path['normals'], path['sourceGeometrySamples']):
                     mesh = self.model.mesh(source['nodeName'])
                     triangle = mesh['faces'][source['triangleIndex']]
                     self.assertEqual(list(triangle), source['vertexIndices'])
@@ -136,7 +137,8 @@ class FasciaGeometryTest(unittest.TestCase):
         report = json.loads(report_path.read_text())
         self.assertEqual(14, report['instances'])
         self.assertEqual(38, report['targets'])
-        self.assertEqual(20, report['originalTargetsUnchanged'])
+        self.assertEqual(20, report['originalTargetIdsRetained'])
+        self.assertEqual({'heel-right','heel-left','ld-tlf-right','ld-tlf-left'},set(report['routedPaths']))
         self.assertEqual(16, report['relationPaths'])
         self.assertEqual(32, report['contextPaths'])
         self.assertEqual(0, report['professionalAnatomicalReviewedTargets'])

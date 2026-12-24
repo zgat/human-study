@@ -29,6 +29,7 @@ for p in points:
   if i['side']=='right':assert q[0]<=.005,i['id']
   positions[tuple(q)].append(i['id'])
 assert len(allids)==len(set(allids))==843
+assert len(positions)==len(allids),[ids for ids in positions.values() if len(ids)>1]
 # Independently reconstruct every stored anchor from the source OBJ vertex or
 # triangle barycentric coordinates. Rounded JSON positions tolerate < 0.1 micrometre.
 mesh_cache={};archive=None;zmap={};max_distance=0.;normal_error=0.;pairs=[]
@@ -67,15 +68,23 @@ assert all(sid in sources for p in points for sid in p.get('functionSourceIds',[
 assert collections.Counter(x['routeType'] for x in r)=={'primary':12,'extraordinary':8}
 for route in r:
  assert route['paths'] and all(pid in index for pid in route['pointIds']+route['associatedPointIds'])
+ linked=set()
  for path in route['paths']:
   assert type(path['internal']) is bool and len(path['points'])>=2
   assert path['reviewStatus']=='provisional'
   assert all(len(q)==3 and all(math.isfinite(v) for v in q) for q in path['points'])
+  if path['internal'] or path['id']=='DAI-circumference':continue
+  assert len(path['pointIds'])==len(path['points']),path['id']
+  for pid,pos in zip(path['pointIds'],path['points']):
+   assert any(i['side'] in (path['side'],'midline') and i['anchor']['position']==pos for i in index[pid]['instances']),(path['id'],pid)
+   linked.add(pid)
+  assert all(a!=b for a,b in zip(path['points'],path['points'][1:])),path['id']
+ assert not set(route['pointIds'])-linked,(route['id'],set(route['pointIds'])-linked)
 for p in points:
  for i in p['instances']:
   if p['viewPreset']=='oral':assert i['anchor']['sourceSurface'] in ['FJ1252','FJ2761']
   if p['viewPreset']=='nasal':assert i['anchor']['sourceSurface'] in ['FJ3263','FJ3369']
-report={'schemaVersion':1,'checksPassed':True,'entries':413,'meridianEntries':362,'extraEntries':51,'instances':843,'routes':20,'paths':sum(len(x['paths']) for x in r),'sourceIds':sorted(sources),'medicalReviewedInstances':0,'geometry':{'sourceSurfaceReconstructionMaxDistanceMetres':max_distance,'normalUnitLengthMaxError':normal_error,'pairedInstances':len(pairs),'maxMirrorDifferenceMetres':max_mirror,'mirrorDifferenceThresholdMetres':.025,'normalAndViewIdPresent':True},'coincidentCoordinateGroups':[{'position':list(k),'instanceIds':v,'reviewStatus':'pending-coincidence-review'} for k,v in positions.items() if len(v)>1],'boundariesZh':['检查证明目录、引用、实例数量与几何范围一致，不代表专业医学审校。','部分独立条目在当前分辨率和初步定位下共点，清单保留供后续精细校对。','经外奇穴公开副本仍需与正式出版社版逐条比对。']}
+report={'schemaVersion':1,'checksPassed':True,'entries':413,'meridianEntries':362,'extraEntries':51,'instances':843,'routes':20,'paths':sum(len(x['paths']) for x in r),'sourceIds':sorted(sources),'medicalReviewedInstances':0,'geometry':{'sourceSurfaceReconstructionMaxDistanceMetres':max_distance,'normalUnitLengthMaxError':normal_error,'pairedInstances':len(pairs),'maxMirrorDifferenceMetres':max_mirror,'mirrorDifferenceThresholdMetres':.025,'normalAndViewIdPresent':True},'coincidentCoordinateGroups':[{'position':list(k),'instanceIds':v,'reviewStatus':'pending-coincidence-review'} for k,v in positions.items() if len(v)>1],'boundariesZh':['检查证明目录、引用、实例数量与几何范围一致，不代表专业医学审校。','不同条目没有完全重合的坐标，近邻关系仍待专业校对。','经外奇穴公开副本仍需与正式出版社版逐条比对。']}
 report['functions']={'describedEntries':413,'traditionalIndicationSummaries':408,'contextOnlyEntries':4,'referenceOnlyEntries':1,'professionalReviewedEntries':0}
 report['routeColors']={'count':20,'unique':True}
 (ROOT/'manifests/content-validation.json').write_text(json.dumps(report,ensure_ascii=False,indent=2)+'\n')

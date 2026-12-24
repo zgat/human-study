@@ -8,7 +8,7 @@ PRIMARY={
 'SP':('足大趾经下肢内侧、腹部至胸侧。',[[f'sp{i}' for i in range(1,22)]]),
 'HT':('腋窝经上肢内侧、掌侧至小指。',[[f'ht{i}' for i in range(1,10)]]),
 'SI':('小指经上肢后内侧、肩胛、颈侧至耳前。',[[f'si{i}' for i in range(1,20)]]),
-'BL':('目内眦经头背、腰骶、下肢后侧至小趾；背部分两行。',[[f'bl{i}' for i in range(1,11)],['bl10']+[f'bl{i}' for i in range(11,31)]+['bl35','bl36','bl37','bl38','bl39','bl40'],['bl10']+[f'bl{i}' for i in range(41,55)]+['bl40'],['bl40']+[f'bl{i}' for i in range(55,68)]]),
+'BL':('目内眦经头背、腰骶、下肢后侧至小趾。背部分两行，八髎沿骶后孔另列体表示意。',[[f'bl{i}' for i in range(1,11)],['bl10']+[f'bl{i}' for i in range(11,31)]+['bl35','bl36','bl37','bl38','bl39','bl40'],['bl10']+[f'bl{i}' for i in range(41,55)]+['bl40'],['bl40']+[f'bl{i}' for i in range(55,68)],['bl27','bl31','bl32','bl33','bl34','bl35']]),
 'KI':('足底经足内侧、下肢内侧、腹胸近中线处上行。',[[f'ki{i}' for i in range(1,11)],[f'ki{i}' for i in range(11,28)]]),
 'PC':('胸部经上肢前内侧、前臂掌侧至中指。',[[f'pc{i}' for i in range(1,10)]]),
 'TE':('无名指经上肢后侧、肩颈、耳周至眉梢。',[[f'te{i}' for i in range(1,24)]]),

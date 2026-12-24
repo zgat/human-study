@@ -67,22 +67,18 @@
     {
       "quality": "standard",
       "path": "app/src/main/assets/models/body-standard.glb",
-      "bytes": 63196840,
-      "sha256": "a9db567003aefceae40bab4930dfc709b95031025fad59a8018465b2dbb8b0ba",
+      "bytes": 63196884,
+      "sha256": "79ba3b1b6352abb4abba67e116eead3afcf0d37d5cd94bca830cd5390ebe6822",
       "structures": 1291,
       "vertices": 1701130,
       "triangles": 2744721,
-      "unchangedSmallMeshes": 0,
-      "existingBinPrefixSha256": "dd57ff8813fc73fdea4b1573c16ac15d184bf8f6f4a97941e878a15c02a86ea5",
-      "existingBinPrefixBytes": 59011924,
-      "existingBinPrefixUnchanged": true,
-      "existingNodePrimitiveMaterialAccessorJsonUnchanged": true
+      "unchangedSmallMeshes": 0
     },
     {
       "quality": "low",
       "path": "app/src/main/assets/models/body-low.glb",
-      "bytes": 51370856,
-      "sha256": "732db523e4fc217f575c944b7ca1dcfd169231d01aa4b128f7c992428bea1042",
+      "bytes": 51370900,
+      "sha256": "6448babd3a0cdbb074e8b39223e02595555384ed03de4f936268a5e1c452a141",
       "structures": 1291,
       "vertices": 1382485,
       "triangles": 2095851,
@@ -95,11 +91,7 @@
           "cellMm": 1.5,
           "reasonZh": "皮肤薄层避免 5 mm 聚类合并相反朝向的表面。"
         }
-      ],
-      "existingBinPrefixSha256": "97cee60425c907eebd2ab017fa2eb37deda3cced1d5498c02db0dc2fda9313a8",
-      "existingBinPrefixBytes": 47179372,
-      "existingBinPrefixUnchanged": true,
-      "existingNodePrimitiveMaterialAccessorJsonUnchanged": true
+      ]
     }
   ],
   "coordinateSystem": {
@@ -5624,7 +5616,7 @@
   },
   "anatomyMetadata": {
     "path": "app/src/main/assets/anatomy.json",
-    "sha256": "9cf2b598b0e4cd61ed3f2f8092bcc65f7cd471d02f37b9f50307e45ba52ab93b"
+    "sha256": "aa40b400792a59eeb17086c7e786c6bb8ffe7b68926654cb11fffb8dec1e15ab"
   },
   "pipelineFiles": [
     {
@@ -5645,7 +5637,8 @@
     },
     {
       "path": "tools/assets/build_models.py",
-      "sha256": "afa4cea82d0f0e1f0fdcfcc45ce814b18b22a0ec6c0c5b6d68bd1a63923c8a9b"
+      "sha256": "ba5354ba57b1a9dbc24290851e0ccc03f6222b8a143c41352f36a43e1200acc3",
+      "originalBuildSha256": "afa4cea82d0f0e1f0fdcfcc45ce814b18b22a0ec6c0c5b6d68bd1a63923c8a9b"
     },
     {
       "path": "tools/assets/chinese-names-extra.json",
@@ -5713,11 +5706,15 @@
     },
     {
       "path": "tools/assets/verify_models.py",
-      "sha256": "f73ff1af671a1a8632749349889ac17a7cfbb5861e65f9e77b1ebf07586f8088"
+      "sha256": "906dd9b58513889a8c73824591bc8552bf373981939205b48f83e6e0f87b6aa4"
     },
     {
       "path": "tools/assets/verify_muscle_fix.py",
       "sha256": "0c6963df84024f502050bb0df926e1c15165207b2a27228d13668122fb43461f"
+    },
+    {
+      "path": "tools/assets/local_registration.py",
+      "sha256": "20c5297c2bb95c579119585485e59ccc8663662331ff33ce35f45c20831032f1"
     }
   ],
   "licenseFiles": [
@@ -5739,7 +5736,7 @@
     },
     {
       "path": "licenses/MODEL-NOTICE.md",
-      "sha256": "e4ba37f2e99e55591bd621bc84660c8e09220c3d3a632605ac412f9448e4ecfd"
+      "sha256": "c353be0b9c31cbba129882020fc74894109e13a00332e44ec090b263c658bf21"
     },
     {
       "path": "licenses/Z-Anatomy-upstream.txt",
@@ -5758,5 +5755,6 @@
     "newGeometryPolicy": "Source-resolution thin sheets and retinacula retained with identical topology in both tiers."
   },
   "trapeziusFixManifest": "manifests/model-trapezius-fix.json",
-  "fasciaExpansionManifest": "manifests/model-fascia-expansion.json"
+  "fasciaExpansionManifest": "manifests/model-fascia-expansion.json",
+  "registrationManifest": "manifests/model-registration.json"
 }

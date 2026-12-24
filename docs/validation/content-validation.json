@@ -6,7 +6,7 @@
   "extraEntries": 51,
   "instances": 843,
   "routes": 20,
-  "paths": 71,
+  "paths": 73,
   "sourceIds": [
     "acupoint-function-supplement-1",
     "acupoint-function-supplement-2",
@@ -57,137 +57,16 @@
   "medicalReviewedInstances": 0,
   "geometry": {
     "sourceSurfaceReconstructionMaxDistanceMetres": 7.59186760086495e-08,
-    "normalUnitLengthMaxError": 7.032649751437248e-08,
+    "normalUnitLengthMaxError": 7.633003284990281e-08,
     "pairedInstances": 392,
-    "maxMirrorDifferenceMetres": 0.01664710950916096,
+    "maxMirrorDifferenceMetres": 0.013115445703444488,
     "mirrorDifferenceThresholdMetres": 0.025,
     "normalAndViewIdPresent": true
   },
-  "coincidentCoordinateGroups": [
-    {
-      "position": [
-        0.0904797,
-        0.0395053,
-        0.188781
-      ],
-      "instanceIds": [
-        "sp2-left-1",
-        "lr2-left-1"
-      ],
-      "reviewStatus": "pending-coincidence-review"
-    },
-    {
-      "position": [
-        -0.0904656,
-        0.040077,
-        0.187125
-      ],
-      "instanceIds": [
-        "sp2-right-1",
-        "lr2-right-1"
-      ],
-      "reviewStatus": "pending-coincidence-review"
-    },
-    {
-      "position": [
-        -0.0470711,
-        0.0798543,
-        0.0941955
-      ],
-      "instanceIds": [
-        "sp5-right-1",
-        "lr4-right-1"
-      ],
-      "reviewStatus": "pending-coincidence-review"
-    },
-    {
-      "position": [
-        0.242515,
-        0.8894142,
-        0.0896863
-      ],
-      "instanceIds": [
-        "si4-left-1",
-        "si5-left-1"
-      ],
-      "reviewStatus": "pending-coincidence-review"
-    },
-    {
-      "position": [
-        -0.244734,
-        0.8887062,
-        0.0902144
-      ],
-      "instanceIds": [
-        "si4-right-1",
-        "si5-right-1"
-      ],
-      "reviewStatus": "pending-coincidence-review"
-    },
-    {
-      "position": [
-        0.276587,
-        0.7312792,
-        0.192731
-      ],
-      "instanceIds": [
-        "pc9-left-1",
-        "ex-ue11-left-3"
-      ],
-      "reviewStatus": "pending-coincidence-review"
-    },
-    {
-      "position": [
-        -0.276542,
-        0.7313432,
-        0.19279
-      ],
-      "instanceIds": [
-        "pc9-right-1",
-        "ex-ue11-right-3"
-      ],
-      "reviewStatus": "pending-coincidence-review"
-    },
-    {
-      "position": [
-        0.261635,
-        0.8915652,
-        0.090728
-      ],
-      "instanceIds": [
-        "te4-left-1",
-        "ex-ue3-left-1"
-      ],
-      "reviewStatus": "pending-coincidence-review"
-    },
-    {
-      "position": [
-        -0.26019,
-        0.8875652,
-        0.0937955
-      ],
-      "instanceIds": [
-        "te4-right-1",
-        "ex-ue3-right-1"
-      ],
-      "reviewStatus": "pending-coincidence-review"
-    },
-    {
-      "position": [
-        -0.0780505,
-        1.6230512,
-        0.064997
-      ],
-      "instanceIds": [
-        "te20-right-1",
-        "gb7-right-1"
-      ],
-      "reviewStatus": "pending-coincidence-review"
-    }
-  ],
+  "coincidentCoordinateGroups": [],
   "boundariesZh": [
     "检查证明目录、引用、实例数量与几何范围一致，不代表专业医学审校。",
-    "部分独立条目在当前分辨率和初步定位下共点，清单保留供后续精细校对。",
+    "不同条目没有完全重合的坐标，近邻关系仍待专业校对。",
     "经外奇穴公开副本仍需与正式出版社版逐条比对。"
   ],
   "functions": {

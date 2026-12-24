@@ -5,8 +5,10 @@ No anchor is marked medically reviewed. Source text remains authoritative.
 from pathlib import Path
 import json,re,math,hashlib,zipfile,collections,csv
 import numpy as np
+from functools import lru_cache
+import thoracic_levels
 from chest_anchors import POINT_IDS as CHEST_POINT_IDS, locate as locate_chest
-from side_chest_anchors import POINT_IDS as SIDE_CHEST_POINT_IDS, locate as locate_side_chest
+from side_chest_anchors import POINT_IDS as SIDE_CHEST_POINT_IDS, locate as locate_side_chest, base_binding
 from cun_units import normalized_location, torso_scales
 from limb_cun import scale as limb_scale, point_target as explicit_limb_target, POINT_IDS as EXPLICIT_LIMB_IDS
 from cun_surface import project_horizontal
@@ -61,7 +63,7 @@ def project(x,y,face='front',z=None,*,require_intersection=False):
  inside=(w1>=-1e-7)&(w2>=-1e-7)&(w3>=-1e-7);ix=ix[inside];weights=np.c_[w1[inside],w2[inside],w3[inside]]
  if not len(ix):
   if require_intersection:raise ValueError(f'No source-skin triangle at exact X={x}, Y={y}; nearest-vertex fallback is forbidden.')
-  return nearest([x,y,.25 if face=='front' else -.05])
+  raise ValueError(f'No skin hit for {face} at {x}, {y}. Supply a local anatomical reference.')
  hit=np.sum(tv[ix]*weights[:,:,None],axis=1)
  choice=int(np.argmax(hit[:,2]) if face=='front' else np.argmin(hit[:,2]) if face=='back' else np.argmin(abs(hit[:,2]-(z or .08))))
  v=hit[choice];normal_at(fid,v);normal=np.sum(NORMALS[fid][fs[ix[choice]]]*weights[choice,:,None],axis=0)
@@ -70,6 +72,61 @@ def project(x,y,face='front',z=None,*,require_intersection=False):
  normal/=max(np.linalg.norm(normal),1e-12)
  PROJECTIONS[tuple(v)]={'sourceTriangle':[int(k)+1 for k in fs[ix[choice]]],'barycentric':[float(k) for k in weights[choice]],'normal':normal}
  return v
+
+@lru_cache(None)
+def mesh(fid):
+ v=vertices(fid)
+ f=np.array([[int(t.split('/')[0])-1 for t in l.split()[1:4]] for l in RAW[fid].splitlines() if l.startswith('f ')],dtype=np.int32)
+ return v,f
+
+@lru_cache(None)
+def triangle_cache(fid):
+ v,f=mesh(fid);tri=v[f]
+ return tri,tri.min(1),tri.max(1)
+
+def intersections(fid,origin,direction):
+ """Ray-line intersections on original OBJ faces, with signed distances in metres."""
+ d=np.array(direction,dtype=float);d/=np.linalg.norm(d)
+ tri,lo,hi=triangle_cache(fid)
+ valid=np.ones(len(lo),dtype=bool)
+ for k in np.flatnonzero(abs(d)<1e-12):
+  valid&=(lo[:,k]<=origin[k])&(hi[:,k]>=origin[k])
+ ids=np.flatnonzero(valid)
+ a,b,c=tri[ids].transpose(1,0,2)
+ e=b-a;f=c-a;h=np.cross(d,f)
+ det=np.einsum('ij,ij->i',e,h);r=origin-a;q=np.cross(r,e)
+ with np.errstate(all='ignore'):
+  u=np.einsum('ij,ij->i',r,h)/det;w=(q@d)/det;t=np.einsum('ij,ij->i',f,q)/det
+ ix=np.flatnonzero((abs(det)>1e-14)&(u>=-1e-9)&(w>=-1e-9)&(u+w<=1+1e-9))
+ return [(t[i],ids[i],np.array([1-u[i]-w[i],u[i],w[i]])) for i in ix[np.argsort(t[ix])]]
+
+def skin_hit(origin,direction,limit,*,outer=True):
+ """Bind a short local ray. Never substitute a distant vertex after a miss."""
+ d=np.asarray(direction,float);d/=np.linalg.norm(d)
+ hits=[r for r in intersections('FJ2810',np.asarray(origin),d) if -1e-8<=r[0]<=limit]
+ if not hits:raise ValueError(('local skin miss',origin,d,limit))
+ _,i,w=hits[-1 if outer else 0];v,f=mesh('FJ2810');p=w@v[f[i]]
+ PROJECTIONS[tuple(p)]={'sourceTriangle':(f[i]+1).tolist(),'barycentric':w.tolist(),'normal':d}
+ return p
+
+def ear_reference(pid,s,mapped):
+ sign=1 if s=='left' else -1
+ ear=vertices('FJ2811');ear=ear[ear[:,0]*sign>0]
+ apex=ear[ear[:,1].argmax()]
+ if pid=='ex-hn6':return apex
+ # Ear lobe centre from the inferior band. Use the cheek in front of its
+ # anterior edge, not the anterior-most face at a hard-coded coronal X.
+ lobe=ear[ear[:,1]<ear[:,1].min()+.012]
+ if pid=='extra-qianzheng':
+  y=lobe[:,1].mean();z=lobe[:,2].max()+.017
+ elif pid=='ex-hn14':
+  _,y,z=mapped['te17'][s];z-=.026
+ elif pid=='te20':
+  y=apex[1]+.004;z=apex[2]
+ elif pid=='gb7':
+  y=apex[1];z=ear[:,2].max()+.007
+ else:raise ValueError(pid)
+ return skin_hit([0.,y,z],[sign,0,0],.095)
 
 def sideproject(target,direction):
  t=np.asarray(target);d=np.asarray(direction,dtype=float);d/=np.linalg.norm(d)
@@ -102,6 +159,11 @@ def limb_references(side,mapped):
  result['pubic_upper_margin']=reference('pubic_upper_margin',L['pubic-top'],refs['pubic-top'],'Pubic source-mesh upper-margin proxy; not professionally reviewed.')
  ulna=find(side+' ulna');v=vertices(ulna);tip=v[np.argmax(v[:,1])]
  result['olecranon_tip']=reference('olecranon_tip',tip,[ulna],'Proximal ulna superior extremum is used as an unreviewed olecranon-tip geometry proxy.')
+ femur=find(side+' femur');v=vertices(femur)
+ proximal=v[v[:,1]>v[:,1].max()-.090]
+ prominence=proximal[np.argmax(abs(proximal[:,0]))]
+ result['greater_trochanter']=reference('greater_trochanter',prominence,[femur],
+  'Lateral extremum of the proximal femur is a greater trochanter proxy, pending review.')
  for pid in ('sp9','ki3','st35'):
   if pid in mapped and side in mapped[pid]:
    result[pid]=reference(pid,mapped[pid][side],[pid],'Retained teaching point is itself unreviewed; relative agreement does not calibrate the base.')
@@ -173,10 +235,7 @@ def chest_reference(side):
  return CHEST_REFERENCES[side]
 
 def side_chest_reference(side):
- # Read the retained GB22 source binding, including during a narrow GB23-only
- # update. This is explicitly a spacing repair, not a new axillary localization.
- data=json.loads((OUT/'acupoints.json').read_text())
- base=next(i['anchor'] for p in data['points'] if p['id']=='gb22' for i in p['instances'] if i['side']==side)
+ base=base_binding(side,SKIN)
  key=(side,tuple(base['position']),base['sourceVertex'])
  if key not in SIDE_CHEST_REFERENCES:
   def source_mesh(name):
@@ -302,9 +361,9 @@ def limb(p,s,mapped=None):
  if pid=='si6':y=wr[1]+fc
  if '尺骨头' in loc and '前臂' in reg:y=wr[1]+fc
  if pid=='li12':y=el[1]+.014
- if pid=='te10':y=el[1]+armcun
- if pid=='te11':y=el[1]+2*armcun
- if pid=='te12':y=el[1]+5*armcun
+ if pid in ('te10','te11','te12'):
+  top=model_refs['olecranon_tip']['position'][1]
+  y=top+{'te10':1,'te11':2,'te12':5}[pid]*(ax[1]-top)/9
  if pid=='li14':y=el[1]+7*armcun
  if pid=='ht2':y=el[1]+3*armcun
  if pid=='pc2':y=ax[1]-2*armcun
@@ -332,21 +391,98 @@ def limb(p,s,mapped=None):
 BACK_LEVELS={11:('thoracic',1),12:('thoracic',2),13:('thoracic',3),14:('thoracic',4),15:('thoracic',5),16:('thoracic',6),17:('thoracic',7),18:('thoracic',9),19:('thoracic',10),20:('thoracic',11),21:('thoracic',12),22:('lumbar',1),23:('lumbar',2),24:('lumbar',3),25:('lumbar',4),26:('lumbar',5),41:('thoracic',2),42:('thoracic',3),43:('thoracic',4),44:('thoracic',5),45:('thoracic',6),46:('thoracic',7),47:('thoracic',9),48:('thoracic',10),49:('thoracic',11),50:('thoracic',12),51:('lumbar',1),52:('lumbar',2)}
 GV_LEVELS={3:('lumbar',4),4:('lumbar',2),5:('lumbar',1),6:('thoracic',11),7:('thoracic',10),8:('thoracic',9),9:('thoracic',7),10:('thoracic',6),11:('thoracic',5),12:('thoracic',3),13:('thoracic',1),14:('cervical',7)}
 
+def limb_landmark(pid,s,mapped):
+ from side_chest_anchors import section_points
+ sign=1 if s=='left' else -1
+ def bone(term):return find(s+' '+term)
+ def section(fid,y):return section_points(*mesh(fid),1,y)
+ def cast(o,d,limit,*ids):
+  return skin_hit(o,d,limit),list(ids)+['FJ2810'],'local-limb-landmark-ray-provisional'
+ if pid in ('si4','si5'):
+  carpal=bone('triquetral');tri=vertices(carpal)
+  other=bone('fifth metacarpal bone' if pid=='si4' else 'ulna')
+  peer=vertices(other)
+  if pid=='si4':
+   a=tri[tri[:,1]<tri[:,1].min()+.003];b=peer[peer[:,1]>peer[:,1].max()-.003]
+  else:
+   a=tri[tri[:,1]>tri[:,1].max()-.003];b=peer[peer[:,1]<peer[:,1].min()+.003]
+  origin=(a.mean(0)+b.mean(0))/2
+  return cast(origin,[-sign,0,-.55],.044,carpal,other)
+ if pid in ('te4','ex-ue3'):
+  tendon=bone('extensor digitorum');y=L[s+'-wrist'][1]
+  x=sign*section(tendon,y)[:,0]
+  edge=x.min()-.002 if pid=='te4' else x.max()+.002
+  return cast([sign*edge,y,.12],[0,0,-1],.055,tendon,bone('radius'),bone('ulna'))
+ if pid=='pc9':
+  distal=finger(s,3);v=vertices(distal);a=v[v[:,1]<v[:,1].min()+.003].mean(0)
+  b=v[v[:,1]>v[:,1].max()-.003].mean(0)
+  return cast(a,a-b,.016,distal)
+ if pid in ('sp2','lr2'):
+  met=bone('first metatarsal bone');second=bone('second metatarsal bone')
+  def head(fid):
+   v=vertices(fid);return v[v[:,2]>v[:,2].max()-.005].mean(0)
+  a=head(met)
+  if pid=='sp2':
+   return cast(a+[0,0,.006],[-sign,0,0],.026,met,finger(s,1,'proximal',True))
+  return cast((a+head(second))/2+[0,0,.005],[0,1,0],.038,met,second)
+ if pid in ('sp5','lr4'):
+  ank=L[s+'-ankle-medial'];tibia=bone('tibia')
+  if pid=='sp5':
+   nav=find('navicular bone of '+s+' foot');v=vertices(nav)
+   bump=v[abs(v[:,0])<abs(v[:,0]).min()+.003].mean(0)
+   return cast((ank+bump)/2,[-sign,0,.15],.035,tibia,nav)
+  tendon=bone('tibialis anterior');y=ank[1]
+  edge=min(abs(section(tendon,y)[:,0]))-.002
+  return cast([sign*edge,y,ank[2]],[0,0,1],.065,tendon,tibia)
+ if pid in ('gb31','gb32'):
+  y,measure=explicit_limb_target(pid,limb_references(s,mapped),allow_popliteal_proxy=True)
+  if y is None:raise ValueError(measure['reason'])
+  MEASUREMENT_EVIDENCE[(pid,s)]=measure
+  tract=bone('iliotibial tract');cut=section(tract,y)
+  return cast([sign*.09,y,min(cut[:,2])],[sign,0,0],.105,tract,bone('femur'),bone('patella'))
+ if pid=='lr7':
+  b=mapped['sp9'][s];unit=(L[s+'-patella-tip'][1]-L[s+'-ankle-medial'][1])/15
+  return cast([sign*.075,b[1],b[2]-unit],[-sign,0,0],.074,'sp9',bone('tibia'))
+ if pid=='bl57':
+  tendon=bone('calcaneal tendon');y=vertices(tendon)[:,1].max()-.003
+  heads=[find(h+' head of '+s+' gastrocnemius') for h in ('medial','lateral')]
+  a,b=[section(h,y) for h in heads]
+  x=(max(abs(a[:,0]))+min(abs(b[:,0])))/2
+  return cast([sign*x,y,.065],[0,0,-1],.092,tendon,*heads)
+ raise ValueError(pid)
+
 def map_point(p,inst,mapped):
  s=inst['side'];sgn=-1 if s=='right' else 1;loc=normalized_location(p['locationZh']);reg=p['region'];pid=p['id'];name=p['nameZh'];ch=p['meridianId'];n=int(re.search(r'\d+',pid).group()) if re.search(r'\d+',pid) else 0
  def surface(x,y,f='front'):return project(sgn*x,y,f)
  def pick(q):return mapped[q][s] if s in mapped[q] else next(iter(mapped[q].values()))
  def result(v,rs,method):return np.asarray(v),rs,method
+ if pid in thoracic_levels.POINT_IDS:
+  return result(*thoracic_levels.landmark(pid,s,find,mesh,project,chest_reference))
+ if pid in ('bl31','bl32','bl33','bl34'):
+  # Posterior sacral openings in the 4.0 sacrum. The last pair is
+  # asymmetric; use each side's aperture instead of duplicating X.
+  x,y={'bl31':(.022,.970),'bl32':(.016,.956),'bl33':(.015,.936),
+       'bl34':(.014 if s=='left' else .016,.917)}[pid]
+  return result(surface(x,y,'back'),['FJ3393','FJ2810'],'posterior-sacral-aperture-provisional')
+ if pid in ('si4','si5','te4','ex-ue3','pc9','sp2','lr2','sp5','lr4','gb31','gb32','lr7','bl57'):
+  return result(*limb_landmark(pid,s,mapped))
+ if pid in ('ex-hn6','extra-qianzheng','ex-hn14','te20','gb7'):
+  refs_local=['FJ2811'] if pid=='ex-hn6' else ['FJ2811','FJ2810']
+  if pid=='ex-hn14':refs_local+=['te17']
+  return result(ear_reference(pid,s,mapped),refs_local,'local-pinna-landmark-provisional')
  # ST12 belongs to the neck in the standard text, but shares the upper-chest
  # geometry references with ST13/14. Handle it before region-based fallbacks.
  if pid in CHEST_POINT_IDS:
   positions,evidence=chest_reference(s)
   return result(positions[pid],evidence['sourceStructureIds']+['FJ2810'],
                 'upper-chest-local-geometry-reference-provisional')
+ if pid=='gb22':
+  _,evidence=side_chest_reference(s)
+  return result(SKIN[evidence['baseSourceVertex']-1],evidence['sourceStructureIds'],'fourth-interspace-thoracic-fold-provisional')
  if pid in SIDE_CHEST_POINT_IDS:
   position,evidence=side_chest_reference(s)
   return result(position,evidence['sourceStructureIds'],
-                'side-chest-relative-surface-spacing-only-provisional')
+                'fourth-interspace-contour-provisional')
  if pid in HEADFACE:
   x,y=HEADFACE[pid]
   if pid in ['te17','te18','te19','te20','gb10','gb11','gb12']:
@@ -411,13 +547,10 @@ def map_point(p,inst,mapped):
   if '锁骨下缘' in loc:y=1.388
   if '锁骨下窝' in loc:y=1.370 if pid=='lu2' else 1.344
   if name=='乳中':x=4*CHESTCUN;y=rib_y(4,s)[0]
-  if pid=='ki27':y=1.385;x=2*CHESTCUN
   if ch=='KI' and 11<=n<=21:x=.5*CHESTCUN
   if ch=='KI' and 22<=n<=26:x=2*CHESTCUN
   if pid=='pc1':x=5*CHESTCUN;y=rib_y(4,s)[0]
-  # Retained, unreviewed GB22/SP21 bases; GB23 spacing is handled above without
-  # reinterpreting a medial X offset as the standard's anterior direction.
-  if pid in ['gb22','sp21']:x=.16;y=rib_y(4 if pid!='sp21' else 6,s,.14)[0];face='side'
+  if pid=='sp21':x=.16;y=rib_y(6,s,.14)[0];face='side'
   if pid in ['gb25','lr13']:x=.137;y=1.160 if pid=='gb25' else 1.185;face='side'
   if pid=='gb26':x=.15;y=L['navel'][1];face='side'
   if pid=='gb27':x=.125;y=L['navel'][1]-3*ABDCUN
@@ -431,7 +564,6 @@ def map_point(p,inst,mapped):
   if pid in neck:x,y=neck[pid]
   if reg in ['项部','颈后部'] or pid in ['bl10','gb20']:face='back'
   if name=='安眠':x=.058;y=1.548;face='back'
-  if name=='翳明':x=.069;y=1.550;face='back'
   if name=='新设':x=.043;y=1.490;face='back'
   if name=='颈百劳':x=CHESTCUN;y=1.473;face='back'
   if name=='血压点':x=2*CHESTCUN;y=1.445;face='back'
@@ -440,7 +572,9 @@ def map_point(p,inst,mapped):
   rs=[find(s+' scapula') if s!='midline' else 'FJ3393','FJ2810'];x=.08;y=1.33;face='back'
   shoulder={'li15':(.172,1.385),'li16':(.143,1.424),'si9':(.168,1.295),'si10':(.152,1.370),'si11':(.109,1.326),'si12':(.104,1.392),'si13':(.070,1.389),'si14':(.075,1.388),'si15':(.052,1.422),'te14':(.171,1.374),'te15':(.100,1.410),'gb21':(.100,1.425)}
   if pid in shoulder:x,y=shoulder[pid];face='front' if pid in ['li15','li16'] else 'back'
-  elif name=='肩前':x=.170;y=1.340;face='front'
+  elif name=='肩前':
+   ax=L[s+'-axilla'];el=L[s+'-elbow'];x=abs(ax[0]);y=ax[1]+1.5*(ax[1]-el[1])/9;face='front'
+   rs=[s+'-axilla',s+'-elbow','FJ2810']
   elif name=='夹脊':
    level=inst['level'];t,rs=spine('thoracic' if level[0]=='T' else 'lumbar',int(level[1:]));x=.5*CHESTCUN;y=t[1]-.003
   elif name in ['定喘','胃脘下俞','接脊','痞根','腰宜','腰眼','十七椎']:
@@ -464,7 +598,11 @@ def map_point(p,inst,mapped):
    return result(nearest(t),[fid,'FJ2810'],'phalangeal-joint-surface-projection')
   if name=='八邪':
    d=inst['ordinal'];f1=finger(s,d,'proximal');f2=finger(s,d+1,'proximal');t=(center(f1)+center(f2))/2;t[1]=max(bounds(f1)[1][1],bounds(f2)[1][1])-.010;t[2]-=.014
-   return result(nearest(t),[f1,f2,'FJ2810'],'interdigital-web-surface-projection')
+   # The skin OBJ has two surfaces in the finger webs. The nearest vertex
+   # can lie on the inner wall of the glove, particularly at the thumb.
+   dorsal=np.array([0.,-.48,-.877])
+   local=skin_hit(nearest(t)-dorsal*.003,dorsal,.019)
+   return result(local,[f1,f2,'FJ2810'],'interdigital-web-dorsal-skin-ray')
   pair=(2,3)
   if pid=='lu10':pair=(1,1)
   if pid in ['si2','si3']:pair=(5,5)
@@ -514,11 +652,11 @@ def map_point(p,inst,mapped):
   t+=np.array(offset)
   return result(nearest(t),['crown','FJ2810'],'scalp-four-point-projection')
  if reg in ['头部','耳区','面颊部','面部']:
-  extra={'当阳':(.030,1),'鱼腰':(.030,0),'太阳':(.064,-1),'耳尖':(.080,-2),'球后':(.046,-3),'上迎香':(.016,-4),'牵正':(.065,-5)}
+  extra={'当阳':(.030,1),'鱼腰':(.030,0),'太阳':(.064,-1),'球后':(.046,-3),'上迎香':(.016,-4)}
   if name in extra:
    x,c=extra[name]
    if name=='当阳':v=scalp(x,c,s)
-   else:y={'鱼腰':1.616,'太阳':1.613,'耳尖':1.619,'球后':1.585,'上迎香':1.573,'牵正':1.549}[name];v=surface(x,y)
+   else:y={'鱼腰':1.616,'太阳':1.613,'球后':1.585,'上迎香':1.573}[name];v=surface(x,y)
    return result(v,['FJ2810','left-eye' if s=='left' else 'right-eye'],'craniofacial-landmark-projection-provisional')
   if pid=='gb20':return result(surface(.037,1.54,'back'),['FJ3176','FJ2810'],'occipital-surface-projection')
   return result(surface(.05,1.62),['FJ2810'],'cranial-regional-projection-needs-refinement')
@@ -539,8 +677,11 @@ def map_point(p,inst,mapped):
 
 def anatomy_structure_map():
  terms={'胸锁乳突肌':'sternocleidomastoid','胸大肌':'pectoralis major','胸小肌':'pectoralis minor','斜方肌':'trapezius','三角肌':'deltoid','冈上肌':'supraspinatus','冈下肌':'infraspinatus','肱二头肌':'biceps brachii','肱三头肌':'triceps brachii','肱桡肌':'brachioradialis','桡侧腕屈肌':'flexor carpi radialis','尺侧腕屈肌':'flexor carpi ulnaris','掌长肌':'palmaris longus','指总伸肌':'extensor digitorum','拇长伸肌':'extensor pollicis longus','拇短伸肌':'extensor pollicis brevis','拇长展肌':'abductor pollicis longus','股直肌':'rectus femoris','股外侧肌':'vastus lateralis','股内侧肌':'vastus medialis','缝匠肌':'sartorius','阔筋膜张肌':'tensor fasciae latae','股二头肌':'biceps femoris','半腱肌':'semitendinosus','半膜肌':'semimembranosus','长收肌':'adductor longus','大收肌':'adductor magnus','胫骨前肌':'tibialis anterior','胫骨后肌':'tibialis posterior','腓肠肌':'gastrocnemius','比目鱼肌':'soleus','腓骨长肌':'fibularis longus','腓骨短肌':'fibularis brevis','趾长伸肌':'extensor digitorum longus','跟腱':'calcaneal tendon','髌韧带':'patellar ligament','锁骨':'clavicle','胸骨':'sternum','肩胛骨':'scapula','尺骨':'ulna','桡骨':'radius','肱骨':'humerus','股骨':'femur','髌骨':'patella','胫骨':'tibia','腓骨':'fibula','骶骨':'sacrum','尾骨':'coccyx'}
- names=list(csv.DictReader(open(AS/'partof_parts_list_e.txt'),delimiter='\t'));elements=collections.defaultdict(list)
- for row in csv.DictReader(open(AS/'partof_element_parts.txt'),delimiter='\t'):elements[row['concept id']].append(row['element file id'])
+ with (AS/'partof_parts_list_e.txt').open() as src:
+  names=list(csv.DictReader(src,delimiter='\t'))
+ elements=collections.defaultdict(list)
+ with (AS/'partof_element_parts.txt').open() as src:
+  for row in csv.DictReader(src,delimiter='\t'):elements[row['concept id']].append(row['element file id'])
  result={}
  for zh,en in terms.items():
   ids=set()
@@ -561,11 +702,12 @@ def main(point_ids=None):
    v,rs,method=map_point(p,inst,mapped)
    if not np.isfinite(v).all():raise ValueError(p['id'])
    inst['anchor']={'modelId':MODEL,'position':[round(float(c),7) for c in v],'landmarkRefs':rs,'method':method,'status':'provisional','sourceSurface': 'FJ2761' if p['viewPreset']=='oral' and p['nameZh']!='龈交' else 'FJ1252' if p['nameZh']=='龈交' else ('FJ3263' if inst['side']=='left' else 'FJ3369') if p['viewPreset']=='nasal' else 'FJ2810','reviewNotesZh':'真实模型几何与标准定位摘要形成的教学位置，尚未专业医学审校。'}
+   if p['id']=='ex-hn6':inst['anchor']['sourceSurface']='FJ2811'
    if (p['id'],inst['side']) in MEASUREMENT_EVIDENCE:
     inst['anchor']['measurementEvidence']=MEASUREMENT_EVIDENCE[(p['id'],inst['side'])]
    if p['id'] in CHEST_POINT_IDS:
     inst['anchor']['placementEvidence']=chest_reference(inst['side'])[1]
-   if p['id'] in SIDE_CHEST_POINT_IDS:
+   if p['id'] in SIDE_CHEST_POINT_IDS or p['id']=='gb22':
     inst['anchor']['placementEvidence']=side_chest_reference(inst['side'])[1]
     inst['anchor']['reviewNotesZh']=inst['anchor']['placementEvidence']['limitationZh']
    fid=inst['anchor']['sourceSurface'];normal,vi,distance=normal_at(fid,v)
@@ -588,11 +730,16 @@ def main(point_ids=None):
       radial=v-ct
      else:radial=np.array([v[0]-(.075 if v[0]>0 else -.075) if v[1]<.85 else v[0],0,v[2]-.085])
      if np.dot(normal,radial)<0:normal=-normal
+    elif fid=='FJ2811':
+     # Side profile with slight elevation keeps the helix and lobe in frame.
+     normal=np.array([1 if v[0]>0 else -1,.25,.12]);normal/=np.linalg.norm(normal)
     elif fid=='FJ2761':
      expected=1 if p['nameZh']=='聚泉' else -1
      if normal[1]*expected<0:normal=-normal
     elif fid=='FJ1252' and normal[2]<0:normal=-normal
-   inst['anchor'].update({'normal':[round(float(c),7) for c in normal],'viewId':p['viewPreset'],'normalStatus':'geometry-derived-provisional','normalOrientationMethod':'OBJ normals transformed; outer shell orientation resolved by ray direction or regional anatomy','sourceVertex':vi,'sourceMeshDistanceMetres':round(distance,10)})
+   if p['id'] in ('gb22','gb23'):
+    normal=np.array([.32 if v[0]>0 else -.32,-.22,.92]);normal/=np.linalg.norm(normal)
+   inst['anchor'].update({'normal':[round(float(c),7) for c in normal],'viewId':p['viewPreset'],'normalStatus':'geometry-derived-provisional','normalOrientationMethod':'OBJ or anatomical projection direction, oriented toward exterior view','sourceVertex':vi,'sourceMeshDistanceMetres':round(distance,10)})
    mapped[p['id']][inst['side']]=v;methods.append(method)
   p['coordinateReviewStatus']='provisional'
  # Derive the audit from the final data so a local repair does not drop the
