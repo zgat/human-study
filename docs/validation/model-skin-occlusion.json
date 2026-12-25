@@ -15,7 +15,7 @@
   },
   "input": {
     "path": "app/src/main/assets/models/body-low.glb",
-    "sha256": "6448babd3a0cdbb074e8b39223e02595555384ed03de4f936268a5e1c452a141",
+    "sha256": "e47d49041d4bb82146a3caac26f984e5f2b5d89d640a93dd2675a555ae484af1",
     "nodeName": "FJ2810",
     "triangles": 193566,
     "geometrySource": "Official BodyParts3D 4.0 FJ2810 skin; low-tier skin exactly reuses standard-tier 1.5 mm clustered geometry",

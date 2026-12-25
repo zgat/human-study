@@ -1,9 +1,9 @@
 {
-  "applicationVersion": "0.5.11",
+  "applicationVersion": "0.5.12",
   "apk": {
-    "path": "outputs/human-study-0.5.11-arm64.apk",
-    "bytes": 127949811,
-    "sha256": "801869607ea793182db4c8e115c25459fb5ad72c33be0fe882754ee18e733c4d"
+    "path": "outputs/human-study-0.5.12-arm64.apk",
+    "bytes": 127989209,
+    "sha256": "7419073402c9d0ac317ca4ef290c75272096de1a132c25e8dabd52bd040efee1"
   },
   "package": "com.zga.meridianatlas",
   "checks": {
@@ -27,8 +27,8 @@
   "assets": [
     {
       "path": "anatomy.json",
-      "bytes": 2145357,
-      "sha256": "aa40b400792a59eeb17086c7e786c6bb8ffe7b68926654cb11fffb8dec1e15ab"
+      "bytes": 2146309,
+      "sha256": "747a50c27da6cc9a0f30bcdf24b38aa155fcbf1062cb15f3eeb6bce589f74f22"
     },
     {
       "path": "content/acupoints.json",
@@ -37,8 +37,8 @@
     },
     {
       "path": "content/fascia.json",
-      "bytes": 1975400,
-      "sha256": "fb5ce8a19b93330fefee34737dfbb92116dbf6ce3da2fcae7cc8c1131aa8d635"
+      "bytes": 1975592,
+      "sha256": "d4d918e17f86e8f9b3bade6426ad08400d107cb362a18571609adadb5a6f158d"
     },
     {
       "path": "content/landmarks.json",
@@ -92,8 +92,8 @@
     },
     {
       "path": "licenses/MODEL-NOTICE.md",
-      "bytes": 3625,
-      "sha256": "c353be0b9c31cbba129882020fc74894109e13a00332e44ec090b263c658bf21"
+      "bytes": 4299,
+      "sha256": "bc56d6d2c50097dbfb1af7dfd06b07af215daf73bc8e430e87bf8f32353b71ab"
     },
     {
       "path": "licenses/PROJECT-LICENSE.txt",
@@ -127,18 +127,23 @@
     },
     {
       "path": "materials/eye.filamat",
-      "bytes": 17851,
-      "sha256": "7dd2be6448352a2a8921e8391715f7365f6350079342e7fc3d261f2957a9621e"
+      "bytes": 18508,
+      "sha256": "5918ef520394ae041545ceef900fe3a5f836c3acf0ff2ce5dca60553f290adf4"
+    },
+    {
+      "path": "materials/lip.filamat",
+      "bytes": 16609,
+      "sha256": "b497cda45fac40c2ddce973d284faaada8b4970562252a8525bb8e9016cfc928"
     },
     {
       "path": "models/body-low.glb",
-      "bytes": 51370900,
-      "sha256": "6448babd3a0cdbb074e8b39223e02595555384ed03de4f936268a5e1c452a141"
+      "bytes": 51370908,
+      "sha256": "e47d49041d4bb82146a3caac26f984e5f2b5d89d640a93dd2675a555ae484af1"
     },
     {
       "path": "models/body-standard.glb",
-      "bytes": 63196884,
-      "sha256": "79ba3b1b6352abb4abba67e116eead3afcf0d37d5cd94bca830cd5390ebe6822"
+      "bytes": 63196888,
+      "sha256": "338b6601aaeb922e882d08dcc88b8cc7d48010f7b8f601daac0fb31bf2596ba2"
     },
     {
       "path": "models/skin-occlusion.bin",
@@ -147,8 +152,8 @@
     },
     {
       "path": "models/tissue-occlusion.bin",
-      "bytes": 6990338,
-      "sha256": "9c4dc1d43fb4e0e15eb93b4dfb802735a999c4c3e93d6540149b843238ccc48b"
+      "bytes": 6999464,
+      "sha256": "902af6936c73c3d85476c05b5d6d11fc1a6b7d338b1af0ce056c8bf501b52c95"
     },
     {
       "path": "third_party/tara/acupoints-1.7.2.ttl",

@@ -1,0 +1,2069 @@
+{
+  "sourceApkSha256": "801869607ea793182db4c8e115c25459fb5ad72c33be0fe882754ee18e733c4d",
+  "algorithmSha256": "db8b0461573f8890d05a2b68d22069d79f197af9d20acbca11b6968e233ed57a",
+  "geometryReview": "teaching-only",
+  "qualities": {
+    "standard": {
+      "before": "79ba3b1b6352abb4abba67e116eead3afcf0d37d5cd94bca830cd5390ebe6822",
+      "after": "338b6601aaeb922e882d08dcc88b8cc7d48010f7b8f601daac0fb31bf2596ba2",
+      "nodes": {
+        "ZA_27084790": {
+          "minJacobian": 0.8579659051263693,
+          "minFaceCosine": 0.31659059677072365,
+          "maximumShiftMm": 13.70279574350595,
+          "min": [
+            0.02269165962934494,
+            0.005810009781271219,
+            0.004282224923372269
+          ],
+          "max": [
+            0.16553550958633423,
+            0.45853710174560547,
+            0.23562762141227722
+          ],
+          "payloads": {
+            "position": {
+              "count": 5607,
+              "componentType": 5126,
+              "sha256": "6df1a8f302a4298716a5899a008501212ff0725969f28be178e63ce1fce491df"
+            },
+            "normal": {
+              "count": 5607,
+              "componentType": 5126,
+              "sha256": "a5fa225aa27a4efec7071aa5c2c806afd00be651c3a47f2549a23ca28dfcde9a"
+            },
+            "indices": {
+              "count": 32625,
+              "componentType": 5123,
+              "sha256": "1125e2a15ec5a7b1307875324d2a7fab811db9061385d2d198f4ccbe54f2d9ac"
+            }
+          }
+        },
+        "ZA_664437283": {
+          "minJacobian": 0.9024140457297076,
+          "minFaceCosine": 0.2678587834424664,
+          "maximumShiftMm": 15.136417891458315,
+          "min": [
+            -1.0275210115651134e-05,
+            0.4391963481903076,
+            -0.022555220872163773
+          ],
+          "max": [
+            0.15836593508720398,
+            1.026471495628357,
+            0.15477411448955536
+          ],
+          "payloads": {
+            "position": {
+              "count": 6682,
+              "componentType": 5126,
+              "sha256": "652ff20be4edf10f0172ba50e28281588a07d662bd3b21de0a82fc0ff0b4c906"
+            },
+            "normal": {
+              "count": 6682,
+              "componentType": 5126,
+              "sha256": "00fb9d72e690b99c50fedc4ceacf309ed6c550770d5c1119c69de4f56299b190"
+            },
+            "indices": {
+              "count": 38721,
+              "componentType": 5123,
+              "sha256": "7593f01886a8bc5a8b13798c2a7bf6772d64b449a2a72160e420bd1cc4cb8233"
+            }
+          }
+        },
+        "ZA_769068412": {
+          "minJacobian": 0.8577212723957353,
+          "minFaceCosine": 0.33283838523928366,
+          "maximumShiftMm": 13.138584318276287,
+          "min": [
+            -0.16555389761924744,
+            0.0058101024478673935,
+            0.00427919952198863
+          ],
+          "max": [
+            -0.023562703281641006,
+            0.45853713154792786,
+            0.2356240302324295
+          ],
+          "payloads": {
+            "position": {
+              "count": 5607,
+              "componentType": 5126,
+              "sha256": "ddedc00a48d8ade894b1e654a963c6ba1cce114fcd18f27b880f7065a0b7aeb4"
+            },
+            "normal": {
+              "count": 5607,
+              "componentType": 5126,
+              "sha256": "aa2fbdc95beaa4d0689f2bce0675b1d3873d0d2240021f47e3389da14b75d6a4"
+            },
+            "indices": {
+              "count": 32625,
+              "componentType": 5123,
+              "sha256": "fc9eb778762be1eb714907baa5dd9104e8821678b5cb6e4e5412a3f01c842656"
+            }
+          }
+        },
+        "ZA_131836467": {
+          "minJacobian": 0.9015865278594435,
+          "minFaceCosine": 0.272018426326522,
+          "maximumShiftMm": 15.11436331422492,
+          "min": [
+            -0.15836893022060394,
+            0.4391964077949524,
+            -0.022555973380804062
+          ],
+          "max": [
+            -9.512738870398607e-06,
+            1.0264713764190674,
+            0.15477409958839417
+          ],
+          "payloads": {
+            "position": {
+              "count": 6682,
+              "componentType": 5126,
+              "sha256": "5026d88b0cb3140bde994378f87b8bc90b8d0f644e6534214d69a2cab1f2cb67"
+            },
+            "normal": {
+              "count": 6682,
+              "componentType": 5126,
+              "sha256": "32726fc8106d522581bc9e4b2e25a8caf6234fefff4198e6488213bb07cab84b"
+            },
+            "indices": {
+              "count": 38721,
+              "componentType": 5123,
+              "sha256": "bde7e0a2a85f943cfd327108dc2a31077cd86ccc0351f0898d19688028ab04be"
+            }
+          }
+        },
+        "ZA_911661179": {
+          "minJacobian": 1.0,
+          "minFaceCosine": 0.9293827446847757,
+          "maximumShiftMm": 3.1798984455514177,
+          "min": [
+            0.1549185961484909,
+            1.1438019275665283,
+            0.014310807920992374
+          ],
+          "max": [
+            0.23994922637939453,
+            1.3389933109283447,
+            0.11221200972795486
+          ],
+          "payloads": {
+            "position": {
+              "count": 1575,
+              "componentType": 5126,
+              "sha256": "f4f16a99a691579ac100b79f181cf5b7fe5df284a9345d2a10cf6d34f43a8ed8"
+            },
+            "normal": {
+              "count": 1575,
+              "componentType": 5126,
+              "sha256": "73bfee8fe543dc94fab5467826dbab06f3c60ace751eeba3f322ed8c8ae92bce"
+            },
+            "indices": {
+              "count": 9054,
+              "componentType": 5123,
+              "sha256": "21f49eeb86b90f824c95d50964cab2db2d0c0bb4b7d93e26731c6ab22d49a734"
+            }
+          }
+        },
+        "ZA_244669373": {
+          "minJacobian": 0.9532115067996177,
+          "minFaceCosine": 0.748675920301973,
+          "maximumShiftMm": 3.5411768851083467,
+          "min": [
+            0.1759762465953827,
+            0.8942042589187622,
+            0.03448093682527542
+          ],
+          "max": [
+            0.27974236011505127,
+            1.1712788343429565,
+            0.1345844715833664
+          ],
+          "payloads": {
+            "position": {
+              "count": 2270,
+              "componentType": 5126,
+              "sha256": "a92d2b3271f3381c52c275c128232c3a6358f676d2e746bbaef63e9b2296a6b9"
+            },
+            "normal": {
+              "count": 2270,
+              "componentType": 5126,
+              "sha256": "23b13b081d6ab6a44ef387e409da98f683e6728ba211eff274dccf62a12cab88"
+            },
+            "indices": {
+              "count": 13380,
+              "componentType": 5123,
+              "sha256": "1ef64e650571f31fb469d64d0b0d9a75842f55b4c2bbfa033b332f24efa52ff7"
+            }
+          }
+        },
+        "ZA_869110256": {
+          "minJacobian": 0.9333437986624323,
+          "minFaceCosine": 0.915112524445613,
+          "maximumShiftMm": 9.462256473497664,
+          "min": [
+            0.08708816021680832,
+            1.2794181108474731,
+            -0.005095602013170719
+          ],
+          "max": [
+            0.22844979166984558,
+            1.4352272748947144,
+            0.12307418882846832
+          ],
+          "payloads": {
+            "position": {
+              "count": 1848,
+              "componentType": 5126,
+              "sha256": "d00f0d8b978f3b761a80d7822a3cdbcaaa076d289f2d31ec5da274a3563ca5e5"
+            },
+            "normal": {
+              "count": 1848,
+              "componentType": 5126,
+              "sha256": "b005c0b3403309b3f36c5252569b610611d778ddd4f5feae34bc05daf67af904"
+            },
+            "indices": {
+              "count": 10623,
+              "componentType": 5123,
+              "sha256": "9e0fe45b19ece1c1cd2cc32ce98afcc3c2caf6cdc84bb8f02bc345b45a6fe72e"
+            }
+          }
+        },
+        "ZA_311271772": {
+          "minJacobian": 0.9677600725603044,
+          "minFaceCosine": 0.8975997526482405,
+          "maximumShiftMm": 3.1745743905505335,
+          "min": [
+            -0.23948800563812256,
+            1.1438019275665283,
+            0.014310240745544434
+          ],
+          "max": [
+            -0.15493588149547577,
+            1.3389933109283447,
+            0.11224077641963959
+          ],
+          "payloads": {
+            "position": {
+              "count": 1575,
+              "componentType": 5126,
+              "sha256": "ff01527772baae44ccc7dccec094d6dd17d5335c2374af88be210ff5f6a28b40"
+            },
+            "normal": {
+              "count": 1575,
+              "componentType": 5126,
+              "sha256": "fd4bb58adde81f1a09420a8a82c882aeb955ae3b04fcd04b6b28f8746c522ad6"
+            },
+            "indices": {
+              "count": 9054,
+              "componentType": 5123,
+              "sha256": "24122064541c9e6dedec53d65aae33b9ef4b6db053dbfc1ee7abf174b4c43d3c"
+            }
+          }
+        },
+        "ZA_333450372": {
+          "minJacobian": 0.9323933227417461,
+          "minFaceCosine": 0.7623952749524711,
+          "maximumShiftMm": 3.65955832401745,
+          "min": [
+            -0.27974411845207214,
+            0.8942042589187622,
+            0.03447899967432022
+          ],
+          "max": [
+            -0.1759616583585739,
+            1.1712788343429565,
+            0.1345696747303009
+          ],
+          "payloads": {
+            "position": {
+              "count": 2270,
+              "componentType": 5126,
+              "sha256": "8b4caa5ec02058d26de8b622cbf0030a6523c749fd16a07ecd8c78298395e900"
+            },
+            "normal": {
+              "count": 2270,
+              "componentType": 5126,
+              "sha256": "aafc44f578d3a1dbb5a4e70c7f4b3342e976b62dd18bec4b5cd87ef10066ddf1"
+            },
+            "indices": {
+              "count": 13380,
+              "componentType": 5123,
+              "sha256": "699362edfc4a47224cf156b0ea2f2883dc355b7bc14c6c71b3d4d38b85a83700"
+            }
+          }
+        },
+        "ZA_211792739": {
+          "minJacobian": 0.9372485577812483,
+          "minFaceCosine": 0.9111646495337336,
+          "maximumShiftMm": 9.479879885985595,
+          "min": [
+            -0.22845010459423065,
+            1.2794181108474731,
+            -0.005095603410154581
+          ],
+          "max": [
+            -0.08761092275381088,
+            1.4353125095367432,
+            0.12307698279619217
+          ],
+          "payloads": {
+            "position": {
+              "count": 1848,
+              "componentType": 5126,
+              "sha256": "3d6913ef1c07a22b31193f3e2a041fcf6d3096f1dd0c604f46ce477f961325aa"
+            },
+            "normal": {
+              "count": 1848,
+              "componentType": 5126,
+              "sha256": "aa958c66e5de4493707cb6cf7278ee628cf6f19d2753f5c996e28a8327af2cb6"
+            },
+            "indices": {
+              "count": 10623,
+              "componentType": 5123,
+              "sha256": "9a4bda6683e35d94709e3b8aa856be0832dd13ec88417d3bd219fdf3c78c01b8"
+            }
+          }
+        },
+        "ZA_480595436": {
+          "minJacobian": 0.9951180310047784,
+          "minFaceCosine": 0.8049615196800777,
+          "maximumShiftMm": 10.171726360893773,
+          "min": [
+            -1.2207437066535931e-05,
+            1.2259583473205566,
+            0.10583049058914185
+          ],
+          "max": [
+            0.16934283077716827,
+            1.4224164485931396,
+            0.22113633155822754
+          ],
+          "payloads": {
+            "position": {
+              "count": 1424,
+              "componentType": 5126,
+              "sha256": "03fdbcf120a0ca0949f1cb2c7c50d303089f4e5d51180357f0cf88f391dfc373"
+            },
+            "normal": {
+              "count": 1424,
+              "componentType": 5126,
+              "sha256": "4469a06d65f2450be62be5cbf2dd7277fdfb09f52de928f292418ecb797bc7b2"
+            },
+            "indices": {
+              "count": 8127,
+              "componentType": 5123,
+              "sha256": "fab0b2ec43e1898f45091d36a765ae3e6f324e533db3f9d787847110e55cd6ae"
+            }
+          }
+        },
+        "ZA_210225933": {
+          "minJacobian": 0.9989736188071725,
+          "minFaceCosine": 0.3994464901596895,
+          "maximumShiftMm": 9.382862806007651,
+          "min": [
+            -9.789527211978566e-06,
+            0.8649773001670837,
+            -0.026871509850025177
+          ],
+          "max": [
+            0.1662500947713852,
+            1.4050124883651733,
+            0.21993371844291687
+          ],
+          "payloads": {
+            "position": {
+              "count": 5750,
+              "componentType": 5126,
+              "sha256": "b68d0a3cd4d206995bf3e820d24cb0e81c4460b3bc4ccf48380afd7638295fbc"
+            },
+            "normal": {
+              "count": 5750,
+              "componentType": 5126,
+              "sha256": "7911440963abc406869fa84593b9897f9b774f82d1173a971612e46fe9977f87"
+            },
+            "indices": {
+              "count": 33318,
+              "componentType": 5123,
+              "sha256": "e0d71906ae7c74e9eca83d580fb98398ca27cacdc21bb634eba5dfe3f48a4a34"
+            }
+          }
+        },
+        "ZA_518493617": {
+          "minJacobian": 1.0,
+          "minFaceCosine": 0.8202930087286369,
+          "maximumShiftMm": 9.973943247175256,
+          "min": [
+            -0.1693568229675293,
+            1.2259585857391357,
+            0.10584598779678345
+          ],
+          "max": [
+            -6.206408215803094e-06,
+            1.4224166870117188,
+            0.22113631665706635
+          ],
+          "payloads": {
+            "position": {
+              "count": 1424,
+              "componentType": 5126,
+              "sha256": "996eb418008f8bfafff113c450c45411bfeee179accef1039d94e74bef5fd2d3"
+            },
+            "normal": {
+              "count": 1424,
+              "componentType": 5126,
+              "sha256": "9d4a4250811394c81d8b38b79236b140a46e35f215ccdb721c26a5b478235f84"
+            },
+            "indices": {
+              "count": 8127,
+              "componentType": 5123,
+              "sha256": "e3ef931442d3e5cbf3321af250abb5af634a1fc57b7589941e108aec07177897"
+            }
+          }
+        },
+        "ZA_182375068": {
+          "minJacobian": 0.9999998961727669,
+          "minFaceCosine": 0.3658746588089698,
+          "maximumShiftMm": 9.229986074513675,
+          "min": [
+            -0.1662682294845581,
+            0.8649774193763733,
+            -0.026871338486671448
+          ],
+          "max": [
+            -9.061609489435796e-06,
+            1.4050124883651733,
+            0.21991321444511414
+          ],
+          "payloads": {
+            "position": {
+              "count": 5750,
+              "componentType": 5126,
+              "sha256": "0a4402046d8fdf14f9c2039d8d1a057e26169223727d0e370924e113d0df46ef"
+            },
+            "normal": {
+              "count": 5750,
+              "componentType": 5126,
+              "sha256": "3e8bc7ea3142327a7def1dda45b42a219460b2dc44a54f7d40b1b24625caf819"
+            },
+            "indices": {
+              "count": 33318,
+              "componentType": 5123,
+              "sha256": "fe853f5fd8a02c77ca541c7f6c004e354741750eac0b6a213aec90870b5546f6"
+            }
+          }
+        },
+        "ZA_916496480": {
+          "minJacobian": 0.9989990199452773,
+          "minFaceCosine": 0.5245543029675739,
+          "maximumShiftMm": 5.90044450893766,
+          "min": [
+            0.22023285925388336,
+            0.7311846613883972,
+            0.10364949703216553
+          ],
+          "max": [
+            0.31967705488204956,
+            0.8843164443969727,
+            0.19523563981056213
+          ],
+          "payloads": {
+            "position": {
+              "count": 819,
+              "componentType": 5126,
+              "sha256": "0c029fd889c84301c813342a5cef00d4300310b528f2a8d3a070fb18713ecffd"
+            },
+            "normal": {
+              "count": 819,
+              "componentType": 5126,
+              "sha256": "e56aa4d22003938530e59f22064107f89924f0e8cb0008794911012058890f3d"
+            },
+            "indices": {
+              "count": 4335,
+              "componentType": 5123,
+              "sha256": "87a2f57a59c438528c04da84183c89dd8eb5004d53dcf4b788ff8515c56eb5b9"
+            }
+          }
+        },
+        "ZA_647872028": {
+          "minJacobian": 0.9984403596546949,
+          "minFaceCosine": 0.60793422155469,
+          "maximumShiftMm": 5.897898353538684,
+          "min": [
+            -0.31969335675239563,
+            0.7311215996742249,
+            0.10397642850875854
+          ],
+          "max": [
+            -0.22024992108345032,
+            0.8843122124671936,
+            0.19470693171024323
+          ],
+          "payloads": {
+            "position": {
+              "count": 819,
+              "componentType": 5126,
+              "sha256": "f0deecde13d39fdcf4c66a11b82b7c8485b1313ee655c2b33e591f648df362f1"
+            },
+            "normal": {
+              "count": 819,
+              "componentType": 5126,
+              "sha256": "f41b0c9bb2384f9e89a97188ea934d56f6a95c7480ba7807f3a38a72be751a3c"
+            },
+            "indices": {
+              "count": 4335,
+              "componentType": 5123,
+              "sha256": "2d2dbd260ddf7bd3e93050cc321a38d1ebfc307a1a7e84064aae7e70353a5ab8"
+            }
+          }
+        },
+        "ZA_971929399": {
+          "minJacobian": 0.9999999999872374,
+          "minFaceCosine": 0.7939667486741716,
+          "maximumShiftMm": 4.525241321745877,
+          "min": [
+            0.22906960546970367,
+            0.864979088306427,
+            0.09728600829839706
+          ],
+          "max": [
+            0.2828265130519867,
+            0.9034558534622192,
+            0.11937739700078964
+          ],
+          "payloads": {
+            "position": {
+              "count": 186,
+              "componentType": 5126,
+              "sha256": "0ba7c012825c6c739b07f4e85ad122bd09eaf988bbdb07cde73da881888e2a37"
+            },
+            "normal": {
+              "count": 186,
+              "componentType": 5126,
+              "sha256": "f7380849cb86a5288606bfdd9d69f40309883abe8497c869a8a4de0650d6ead8"
+            },
+            "indices": {
+              "count": 1104,
+              "componentType": 5123,
+              "sha256": "f515f4f6f6e09677a1369b89129db6ca8128f7fa4e144dfbdc274c8b7f42015b"
+            }
+          }
+        },
+        "ZA_134091191": {
+          "minJacobian": 0.9999999999942084,
+          "minFaceCosine": 0.8746601856175238,
+          "maximumShiftMm": 5.782886775163191,
+          "min": [
+            0.06671971082687378,
+            0.11156772077083588,
+            0.065558522939682
+          ],
+          "max": [
+            0.10106536000967026,
+            0.14449813961982727,
+            0.09644230455160141
+          ],
+          "payloads": {
+            "position": {
+              "count": 132,
+              "componentType": 5126,
+              "sha256": "86a70bdf5e3273d48f58066dc784b45d93640c533eb02fd78d34e7448190a3e4"
+            },
+            "normal": {
+              "count": 132,
+              "componentType": 5126,
+              "sha256": "920e3ba80d70a012c4cad86be08391b92edb6f0cbd755b3863e10427583e4243"
+            },
+            "indices": {
+              "count": 780,
+              "componentType": 5123,
+              "sha256": "a89ef179a4cd42f4dcaf02954db6da76d963b80bd03246cd95edd2c8e9c28636"
+            }
+          }
+        },
+        "ZA_360316970": {
+          "minJacobian": 0.9999999999956953,
+          "minFaceCosine": 0.8929476571783066,
+          "maximumShiftMm": 3.3907353293869344,
+          "min": [
+            0.05169353261590004,
+            0.0783536285161972,
+            0.06466558575630188
+          ],
+          "max": [
+            0.10095826536417007,
+            0.10799584537744522,
+            0.10276057571172714
+          ],
+          "payloads": {
+            "position": {
+              "count": 160,
+              "componentType": 5126,
+              "sha256": "5737415ef92d3f2096774cbe09e4c1da164efd969861225f7a69c355860746c3"
+            },
+            "normal": {
+              "count": 160,
+              "componentType": 5126,
+              "sha256": "fbf9ad4e5ef99e16ae643f32e9684d2873ae9ba8c85d1b9fbb051f72f9c53018"
+            },
+            "indices": {
+              "count": 948,
+              "componentType": 5123,
+              "sha256": "89fea52fac7ae43fb573d63afe60f1345113eff8905afc7e07410546426208f2"
+            }
+          }
+        },
+        "FJ1434M": {
+          "minJacobian": 0.5219059950079961,
+          "minFaceCosine": 0.2809936219523659,
+          "maximumShiftMm": 5.384702590787365,
+          "min": [
+            0.021342521533370018,
+            0.3523012101650238,
+            0.08387728035449982
+          ],
+          "max": [
+            0.13118599355220795,
+            0.9799032211303711,
+            0.14095520973205566
+          ],
+          "payloads": {
+            "position": {
+              "count": 2633,
+              "componentType": 5126,
+              "sha256": "67ccda3d6956c3d573567761d92080751df037d890ce89e2059dc8094523cade"
+            },
+            "normal": {
+              "count": 2633,
+              "componentType": 5126,
+              "sha256": "9f66b2f63005bb5bd1f28ee9fa36e099a479ef3974190341207f06a5566a274d"
+            },
+            "indices": {
+              "count": 10332,
+              "componentType": 5123,
+              "sha256": "abae78d16176a177e5d76bfe8adb67e1a4c3b860f7140505db7e589bfb029cfc"
+            }
+          }
+        },
+        "FJ1442M": {
+          "minJacobian": 0.8550791286093591,
+          "minFaceCosine": 0.948568631267497,
+          "maximumShiftMm": 3.7743356552404217,
+          "min": [
+            0.08547300100326538,
+            0.3965142071247101,
+            0.0583936981856823
+          ],
+          "max": [
+            0.15963289141654968,
+            0.8660761713981628,
+            0.13705089688301086
+          ],
+          "payloads": {
+            "position": {
+              "count": 209,
+              "componentType": 5126,
+              "sha256": "6e15ce8dd7c69336c822365a1bb4752d00feea95874fc7ecad490f46a35b0111"
+            },
+            "normal": {
+              "count": 209,
+              "componentType": 5126,
+              "sha256": "17046b00ca8b8ee732c7d8e335cd2549f7441014922e36b811b17a820b42b716"
+            },
+            "indices": {
+              "count": 1242,
+              "componentType": 5123,
+              "sha256": "36dca344a4f168a0b121040ca603a0276abbd1f92588866d45813962d3c32325"
+            }
+          }
+        },
+        "FJ1452M": {
+          "minJacobian": 0.9207598918771365,
+          "minFaceCosine": 0.5654893459950971,
+          "maximumShiftMm": 1.9819457897576094,
+          "min": [
+            0.0034485699143260717,
+            0.8717362284660339,
+            0.03702079877257347
+          ],
+          "max": [
+            0.14082300662994385,
+            1.2896912097930908,
+            0.2186231166124344
+          ],
+          "payloads": {
+            "position": {
+              "count": 63893,
+              "componentType": 5126,
+              "sha256": "b6c0d62515871adc11e9896f1a9a3226961a9fa2299ffda874258be570f325d1"
+            },
+            "normal": {
+              "count": 63893,
+              "componentType": 5126,
+              "sha256": "b708c6c157937f483161c4ec5e7572a07d86d1cd219a71deff8cbd3b53ff410d"
+            },
+            "indices": {
+              "count": 335478,
+              "componentType": 5123,
+              "sha256": "e34ee6b9e3082a62987b30e9433461998b40de5c11f74535359f7ea18c4e250d"
+            }
+          }
+        },
+        "FJ1410M": {
+          "minJacobian": 0.877019651786221,
+          "minFaceCosine": 0.9841437652012377,
+          "maximumShiftMm": 1.03772693375106,
+          "min": [
+            0.08240420371294022,
+            0.025306299328804016,
+            0.040800098329782486
+          ],
+          "max": [
+            0.12642799317836761,
+            0.42988118529319763,
+            0.13652899861335754
+          ],
+          "payloads": {
+            "position": {
+              "count": 2947,
+              "componentType": 5126,
+              "sha256": "0198cfb65f0792bcbbdad46c9561e5e31c667a0219551ce8a535c5e014bdc96f"
+            },
+            "normal": {
+              "count": 2947,
+              "componentType": 5126,
+              "sha256": "f8a24539a95a1514b5edfcea9cd54573b52dc5e593806625294fc01cf8a1faaf"
+            },
+            "indices": {
+              "count": 11580,
+              "componentType": 5123,
+              "sha256": "fd0a822c83cda702b02004516ed153d2eb9623996c440672768cf5e708663731"
+            }
+          }
+        },
+        "FJ1397M": {
+          "minJacobian": 0.4954657790630365,
+          "minFaceCosine": 0.7492358809302138,
+          "maximumShiftMm": 8.863015737318227,
+          "min": [
+            0.025174666196107864,
+            0.20098720490932465,
+            0.014141201041638851
+          ],
+          "max": [
+            0.07405920326709747,
+            0.5102131962776184,
+            0.09269340336322784
+          ],
+          "payloads": {
+            "position": {
+              "count": 194,
+              "componentType": 5126,
+              "sha256": "210a3e22d47fa6a45d4379b4c9ef3ad8bb45ff6f29170e6fc5f3f05b455d0c9b"
+            },
+            "normal": {
+              "count": 194,
+              "componentType": 5126,
+              "sha256": "09e95424a08e59da7fa5a973ec69df49821ae89630b73cda54462dcad2475993"
+            },
+            "indices": {
+              "count": 1152,
+              "componentType": 5123,
+              "sha256": "a57ce7b160c79b70d072d9ad951da687885a75f13700d240c0a745c4813e130c"
+            }
+          }
+        },
+        "ZA_330125342": {
+          "minJacobian": 0.9999908491261633,
+          "minFaceCosine": 0.78471013166133,
+          "maximumShiftMm": 4.657565172053708,
+          "min": [
+            -0.28284385800361633,
+            0.8649841547012329,
+            0.0971970185637474
+          ],
+          "max": [
+            -0.2290869653224945,
+            0.9034436941146851,
+            0.11942711472511292
+          ],
+          "payloads": {
+            "position": {
+              "count": 186,
+              "componentType": 5126,
+              "sha256": "e38d37a27c522360751f759da40ab33cca15fa4613b934a56bffba9cdb8e2304"
+            },
+            "normal": {
+              "count": 186,
+              "componentType": 5126,
+              "sha256": "6a3e0bc4b067658f840bbe8bb69f78ea568da708ea17f59da0877a62dbb69484"
+            },
+            "indices": {
+              "count": 1104,
+              "componentType": 5123,
+              "sha256": "a9f8a66161727edfb81e82b3a68cdfcbfb87742e5648ed0168b90419500341a4"
+            }
+          }
+        },
+        "ZA_316486140": {
+          "minJacobian": 0.9999999999946303,
+          "minFaceCosine": 0.8406184241615251,
+          "maximumShiftMm": 5.943289752320855,
+          "min": [
+            -0.10108283162117004,
+            0.11153066158294678,
+            0.06536760181188583
+          ],
+          "max": [
+            -0.06673736125230789,
+            0.14449314773082733,
+            0.09647944569587708
+          ],
+          "payloads": {
+            "position": {
+              "count": 132,
+              "componentType": 5126,
+              "sha256": "eba097b95e1ebb2189cf713f747b2b36c30d16cb8fe891c81c951de653f087fc"
+            },
+            "normal": {
+              "count": 132,
+              "componentType": 5126,
+              "sha256": "988dcfad007c11b3bb0715b31ca488e1f04fc659a5a242338b3f38ee6fd31b76"
+            },
+            "indices": {
+              "count": 780,
+              "componentType": 5123,
+              "sha256": "4f9b49756e761aad12937447cbcd805cb8023288cd38c894ae209e577c4f7f07"
+            }
+          }
+        },
+        "ZA_372542288": {
+          "minJacobian": 0.9999999999957581,
+          "minFaceCosine": 0.8586646754911457,
+          "maximumShiftMm": 3.981351048231663,
+          "min": [
+            -0.10097632557153702,
+            0.07835372537374496,
+            0.06466411054134369
+          ],
+          "max": [
+            -0.051711421459913254,
+            0.10803669691085815,
+            0.10187097638845444
+          ],
+          "payloads": {
+            "position": {
+              "count": 160,
+              "componentType": 5126,
+              "sha256": "e7a948fc0eae69a9de66ca2d40a26575009318e9b39d352d6577708518369db0"
+            },
+            "normal": {
+              "count": 160,
+              "componentType": 5126,
+              "sha256": "ac47f3791204090e2bcd150fb130f4f87dbcd40dfdd0dbd80a4f3d5a8cf353e6"
+            },
+            "indices": {
+              "count": 948,
+              "componentType": 5123,
+              "sha256": "db30d368de6951ee05a5df425f6a2049b0a9c40c00b5685f89e6794f7ca9f9c5"
+            }
+          }
+        },
+        "FJ1434": {
+          "minJacobian": 0.46040568952892047,
+          "minFaceCosine": 0.5373134244223864,
+          "maximumShiftMm": 6.092734070967742,
+          "min": [
+            -0.13118599355220795,
+            0.3523012101650238,
+            0.0836612656712532
+          ],
+          "max": [
+            -0.021716637536883354,
+            0.9799032211303711,
+            0.14095520973205566
+          ],
+          "payloads": {
+            "position": {
+              "count": 2630,
+              "componentType": 5126,
+              "sha256": "45b41bd9f7a9fc82ea2338fcdec338c966cabb6afb33b3f42a76368d7822d730"
+            },
+            "normal": {
+              "count": 2630,
+              "componentType": 5126,
+              "sha256": "06d4a82d1cdc288fb1d22eb6c1b781ac53a7442f0187ca96a09f18f4d784e494"
+            },
+            "indices": {
+              "count": 10332,
+              "componentType": 5123,
+              "sha256": "953a783683a3bad6cb5262f7550b3a0eea7219e2653392176ec26d6ed1856868"
+            }
+          }
+        },
+        "FJ1442": {
+          "minJacobian": 0.902910499563224,
+          "minFaceCosine": 0.6477874760385408,
+          "maximumShiftMm": 2.411012631768403,
+          "min": [
+            -0.15883417427539825,
+            0.3965142071247101,
+            0.0583936981856823
+          ],
+          "max": [
+            -0.08489459753036499,
+            0.8637611865997314,
+            0.13705100119113922
+          ],
+          "payloads": {
+            "position": {
+              "count": 203,
+              "componentType": 5126,
+              "sha256": "38b28c09b8ccd09e000a1441117b7b56bb1f6e585710e233082cebdb3ccf40bc"
+            },
+            "normal": {
+              "count": 203,
+              "componentType": 5126,
+              "sha256": "063f42ba3226efee7568df73d4f066c57ed65073b39087f05ef07275fb9b9f88"
+            },
+            "indices": {
+              "count": 1206,
+              "componentType": 5123,
+              "sha256": "648c60936c545545916731478e913775052c3625ddd7ff5fcda298cada4450d1"
+            }
+          }
+        },
+        "FJ1452": {
+          "minJacobian": 0.939606750715106,
+          "minFaceCosine": 0.3701170497699844,
+          "maximumShiftMm": 1.483033137437846,
+          "min": [
+            -0.14082300662994385,
+            0.8717371821403503,
+            0.03702079877257347
+          ],
+          "max": [
+            -0.003448579926043749,
+            1.2896912097930908,
+            0.21862290799617767
+          ],
+          "payloads": {
+            "position": {
+              "count": 63907,
+              "componentType": 5126,
+              "sha256": "2d328d921b967e8da01b84270d0068ede5f046ed32a893af43ed846386c6fbd2"
+            },
+            "normal": {
+              "count": 63907,
+              "componentType": 5126,
+              "sha256": "bb514a5839b0ce1c61d7ac016014f86ab29f6f942234b132d82be0510184d29e"
+            },
+            "indices": {
+              "count": 335478,
+              "componentType": 5123,
+              "sha256": "daf1a4d17d7db3613b41808cf567c70d4cf4de62015b2bd6d434b4bc31a096f6"
+            }
+          }
+        },
+        "FJ1410": {
+          "minJacobian": 0.9182410788387637,
+          "minFaceCosine": 0.993717599749306,
+          "maximumShiftMm": 0.6850942997989565,
+          "min": [
+            -0.12642799317836761,
+            0.025306299328804016,
+            0.040800098329782486
+          ],
+          "max": [
+            -0.08240420371294022,
+            0.42988118529319763,
+            0.13652899861335754
+          ],
+          "payloads": {
+            "position": {
+              "count": 1747,
+              "componentType": 5126,
+              "sha256": "ca4805182b218e49f41403193730a0d19e50ffe4c67ef82a541b15d24669f692"
+            },
+            "normal": {
+              "count": 1747,
+              "componentType": 5126,
+              "sha256": "92e53c7322d9ad182d3cc892a53079d9ccabfc50d56ea9d9950fdc1fb2be80e6"
+            },
+            "indices": {
+              "count": 10422,
+              "componentType": 5123,
+              "sha256": "28ced56b0e1ffc7bd1941d7b3c1b286d47717d57184c9e12e91173297ebad3fc"
+            }
+          }
+        },
+        "FJ1397": {
+          "minJacobian": 0.6128181522497705,
+          "minFaceCosine": 0.8490527986707508,
+          "maximumShiftMm": 8.968979827252754,
+          "min": [
+            -0.07405920326709747,
+            0.20132820308208466,
+            0.01378179993480444
+          ],
+          "max": [
+            -0.02588304504752159,
+            0.5102131962776184,
+            0.09269340336322784
+          ],
+          "payloads": {
+            "position": {
+              "count": 119,
+              "componentType": 5126,
+              "sha256": "d4f9a83754c80497ed902b801e9004fb39733dd4da860cc89dce4a39c1ab4d07"
+            },
+            "normal": {
+              "count": 119,
+              "componentType": 5126,
+              "sha256": "3df77bbf46f5be7310e0ba5a43e777ad18aac12f16dd86f4562ffa9223b7e9bd"
+            },
+            "indices": {
+              "count": 702,
+              "componentType": 5123,
+              "sha256": "8e25da911e8a07967842473a02adde16f4e55cf4f65a78d803dd683359d8fb43"
+            }
+          }
+        }
+      }
+    },
+    "low": {
+      "before": "6448babd3a0cdbb074e8b39223e02595555384ed03de4f936268a5e1c452a141",
+      "after": "e47d49041d4bb82146a3caac26f984e5f2b5d89d640a93dd2675a555ae484af1",
+      "nodes": {
+        "ZA_27084790": {
+          "minJacobian": 0.8579659051263693,
+          "minFaceCosine": 0.31659059677072365,
+          "maximumShiftMm": 13.70279574350595,
+          "min": [
+            0.02269165962934494,
+            0.005810009781271219,
+            0.004282224923372269
+          ],
+          "max": [
+            0.16553550958633423,
+            0.45853710174560547,
+            0.23562762141227722
+          ],
+          "payloads": {
+            "position": {
+              "count": 5607,
+              "componentType": 5126,
+              "sha256": "6df1a8f302a4298716a5899a008501212ff0725969f28be178e63ce1fce491df"
+            },
+            "normal": {
+              "count": 5607,
+              "componentType": 5126,
+              "sha256": "a5fa225aa27a4efec7071aa5c2c806afd00be651c3a47f2549a23ca28dfcde9a"
+            },
+            "indices": {
+              "count": 32625,
+              "componentType": 5123,
+              "sha256": "1125e2a15ec5a7b1307875324d2a7fab811db9061385d2d198f4ccbe54f2d9ac"
+            }
+          }
+        },
+        "ZA_664437283": {
+          "minJacobian": 0.9024140457297076,
+          "minFaceCosine": 0.2678587834424664,
+          "maximumShiftMm": 15.136417891458315,
+          "min": [
+            -1.0275210115651134e-05,
+            0.4391963481903076,
+            -0.022555220872163773
+          ],
+          "max": [
+            0.15836593508720398,
+            1.026471495628357,
+            0.15477411448955536
+          ],
+          "payloads": {
+            "position": {
+              "count": 6682,
+              "componentType": 5126,
+              "sha256": "652ff20be4edf10f0172ba50e28281588a07d662bd3b21de0a82fc0ff0b4c906"
+            },
+            "normal": {
+              "count": 6682,
+              "componentType": 5126,
+              "sha256": "00fb9d72e690b99c50fedc4ceacf309ed6c550770d5c1119c69de4f56299b190"
+            },
+            "indices": {
+              "count": 38721,
+              "componentType": 5123,
+              "sha256": "7593f01886a8bc5a8b13798c2a7bf6772d64b449a2a72160e420bd1cc4cb8233"
+            }
+          }
+        },
+        "ZA_769068412": {
+          "minJacobian": 0.8577212723957353,
+          "minFaceCosine": 0.33283838523928366,
+          "maximumShiftMm": 13.138584318276287,
+          "min": [
+            -0.16555389761924744,
+            0.0058101024478673935,
+            0.00427919952198863
+          ],
+          "max": [
+            -0.023562703281641006,
+            0.45853713154792786,
+            0.2356240302324295
+          ],
+          "payloads": {
+            "position": {
+              "count": 5607,
+              "componentType": 5126,
+              "sha256": "ddedc00a48d8ade894b1e654a963c6ba1cce114fcd18f27b880f7065a0b7aeb4"
+            },
+            "normal": {
+              "count": 5607,
+              "componentType": 5126,
+              "sha256": "aa2fbdc95beaa4d0689f2bce0675b1d3873d0d2240021f47e3389da14b75d6a4"
+            },
+            "indices": {
+              "count": 32625,
+              "componentType": 5123,
+              "sha256": "fc9eb778762be1eb714907baa5dd9104e8821678b5cb6e4e5412a3f01c842656"
+            }
+          }
+        },
+        "ZA_131836467": {
+          "minJacobian": 0.9015865278594435,
+          "minFaceCosine": 0.272018426326522,
+          "maximumShiftMm": 15.11436331422492,
+          "min": [
+            -0.15836893022060394,
+            0.4391964077949524,
+            -0.022555973380804062
+          ],
+          "max": [
+            -9.512738870398607e-06,
+            1.0264713764190674,
+            0.15477409958839417
+          ],
+          "payloads": {
+            "position": {
+              "count": 6682,
+              "componentType": 5126,
+              "sha256": "5026d88b0cb3140bde994378f87b8bc90b8d0f644e6534214d69a2cab1f2cb67"
+            },
+            "normal": {
+              "count": 6682,
+              "componentType": 5126,
+              "sha256": "32726fc8106d522581bc9e4b2e25a8caf6234fefff4198e6488213bb07cab84b"
+            },
+            "indices": {
+              "count": 38721,
+              "componentType": 5123,
+              "sha256": "bde7e0a2a85f943cfd327108dc2a31077cd86ccc0351f0898d19688028ab04be"
+            }
+          }
+        },
+        "ZA_911661179": {
+          "minJacobian": 1.0,
+          "minFaceCosine": 0.9293827446847757,
+          "maximumShiftMm": 3.1798984455514177,
+          "min": [
+            0.1549185961484909,
+            1.1438019275665283,
+            0.014310807920992374
+          ],
+          "max": [
+            0.23994922637939453,
+            1.3389933109283447,
+            0.11221200972795486
+          ],
+          "payloads": {
+            "position": {
+              "count": 1575,
+              "componentType": 5126,
+              "sha256": "f4f16a99a691579ac100b79f181cf5b7fe5df284a9345d2a10cf6d34f43a8ed8"
+            },
+            "normal": {
+              "count": 1575,
+              "componentType": 5126,
+              "sha256": "73bfee8fe543dc94fab5467826dbab06f3c60ace751eeba3f322ed8c8ae92bce"
+            },
+            "indices": {
+              "count": 9054,
+              "componentType": 5123,
+              "sha256": "21f49eeb86b90f824c95d50964cab2db2d0c0bb4b7d93e26731c6ab22d49a734"
+            }
+          }
+        },
+        "ZA_244669373": {
+          "minJacobian": 0.9532115067996177,
+          "minFaceCosine": 0.748675920301973,
+          "maximumShiftMm": 3.5411768851083467,
+          "min": [
+            0.1759762465953827,
+            0.8942042589187622,
+            0.03448093682527542
+          ],
+          "max": [
+            0.27974236011505127,
+            1.1712788343429565,
+            0.1345844715833664
+          ],
+          "payloads": {
+            "position": {
+              "count": 2270,
+              "componentType": 5126,
+              "sha256": "a92d2b3271f3381c52c275c128232c3a6358f676d2e746bbaef63e9b2296a6b9"
+            },
+            "normal": {
+              "count": 2270,
+              "componentType": 5126,
+              "sha256": "23b13b081d6ab6a44ef387e409da98f683e6728ba211eff274dccf62a12cab88"
+            },
+            "indices": {
+              "count": 13380,
+              "componentType": 5123,
+              "sha256": "1ef64e650571f31fb469d64d0b0d9a75842f55b4c2bbfa033b332f24efa52ff7"
+            }
+          }
+        },
+        "ZA_869110256": {
+          "minJacobian": 0.9333437986624323,
+          "minFaceCosine": 0.915112524445613,
+          "maximumShiftMm": 9.462256473497664,
+          "min": [
+            0.08708816021680832,
+            1.2794181108474731,
+            -0.005095602013170719
+          ],
+          "max": [
+            0.22844979166984558,
+            1.4352272748947144,
+            0.12307418882846832
+          ],
+          "payloads": {
+            "position": {
+              "count": 1848,
+              "componentType": 5126,
+              "sha256": "d00f0d8b978f3b761a80d7822a3cdbcaaa076d289f2d31ec5da274a3563ca5e5"
+            },
+            "normal": {
+              "count": 1848,
+              "componentType": 5126,
+              "sha256": "b005c0b3403309b3f36c5252569b610611d778ddd4f5feae34bc05daf67af904"
+            },
+            "indices": {
+              "count": 10623,
+              "componentType": 5123,
+              "sha256": "9e0fe45b19ece1c1cd2cc32ce98afcc3c2caf6cdc84bb8f02bc345b45a6fe72e"
+            }
+          }
+        },
+        "ZA_311271772": {
+          "minJacobian": 0.9677600725603044,
+          "minFaceCosine": 0.8975997526482405,
+          "maximumShiftMm": 3.1745743905505335,
+          "min": [
+            -0.23948800563812256,
+            1.1438019275665283,
+            0.014310240745544434
+          ],
+          "max": [
+            -0.15493588149547577,
+            1.3389933109283447,
+            0.11224077641963959
+          ],
+          "payloads": {
+            "position": {
+              "count": 1575,
+              "componentType": 5126,
+              "sha256": "ff01527772baae44ccc7dccec094d6dd17d5335c2374af88be210ff5f6a28b40"
+            },
+            "normal": {
+              "count": 1575,
+              "componentType": 5126,
+              "sha256": "fd4bb58adde81f1a09420a8a82c882aeb955ae3b04fcd04b6b28f8746c522ad6"
+            },
+            "indices": {
+              "count": 9054,
+              "componentType": 5123,
+              "sha256": "24122064541c9e6dedec53d65aae33b9ef4b6db053dbfc1ee7abf174b4c43d3c"
+            }
+          }
+        },
+        "ZA_333450372": {
+          "minJacobian": 0.9323933227417461,
+          "minFaceCosine": 0.7623952749524711,
+          "maximumShiftMm": 3.65955832401745,
+          "min": [
+            -0.27974411845207214,
+            0.8942042589187622,
+            0.03447899967432022
+          ],
+          "max": [
+            -0.1759616583585739,
+            1.1712788343429565,
+            0.1345696747303009
+          ],
+          "payloads": {
+            "position": {
+              "count": 2270,
+              "componentType": 5126,
+              "sha256": "8b4caa5ec02058d26de8b622cbf0030a6523c749fd16a07ecd8c78298395e900"
+            },
+            "normal": {
+              "count": 2270,
+              "componentType": 5126,
+              "sha256": "aafc44f578d3a1dbb5a4e70c7f4b3342e976b62dd18bec4b5cd87ef10066ddf1"
+            },
+            "indices": {
+              "count": 13380,
+              "componentType": 5123,
+              "sha256": "699362edfc4a47224cf156b0ea2f2883dc355b7bc14c6c71b3d4d38b85a83700"
+            }
+          }
+        },
+        "ZA_211792739": {
+          "minJacobian": 0.9372485577812483,
+          "minFaceCosine": 0.9111646495337336,
+          "maximumShiftMm": 9.479879885985595,
+          "min": [
+            -0.22845010459423065,
+            1.2794181108474731,
+            -0.005095603410154581
+          ],
+          "max": [
+            -0.08761092275381088,
+            1.4353125095367432,
+            0.12307698279619217
+          ],
+          "payloads": {
+            "position": {
+              "count": 1848,
+              "componentType": 5126,
+              "sha256": "3d6913ef1c07a22b31193f3e2a041fcf6d3096f1dd0c604f46ce477f961325aa"
+            },
+            "normal": {
+              "count": 1848,
+              "componentType": 5126,
+              "sha256": "aa958c66e5de4493707cb6cf7278ee628cf6f19d2753f5c996e28a8327af2cb6"
+            },
+            "indices": {
+              "count": 10623,
+              "componentType": 5123,
+              "sha256": "9a4bda6683e35d94709e3b8aa856be0832dd13ec88417d3bd219fdf3c78c01b8"
+            }
+          }
+        },
+        "ZA_480595436": {
+          "minJacobian": 0.9951180310047784,
+          "minFaceCosine": 0.8049615196800777,
+          "maximumShiftMm": 10.171726360893773,
+          "min": [
+            -1.2207437066535931e-05,
+            1.2259583473205566,
+            0.10583049058914185
+          ],
+          "max": [
+            0.16934283077716827,
+            1.4224164485931396,
+            0.22113633155822754
+          ],
+          "payloads": {
+            "position": {
+              "count": 1424,
+              "componentType": 5126,
+              "sha256": "03fdbcf120a0ca0949f1cb2c7c50d303089f4e5d51180357f0cf88f391dfc373"
+            },
+            "normal": {
+              "count": 1424,
+              "componentType": 5126,
+              "sha256": "4469a06d65f2450be62be5cbf2dd7277fdfb09f52de928f292418ecb797bc7b2"
+            },
+            "indices": {
+              "count": 8127,
+              "componentType": 5123,
+              "sha256": "fab0b2ec43e1898f45091d36a765ae3e6f324e533db3f9d787847110e55cd6ae"
+            }
+          }
+        },
+        "ZA_210225933": {
+          "minJacobian": 0.9989736188071725,
+          "minFaceCosine": 0.3994464901596895,
+          "maximumShiftMm": 9.382862806007651,
+          "min": [
+            -9.789527211978566e-06,
+            0.8649773001670837,
+            -0.026871509850025177
+          ],
+          "max": [
+            0.1662500947713852,
+            1.4050124883651733,
+            0.21993371844291687
+          ],
+          "payloads": {
+            "position": {
+              "count": 5750,
+              "componentType": 5126,
+              "sha256": "b68d0a3cd4d206995bf3e820d24cb0e81c4460b3bc4ccf48380afd7638295fbc"
+            },
+            "normal": {
+              "count": 5750,
+              "componentType": 5126,
+              "sha256": "7911440963abc406869fa84593b9897f9b774f82d1173a971612e46fe9977f87"
+            },
+            "indices": {
+              "count": 33318,
+              "componentType": 5123,
+              "sha256": "e0d71906ae7c74e9eca83d580fb98398ca27cacdc21bb634eba5dfe3f48a4a34"
+            }
+          }
+        },
+        "ZA_518493617": {
+          "minJacobian": 1.0,
+          "minFaceCosine": 0.8202930087286369,
+          "maximumShiftMm": 9.973943247175256,
+          "min": [
+            -0.1693568229675293,
+            1.2259585857391357,
+            0.10584598779678345
+          ],
+          "max": [
+            -6.206408215803094e-06,
+            1.4224166870117188,
+            0.22113631665706635
+          ],
+          "payloads": {
+            "position": {
+              "count": 1424,
+              "componentType": 5126,
+              "sha256": "996eb418008f8bfafff113c450c45411bfeee179accef1039d94e74bef5fd2d3"
+            },
+            "normal": {
+              "count": 1424,
+              "componentType": 5126,
+              "sha256": "9d4a4250811394c81d8b38b79236b140a46e35f215ccdb721c26a5b478235f84"
+            },
+            "indices": {
+              "count": 8127,
+              "componentType": 5123,
+              "sha256": "e3ef931442d3e5cbf3321af250abb5af634a1fc57b7589941e108aec07177897"
+            }
+          }
+        },
+        "ZA_182375068": {
+          "minJacobian": 0.9999998961727669,
+          "minFaceCosine": 0.3658746588089698,
+          "maximumShiftMm": 9.229986074513675,
+          "min": [
+            -0.1662682294845581,
+            0.8649774193763733,
+            -0.026871338486671448
+          ],
+          "max": [
+            -9.061609489435796e-06,
+            1.4050124883651733,
+            0.21991321444511414
+          ],
+          "payloads": {
+            "position": {
+              "count": 5750,
+              "componentType": 5126,
+              "sha256": "0a4402046d8fdf14f9c2039d8d1a057e26169223727d0e370924e113d0df46ef"
+            },
+            "normal": {
+              "count": 5750,
+              "componentType": 5126,
+              "sha256": "3e8bc7ea3142327a7def1dda45b42a219460b2dc44a54f7d40b1b24625caf819"
+            },
+            "indices": {
+              "count": 33318,
+              "componentType": 5123,
+              "sha256": "fe853f5fd8a02c77ca541c7f6c004e354741750eac0b6a213aec90870b5546f6"
+            }
+          }
+        },
+        "ZA_916496480": {
+          "minJacobian": 0.9989990199452773,
+          "minFaceCosine": 0.5245543029675739,
+          "maximumShiftMm": 5.90044450893766,
+          "min": [
+            0.22023285925388336,
+            0.7311846613883972,
+            0.10364949703216553
+          ],
+          "max": [
+            0.31967705488204956,
+            0.8843164443969727,
+            0.19523563981056213
+          ],
+          "payloads": {
+            "position": {
+              "count": 819,
+              "componentType": 5126,
+              "sha256": "0c029fd889c84301c813342a5cef00d4300310b528f2a8d3a070fb18713ecffd"
+            },
+            "normal": {
+              "count": 819,
+              "componentType": 5126,
+              "sha256": "e56aa4d22003938530e59f22064107f89924f0e8cb0008794911012058890f3d"
+            },
+            "indices": {
+              "count": 4335,
+              "componentType": 5123,
+              "sha256": "87a2f57a59c438528c04da84183c89dd8eb5004d53dcf4b788ff8515c56eb5b9"
+            }
+          }
+        },
+        "ZA_647872028": {
+          "minJacobian": 0.9984403596546949,
+          "minFaceCosine": 0.60793422155469,
+          "maximumShiftMm": 5.897898353538684,
+          "min": [
+            -0.31969335675239563,
+            0.7311215996742249,
+            0.10397642850875854
+          ],
+          "max": [
+            -0.22024992108345032,
+            0.8843122124671936,
+            0.19470693171024323
+          ],
+          "payloads": {
+            "position": {
+              "count": 819,
+              "componentType": 5126,
+              "sha256": "f0deecde13d39fdcf4c66a11b82b7c8485b1313ee655c2b33e591f648df362f1"
+            },
+            "normal": {
+              "count": 819,
+              "componentType": 5126,
+              "sha256": "f41b0c9bb2384f9e89a97188ea934d56f6a95c7480ba7807f3a38a72be751a3c"
+            },
+            "indices": {
+              "count": 4335,
+              "componentType": 5123,
+              "sha256": "2d2dbd260ddf7bd3e93050cc321a38d1ebfc307a1a7e84064aae7e70353a5ab8"
+            }
+          }
+        },
+        "ZA_971929399": {
+          "minJacobian": 0.9999999999872374,
+          "minFaceCosine": 0.7939667486741716,
+          "maximumShiftMm": 4.525241321745877,
+          "min": [
+            0.22906960546970367,
+            0.864979088306427,
+            0.09728600829839706
+          ],
+          "max": [
+            0.2828265130519867,
+            0.9034558534622192,
+            0.11937739700078964
+          ],
+          "payloads": {
+            "position": {
+              "count": 186,
+              "componentType": 5126,
+              "sha256": "0ba7c012825c6c739b07f4e85ad122bd09eaf988bbdb07cde73da881888e2a37"
+            },
+            "normal": {
+              "count": 186,
+              "componentType": 5126,
+              "sha256": "f7380849cb86a5288606bfdd9d69f40309883abe8497c869a8a4de0650d6ead8"
+            },
+            "indices": {
+              "count": 1104,
+              "componentType": 5123,
+              "sha256": "f515f4f6f6e09677a1369b89129db6ca8128f7fa4e144dfbdc274c8b7f42015b"
+            }
+          }
+        },
+        "ZA_134091191": {
+          "minJacobian": 0.9999999999942084,
+          "minFaceCosine": 0.8746601856175238,
+          "maximumShiftMm": 5.782886775163191,
+          "min": [
+            0.06671971082687378,
+            0.11156772077083588,
+            0.065558522939682
+          ],
+          "max": [
+            0.10106536000967026,
+            0.14449813961982727,
+            0.09644230455160141
+          ],
+          "payloads": {
+            "position": {
+              "count": 132,
+              "componentType": 5126,
+              "sha256": "86a70bdf5e3273d48f58066dc784b45d93640c533eb02fd78d34e7448190a3e4"
+            },
+            "normal": {
+              "count": 132,
+              "componentType": 5126,
+              "sha256": "920e3ba80d70a012c4cad86be08391b92edb6f0cbd755b3863e10427583e4243"
+            },
+            "indices": {
+              "count": 780,
+              "componentType": 5123,
+              "sha256": "a89ef179a4cd42f4dcaf02954db6da76d963b80bd03246cd95edd2c8e9c28636"
+            }
+          }
+        },
+        "ZA_360316970": {
+          "minJacobian": 0.9999999999956953,
+          "minFaceCosine": 0.8929476571783066,
+          "maximumShiftMm": 3.3907353293869344,
+          "min": [
+            0.05169353261590004,
+            0.0783536285161972,
+            0.06466558575630188
+          ],
+          "max": [
+            0.10095826536417007,
+            0.10799584537744522,
+            0.10276057571172714
+          ],
+          "payloads": {
+            "position": {
+              "count": 160,
+              "componentType": 5126,
+              "sha256": "5737415ef92d3f2096774cbe09e4c1da164efd969861225f7a69c355860746c3"
+            },
+            "normal": {
+              "count": 160,
+              "componentType": 5126,
+              "sha256": "fbf9ad4e5ef99e16ae643f32e9684d2873ae9ba8c85d1b9fbb051f72f9c53018"
+            },
+            "indices": {
+              "count": 948,
+              "componentType": 5123,
+              "sha256": "89fea52fac7ae43fb573d63afe60f1345113eff8905afc7e07410546426208f2"
+            }
+          }
+        },
+        "FJ1434M": {
+          "minJacobian": 0.5219059950079961,
+          "minFaceCosine": 0.2809936219523659,
+          "maximumShiftMm": 5.384702590787365,
+          "min": [
+            0.021342521533370018,
+            0.3523012101650238,
+            0.08387728035449982
+          ],
+          "max": [
+            0.13118599355220795,
+            0.9799032211303711,
+            0.14095520973205566
+          ],
+          "payloads": {
+            "position": {
+              "count": 2633,
+              "componentType": 5126,
+              "sha256": "67ccda3d6956c3d573567761d92080751df037d890ce89e2059dc8094523cade"
+            },
+            "normal": {
+              "count": 2633,
+              "componentType": 5126,
+              "sha256": "9f66b2f63005bb5bd1f28ee9fa36e099a479ef3974190341207f06a5566a274d"
+            },
+            "indices": {
+              "count": 10332,
+              "componentType": 5123,
+              "sha256": "abae78d16176a177e5d76bfe8adb67e1a4c3b860f7140505db7e589bfb029cfc"
+            }
+          }
+        },
+        "FJ1442M": {
+          "minJacobian": 0.8515292595616454,
+          "minFaceCosine": 0.9508761371011404,
+          "maximumShiftMm": 3.6375243571254194,
+          "min": [
+            0.08405649662017822,
+            0.3965142071247101,
+            0.05750320106744766
+          ],
+          "max": [
+            0.15963289141654968,
+            0.8662781715393066,
+            0.13705089688301086
+          ],
+          "payloads": {
+            "position": {
+              "count": 336,
+              "componentType": 5126,
+              "sha256": "c5291c655d22326b4fff0a441a4a93c27daee861f3263e6b34e08fe686429df8"
+            },
+            "normal": {
+              "count": 336,
+              "componentType": 5126,
+              "sha256": "9b712fe6cdbf47e3fcea3959a712742099728003382b21414ea05194d60d62a2"
+            },
+            "indices": {
+              "count": 2004,
+              "componentType": 5123,
+              "sha256": "3a51ead86817c9f196b0526c4790f5ff414026b65c5da7e38a7af12ebcc9b098"
+            }
+          }
+        },
+        "FJ1452M": {
+          "minJacobian": 0.9207598918771365,
+          "minFaceCosine": 0.5654893459950971,
+          "maximumShiftMm": 1.9819457897576094,
+          "min": [
+            0.0034485699143260717,
+            0.8717362284660339,
+            0.03702079877257347
+          ],
+          "max": [
+            0.14082300662994385,
+            1.2896912097930908,
+            0.2186231166124344
+          ],
+          "payloads": {
+            "position": {
+              "count": 63893,
+              "componentType": 5126,
+              "sha256": "b6c0d62515871adc11e9896f1a9a3226961a9fa2299ffda874258be570f325d1"
+            },
+            "normal": {
+              "count": 63893,
+              "componentType": 5126,
+              "sha256": "b708c6c157937f483161c4ec5e7572a07d86d1cd219a71deff8cbd3b53ff410d"
+            },
+            "indices": {
+              "count": 335478,
+              "componentType": 5123,
+              "sha256": "e34ee6b9e3082a62987b30e9433461998b40de5c11f74535359f7ea18c4e250d"
+            }
+          }
+        },
+        "FJ1410M": {
+          "minJacobian": 0.877019651786221,
+          "minFaceCosine": 0.9841437652012377,
+          "maximumShiftMm": 1.03772693375106,
+          "min": [
+            0.08240420371294022,
+            0.025306299328804016,
+            0.040800098329782486
+          ],
+          "max": [
+            0.12642799317836761,
+            0.42988118529319763,
+            0.13652899861335754
+          ],
+          "payloads": {
+            "position": {
+              "count": 2947,
+              "componentType": 5126,
+              "sha256": "0198cfb65f0792bcbbdad46c9561e5e31c667a0219551ce8a535c5e014bdc96f"
+            },
+            "normal": {
+              "count": 2947,
+              "componentType": 5126,
+              "sha256": "f8a24539a95a1514b5edfcea9cd54573b52dc5e593806625294fc01cf8a1faaf"
+            },
+            "indices": {
+              "count": 11580,
+              "componentType": 5123,
+              "sha256": "fd0a822c83cda702b02004516ed153d2eb9623996c440672768cf5e708663731"
+            }
+          }
+        },
+        "FJ1397M": {
+          "minJacobian": 0.6174523375541516,
+          "minFaceCosine": 0.8233367237282296,
+          "maximumShiftMm": 8.863015737318227,
+          "min": [
+            0.027199314907193184,
+            0.20098720490932465,
+            0.014141201041638851
+          ],
+          "max": [
+            0.07405920326709747,
+            0.5102131962776184,
+            0.09269340336322784
+          ],
+          "payloads": {
+            "position": {
+              "count": 98,
+              "componentType": 5126,
+              "sha256": "21baf0074ab7b3b50c6f9804a457ba250d66e1b167f7faf8c2b97394e1e3b268"
+            },
+            "normal": {
+              "count": 98,
+              "componentType": 5126,
+              "sha256": "5d39adfba623543e99670828cc8473d45885a51e24e1812104d8ac9c3232d224"
+            },
+            "indices": {
+              "count": 576,
+              "componentType": 5123,
+              "sha256": "2b78c1f3d9d57ffcfc201710b1fef05c7577232b4193e89abcb23a7372f71622"
+            }
+          }
+        },
+        "ZA_330125342": {
+          "minJacobian": 0.9999908491261633,
+          "minFaceCosine": 0.78471013166133,
+          "maximumShiftMm": 4.657565172053708,
+          "min": [
+            -0.28284385800361633,
+            0.8649841547012329,
+            0.0971970185637474
+          ],
+          "max": [
+            -0.2290869653224945,
+            0.9034436941146851,
+            0.11942711472511292
+          ],
+          "payloads": {
+            "position": {
+              "count": 186,
+              "componentType": 5126,
+              "sha256": "e38d37a27c522360751f759da40ab33cca15fa4613b934a56bffba9cdb8e2304"
+            },
+            "normal": {
+              "count": 186,
+              "componentType": 5126,
+              "sha256": "6a3e0bc4b067658f840bbe8bb69f78ea568da708ea17f59da0877a62dbb69484"
+            },
+            "indices": {
+              "count": 1104,
+              "componentType": 5123,
+              "sha256": "a9f8a66161727edfb81e82b3a68cdfcbfb87742e5648ed0168b90419500341a4"
+            }
+          }
+        },
+        "ZA_316486140": {
+          "minJacobian": 0.9999999999946303,
+          "minFaceCosine": 0.8406184241615251,
+          "maximumShiftMm": 5.943289752320855,
+          "min": [
+            -0.10108283162117004,
+            0.11153066158294678,
+            0.06536760181188583
+          ],
+          "max": [
+            -0.06673736125230789,
+            0.14449314773082733,
+            0.09647944569587708
+          ],
+          "payloads": {
+            "position": {
+              "count": 132,
+              "componentType": 5126,
+              "sha256": "eba097b95e1ebb2189cf713f747b2b36c30d16cb8fe891c81c951de653f087fc"
+            },
+            "normal": {
+              "count": 132,
+              "componentType": 5126,
+              "sha256": "988dcfad007c11b3bb0715b31ca488e1f04fc659a5a242338b3f38ee6fd31b76"
+            },
+            "indices": {
+              "count": 780,
+              "componentType": 5123,
+              "sha256": "4f9b49756e761aad12937447cbcd805cb8023288cd38c894ae209e577c4f7f07"
+            }
+          }
+        },
+        "ZA_372542288": {
+          "minJacobian": 0.9999999999957581,
+          "minFaceCosine": 0.8586646754911457,
+          "maximumShiftMm": 3.981351048231663,
+          "min": [
+            -0.10097632557153702,
+            0.07835372537374496,
+            0.06466411054134369
+          ],
+          "max": [
+            -0.051711421459913254,
+            0.10803669691085815,
+            0.10187097638845444
+          ],
+          "payloads": {
+            "position": {
+              "count": 160,
+              "componentType": 5126,
+              "sha256": "e7a948fc0eae69a9de66ca2d40a26575009318e9b39d352d6577708518369db0"
+            },
+            "normal": {
+              "count": 160,
+              "componentType": 5126,
+              "sha256": "ac47f3791204090e2bcd150fb130f4f87dbcd40dfdd0dbd80a4f3d5a8cf353e6"
+            },
+            "indices": {
+              "count": 948,
+              "componentType": 5123,
+              "sha256": "db30d368de6951ee05a5df425f6a2049b0a9c40c00b5685f89e6794f7ca9f9c5"
+            }
+          }
+        },
+        "FJ1434": {
+          "minJacobian": 0.46040568952892047,
+          "minFaceCosine": 0.5373134244223864,
+          "maximumShiftMm": 6.092734070967742,
+          "min": [
+            -0.13118599355220795,
+            0.3523012101650238,
+            0.0836612656712532
+          ],
+          "max": [
+            -0.021716637536883354,
+            0.9799032211303711,
+            0.14095520973205566
+          ],
+          "payloads": {
+            "position": {
+              "count": 2630,
+              "componentType": 5126,
+              "sha256": "45b41bd9f7a9fc82ea2338fcdec338c966cabb6afb33b3f42a76368d7822d730"
+            },
+            "normal": {
+              "count": 2630,
+              "componentType": 5126,
+              "sha256": "06d4a82d1cdc288fb1d22eb6c1b781ac53a7442f0187ca96a09f18f4d784e494"
+            },
+            "indices": {
+              "count": 10332,
+              "componentType": 5123,
+              "sha256": "953a783683a3bad6cb5262f7550b3a0eea7219e2653392176ec26d6ed1856868"
+            }
+          }
+        },
+        "FJ1442": {
+          "minJacobian": 0.902910499563224,
+          "minFaceCosine": 0.8582333354232033,
+          "maximumShiftMm": 2.5101856136622525,
+          "min": [
+            -0.1596319079399109,
+            0.3965142071247101,
+            0.05750320106744766
+          ],
+          "max": [
+            -0.08487790077924728,
+            0.8660761713981628,
+            0.13705100119113922
+          ],
+          "payloads": {
+            "position": {
+              "count": 336,
+              "componentType": 5126,
+              "sha256": "fc6a0d911e6cd095bba1ca399968811e89d2ed09ebb8b18e0039892541b09d26"
+            },
+            "normal": {
+              "count": 336,
+              "componentType": 5126,
+              "sha256": "b58b4654da87063f45cf33446754f1d405072e857d92c5bdb1d99ad65a93f532"
+            },
+            "indices": {
+              "count": 2004,
+              "componentType": 5123,
+              "sha256": "c76d58e109fc42a9cd093eb611f9b2a4bec83fe560f83ade986c84117cddc56b"
+            }
+          }
+        },
+        "FJ1452": {
+          "minJacobian": 0.939606750715106,
+          "minFaceCosine": 0.3701170497699844,
+          "maximumShiftMm": 1.483033137437846,
+          "min": [
+            -0.14082300662994385,
+            0.8717371821403503,
+            0.03702079877257347
+          ],
+          "max": [
+            -0.003448579926043749,
+            1.2896912097930908,
+            0.21862290799617767
+          ],
+          "payloads": {
+            "position": {
+              "count": 63907,
+              "componentType": 5126,
+              "sha256": "2d328d921b967e8da01b84270d0068ede5f046ed32a893af43ed846386c6fbd2"
+            },
+            "normal": {
+              "count": 63907,
+              "componentType": 5126,
+              "sha256": "bb514a5839b0ce1c61d7ac016014f86ab29f6f942234b132d82be0510184d29e"
+            },
+            "indices": {
+              "count": 335478,
+              "componentType": 5123,
+              "sha256": "daf1a4d17d7db3613b41808cf567c70d4cf4de62015b2bd6d434b4bc31a096f6"
+            }
+          }
+        },
+        "FJ1410": {
+          "minJacobian": 0.9182410788387637,
+          "minFaceCosine": 0.993717599749306,
+          "maximumShiftMm": 0.6850942997989565,
+          "min": [
+            -0.12642799317836761,
+            0.025306299328804016,
+            0.040800098329782486
+          ],
+          "max": [
+            -0.08240420371294022,
+            0.42988118529319763,
+            0.13652899861335754
+          ],
+          "payloads": {
+            "position": {
+              "count": 1747,
+              "componentType": 5126,
+              "sha256": "ca4805182b218e49f41403193730a0d19e50ffe4c67ef82a541b15d24669f692"
+            },
+            "normal": {
+              "count": 1747,
+              "componentType": 5126,
+              "sha256": "92e53c7322d9ad182d3cc892a53079d9ccabfc50d56ea9d9950fdc1fb2be80e6"
+            },
+            "indices": {
+              "count": 10422,
+              "componentType": 5123,
+              "sha256": "28ced56b0e1ffc7bd1941d7b3c1b286d47717d57184c9e12e91173297ebad3fc"
+            }
+          }
+        },
+        "FJ1397": {
+          "minJacobian": 0.6128181522497705,
+          "minFaceCosine": 0.8128378067849186,
+          "maximumShiftMm": 8.968979827252754,
+          "min": [
+            -0.07405920326709747,
+            0.20132820308208466,
+            0.01378179993480444
+          ],
+          "max": [
+            -0.02588304504752159,
+            0.5102131962776184,
+            0.09269340336322784
+          ],
+          "payloads": {
+            "position": {
+              "count": 98,
+              "componentType": 5126,
+              "sha256": "4b69b662498d5c749aa3aeb160f16cc08354d62fced6244f99d250db60f356b8"
+            },
+            "normal": {
+              "count": 98,
+              "componentType": 5126,
+              "sha256": "f0d9bf0fee129aeea3e7a5bb16ad4a4fea6454ec95defd4fb3ca0faaea17a22b"
+            },
+            "indices": {
+              "count": 576,
+              "componentType": 5123,
+              "sha256": "b46bebcd38664458e7ef6a00df45a72afce06fbe6cc4fd412b0b15e1aefeca33"
+            }
+          }
+        }
+      }
+    }
+  },
+  "previousAnatomySha256": "aa40b400792a59eeb17086c7e786c6bb8ffe7b68926654cb11fffb8dec1e15ab",
+  "anatomySha256": "747a50c27da6cc9a0f30bcdf24b38aa155fcbf1062cb15f3eeb6bce589f74f22"
+}

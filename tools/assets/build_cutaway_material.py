@@ -17,13 +17,13 @@ def sha(path):
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument('--matc', type=Path, default=ROOT/'.tools/filament-1.78.0/filament/bin/matc')
-    parser.add_argument('--material', choices=('cutaway', 'eye', 'all'), default='all')
+    parser.add_argument('--material', choices=('cutaway', 'eye', 'lip', 'all'), default='all')
     args = parser.parse_args()
     compiler = args.matc.resolve()
     version = subprocess.check_output([str(compiler), '--version'], text=True).strip()
     if version != '78':
         raise SystemExit('Use matc from official Filament 1.78.0 to match the packaged runtime.')
-    for name in ('cutaway', 'eye') if args.material == 'all' else (args.material,):
+    for name in ('cutaway', 'eye', 'lip') if args.material == 'all' else (args.material,):
         compile_material(compiler, version, name)
 
 
@@ -44,13 +44,17 @@ def compile_material(compiler, version, name):
         'output':{'path':str(output.relative_to(ROOT)), 'bytes':output.stat().st_size, 'sha256':sha(output)},
         'coordinates':{'units':'metres','plane':'x=0 sagittal','left':'+X','right':'-X'},
         'materialParameters':['baseColorFactor','roughnessFactor','metallicFactor','cutSign'],
-        'behaviorZh':'cutSign为±1时裁切指定外表面的半侧片元，含皮肤、肌肉和眼口表层；为0时供正常不透明皮肤使用。masked材质同步作用于颜色、深度、阴影和点选pass，保留shadowReceiver变体；PBR颜色、粗糙度及金属度由运行时指定，深部内脏、牙齿、骨骼及锚点坐标不变。',
+        'behaviorZh':'按正中面裁切选定的表面。保留侧有不透明皮肤时，对容易穿出的浅层软骨、胸骨体、剑突和结缔组织使用相反方向。颜色、深度、阴影和点选采用同一裁切规则。',
         'limitationsZh':['没有生成切面填充或新增解剖组织；这是观察用半身剖露。',
                          '材质适用于当前无纹理、统一系统色的模型；纹理模型需另接材质属性。']}
     if name == 'eye':
         report.update(materialParameters=['cutSign'],
             behaviorZh='皮肤可见且同侧角膜、虹膜和巩膜完整时，按原模型虹膜中心显示眼白、棕色虹膜、瞳孔和高光。半身透视沿用正中矢状面裁切。',
-            limitationsZh=['外观用于体表辨识，瞳孔和反光由材质模拟，未加入独立解剖部件。'])
+            limitationsZh=['外观用于体表辨识。体表着色器在睑缘内侧延伸眼白，解剖网格和锚点不变。'])
+    elif name == 'lip':
+        report.update(materialParameters=['cutSign'],
+            behaviorZh='在皮肤视图中对原始口唇网格使用连续的表面颜色和唇缝明暗。半身透视沿正中面裁切。',
+            limitationsZh=['唇缝明暗仅用于体表辨识。隐藏皮肤后按原网格和解剖材质显示。'])
     (ROOT/'manifests').mkdir(exist_ok=True)
     (ROOT/f'manifests/{name}-material.json').write_text(json.dumps(report,ensure_ascii=False,indent=2)+'\n')
     print(json.dumps(report['output'],indent=2))

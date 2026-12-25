@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "targetApplicationVersion": "0.5.11",
+  "targetApplicationVersion": "0.5.12",
   "files": [
     {
       "path": "appearance-cun.json",
@@ -9,8 +9,8 @@
     },
     {
       "path": "build-evidence.json",
-      "bytes": 25349,
-      "sha256": "066bd7dbfe89b9d57368a45fa627d68a8518a14ce5d9857806bbccdf908d28a7"
+      "bytes": 26475,
+      "sha256": "aed9e640c2a04134b186bff7f22030d24971af57987a14788edbedbcecabe87d"
     },
     {
       "path": "camera-motion.json",
@@ -59,23 +59,23 @@
     },
     {
       "path": "cutaway-material.json",
-      "bytes": 1752,
-      "sha256": "d0cec006dbb1f1bfbfaa23828197660089775273af3e9a40b8c878332f199446"
+      "bytes": 1633,
+      "sha256": "0878c41501bc6db3cfccf298f603e3f308f62089125da69ec47cadedb9da90ff"
     },
     {
       "path": "delivery-evidence.json",
-      "bytes": 5855,
-      "sha256": "49121f5016f860871e6efb15155ef9c82bfcc150e9d4fcb9a5e00244eca2dd0d"
+      "bytes": 6012,
+      "sha256": "a1419ad836ea81e32a4c95aa4f656898ea694fb650efef0cb52fc42185740727"
     },
     {
       "path": "eye-material.json",
-      "bytes": 1420,
-      "sha256": "f15587d91ff7023de5d350f2d0932db37f0facc1c3ff555245902f9e30240a66"
+      "bytes": 1432,
+      "sha256": "85d99e9dea5c803e1ae433be78154f6fdf35daba88f9859397ebe0e3ba165f96"
     },
     {
       "path": "fascia-content.json",
-      "bytes": 501103,
-      "sha256": "98ef57408bf153db175d48d9631e077f3223f9f353e59fe62721c93e8e00c325"
+      "bytes": 501204,
+      "sha256": "55ec4f98c67d2ee675414f29fb9a4cff24451a961d9f61b25fe6466f76105c37"
     },
     {
       "path": "fascia-expansion.json",
@@ -103,6 +103,11 @@
       "sha256": "d8764d3158c6b2a4ba6d996b1a8a3f4def007a21ec017d891bd1a8191636804e"
     },
     {
+      "path": "lip-material.json",
+      "bytes": 1363,
+      "sha256": "ed5450cb8f187731cc48fd09385f9573edfb71be39955d9d2d8f921f6640eb48"
+    },
+    {
       "path": "meridian-palette.json",
       "bytes": 1219,
       "sha256": "3a95c12f83a7847142964791edfb8017d58bba8607086c7da097088dffe5e2f0"
@@ -114,8 +119,8 @@
     },
     {
       "path": "model-build.json",
-      "bytes": 163214,
-      "sha256": "7f21accdce5d83d8f099f00b838a5e0e1bc2a83931423f8b50458eb23df5750a"
+      "bytes": 163423,
+      "sha256": "fa294d77daa4d5b6ed5d41907a8ac5063471a6d0f5094d33464257dc757d32aa"
     },
     {
       "path": "model-connective-supplement.json",
@@ -160,12 +165,17 @@
     {
       "path": "model-skin-occlusion.json",
       "bytes": 3633,
-      "sha256": "c1efe9166da0a907066aed195848a23fa376754a303458979af86d18e280d52c"
+      "sha256": "cb4146eef24e9e2e0e45478d65303b85aa10bf248e256efcc3abc6c1fd353b0b"
     },
     {
       "path": "model-supplement.json",
       "bytes": 280044,
       "sha256": "205b476694544de9a6582170ff00b9e3389c6fb7650a477ef711832a49c769be"
+    },
+    {
+      "path": "model-surface-fit.json",
+      "bytes": 68650,
+      "sha256": "b71eade1377270ab0f30434a9de65a5a695d431de0060bbeff43e6ff2d75c7db"
     },
     {
       "path": "model-taxonomy.json",
@@ -175,7 +185,7 @@
     {
       "path": "model-tissue-occlusion.json",
       "bytes": 503,
-      "sha256": "b3256f3604097db1b8014de7c4423043ec2d047c4e03eb11581eadddf888a5ac"
+      "sha256": "adcc371dd3e3b0dfdb036584eddd0f53a40aa2e5cd3c9d8c4495bcdb092597f8"
     },
     {
       "path": "model-trapezius-fix.json",
@@ -184,8 +194,8 @@
     },
     {
       "path": "model-validation.json",
-      "bytes": 1684,
-      "sha256": "fe764c0b76ad391d2a632aa09ef93e36428054d7cdfe3405c411e5dce66800b8"
+      "bytes": 1792,
+      "sha256": "1710a66ef98257a779359439e06624efc3259b3c545a6ad2cfe51e2387444a1d"
     },
     {
       "path": "rename-checks.json",
@@ -214,8 +224,8 @@
     },
     {
       "path": "test-summary.json",
-      "bytes": 4010,
-      "sha256": "df838229786652dafadd5cb79afae0e02780d56b77ebe516f4c07bbdc4175448"
+      "bytes": 4569,
+      "sha256": "187ec5eb42a26e990e8a3fe05dec65b06554d4da72f051b62d180f4c722d1797"
     },
     {
       "path": "workspace-restore.json",

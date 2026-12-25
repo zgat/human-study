@@ -10,6 +10,22 @@ material {
     parameters : [ { type : float, name : cutSign } ],
     variantFilter : [ skinning, fog, vsm, ssr, stereo ]
 }
+vertex {
+    void materialVertex(inout MaterialVertexInputs material) {
+        // Only the intact skin display uses this material. In the two source LODs,
+        // the lateral sclera ends 2–4 mm short of the eyelid opening. Extend its
+        // rim behind the lid and recess the shell at the upper and lower margins.
+        // Apply the same offset to all passes, including depth and picking.
+        highp vec3 p = getPosition().xyz * 1000.0;
+        highp float lateral = abs(p.x + 0.65) - 30.4;
+        highp float edge = smoothstep(5.5, 11.4, lateral);
+        highp float medial = smoothstep(6.7, 11.4, -lateral);
+        highp float lid = smoothstep(2.1, 5.25, abs(p.y - 1595.85));
+        highp vec3 shift = vec3(sign(p.x) * (4.05 * edge - 1.3 * medial), 0.0,
+                                -2.25 * edge - 3.5 * lid - 0.75 * medial);
+        material.worldPosition.xyz += mat3(getWorldFromModelMatrix()) * (shift * 0.001);
+    }
+}
 fragment {
     void material(inout MaterialInputs material) {
         prepareMaterial(material);
@@ -48,8 +64,9 @@ fragment {
         vec3 pigment = mix(brown, vec3(0.006, 0.004, 0.004), pupil);
         vec3 white = mix(vec3(0.57, 0.55, 0.505), vec3(0.31, 0.205, 0.18),
                 smoothstep(6.0, 12.4, length(mm.xy)));
-        float lid = 1.0 - 0.65 * smoothstep(0.0, 5.2, mm.y + 0.025 * mm.x * mm.x);
-        lid *= 1.0 - 0.24 * smoothstep(2.2, 5.8, -mm.y + 0.019 * mm.x * mm.x);
+        float corner = min(mm.x * mm.x, 105.0);
+        float lid = 1.0 - 0.65 * smoothstep(0.0, 5.2, mm.y + 0.025 * corner);
+        lid *= 1.0 - 0.24 * smoothstep(2.2, 5.8, -mm.y + 0.019 * corner);
         vec3 color = mix(white, pigment, disk) * lid;
 
         // A small camera-relative reflection travels across the curved surface.
@@ -58,7 +75,7 @@ fragment {
         float sparkle = (1.0 - smoothstep(0.43 - aa, 0.73 + aa, d))
                 * (1.0 - smoothstep(0.45, 1.20, aa)) * front;
         // Soft frontal illumination stays stable across faceted source triangles.
-        float illumination = 0.24 + 0.57 * max(0.0, dot(view, sphere));
+        float illumination = 0.44 + 0.37 * max(0.0, dot(view, sphere));
         material.baseColor.rgb = mix(color * illumination, vec3(1.0), sparkle * 0.94);
     }
 }

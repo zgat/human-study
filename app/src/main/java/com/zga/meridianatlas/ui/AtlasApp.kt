@@ -287,9 +287,9 @@ private fun AtlasWorkspace(state: AtlasUiState, model: AtlasViewModel) {
             data.structures.associate { it.nodeName to it.id }, state.quality)
     }
     LaunchedEffect(visibleIds) { viewer.setVisibleStructureIds(visibleIds) }
-    LaunchedEffect(state.layer.skin, state.layer.cutawaySide) {
+    LaunchedEffect(state.layer.skin, data.structures) {
         val exterior = CutawayPolicy.exteriorIds(data.structures)
-        viewer.setOpaqueSkinOcclusion(state.layer.skin, exterior)
+        viewer.setOpaqueSkinOcclusion(state.layer.skin, exterior, CutawayPolicy.underSkinIds(data.structures))
     }
     LaunchedEffect(state.layer.cutawaySide, data.structures) {
         viewer.setCutawaySide(state.layer.cutawaySide.sign, CutawayPolicy.outerIds(data.structures))

@@ -89,6 +89,7 @@ class AnatomySurfaceView(context: Context) : SurfaceView(context), AutoCloseable
     private val resourceLoader: ResourceLoader
     private val cutawayMaterial: Material
     private val eyeMaterial: Material
+    private val lipMaterial: Material
     private val skybox: Skybox
     private val indirectLight: IndirectLight
     private val lights = ArrayList<Int>()
@@ -115,6 +116,7 @@ class AnatomySurfaceView(context: Context) : SurfaceView(context), AutoCloseable
     private var referenceSkinEnabled = false
     private var referenceSkinIds: Set<String> = emptySet()
     private var opaqueSkinOcclusionEnabled = false
+    private var underSkinIds: Set<String> = emptySet()
     private var exteriorStructureIds: Set<String> = emptySet()
     private var cutawaySide = 0
     private var cutawayStructureIds: Set<String> = emptySet()
@@ -198,6 +200,7 @@ class AnatomySurfaceView(context: Context) : SurfaceView(context), AutoCloseable
         }
         cutawayMaterial = loadMaterial("cutaway")
         eyeMaterial = loadMaterial("eye")
+        lipMaterial = loadMaterial("lip")
         skybox = Skybox.Builder().color(0.025f, 0.038f, 0.055f, 1f).build(engine)
         scene.skybox = skybox
         val ambient = OrbitLighting.ambientIrradiance
@@ -328,22 +331,25 @@ class AnatomySurfaceView(context: Context) : SurfaceView(context), AutoCloseable
      * An opaque skin shell covers internal geometry without changing the catalog's enabled
      * layers. In a half view the clipped muscles' remaining half is still skin-covered, so
      * suppress its draws to prevent registered muscle meshes protruding through the face.
-     * The opening retains whole deep organs and bones. Hiding skin restores the muscle draws.
+     * Hiding skin restores the muscle draws and removes the subcutaneous masks.
      */
-    fun setOpaqueSkinOcclusion(enabled: Boolean, exteriorIds: Set<String>) {
+    fun setOpaqueSkinOcclusion(enabled: Boolean, exteriorIds: Set<String>, underSkin: Set<String>) {
         requireMainThread()
-        if (closed || (opaqueSkinOcclusionEnabled == enabled && exteriorStructureIds == exteriorIds)) return
+        if (closed || (opaqueSkinOcclusionEnabled == enabled && exteriorStructureIds == exteriorIds &&
+                underSkinIds == underSkin)) return
         opaqueSkinOcclusionEnabled = enabled
         exteriorStructureIds = exteriorIds.toSet()
+        underSkinIds = underSkin.toSet()
         invalidateTissueDepth()
         applyVisibility()
+        if (cutawaySide != 0) applyHighlight()
     }
 
     /**
      * Remove fragments on exactly one anatomical side of the x=0 sagittal plane. +1 exposes
      * anatomical left (+X), -1 right (-X), 0 restores the uncut source materials. A structure
      * crossing the midline is genuinely clipped, rather than hidden by its bounding-box centre.
-     * Eye/lip exterior surfaces follow the skin; deep organs, teeth and bones stay complete.
+     * Eyes and lips follow the skin. Contact surfaces use the opposite mask.
      */
     fun setCutawaySide(side: Int, outerIds: Set<String>) {
         requireMainThread()
@@ -578,6 +584,7 @@ class AnatomySurfaceView(context: Context) : SurfaceView(context), AutoCloseable
         materialProvider.destroy()
         engine.destroyMaterial(cutawayMaterial)
         engine.destroyMaterial(eyeMaterial)
+        engine.destroyMaterial(lipMaterial)
         resourceLoader.destroy()
         lights.forEach {
             scene.remove(it)
@@ -782,13 +789,22 @@ class AnatomySurfaceView(context: Context) : SurfaceView(context), AutoCloseable
         if (loadingResources) return
         val manager = engine.renderableManager
         val updatedMaterials = hashSetOf<Long>()
-        val surfaceEyes = AnatomyAppearance.surfaceEyes(referenceSkinIds.any(::isNormallyVisible), visibleIds)
+        val skinVisible = referenceSkinIds.any(::isNormallyVisible)
+        val surfaceEyes = AnatomyAppearance.surfaceEyes(skinVisible, visibleIds)
+        val cover = opaqueSkinOcclusionEnabled && skinVisible
         entitiesById.forEach { (id, entities) ->
             val catalogSkin = id in referenceSkinIds
             val reference = isReferenceSkin(id)
             val selected = id in selectedIds && isNormallyVisible(id)
-            val eye = !selected && id in surfaceEyes
-            val cutaway = cutawaySide != 0 && id in cutawayStructureIds && isNormallyVisible(id)
+            val surfaceMaterial = when {
+                selected || !skinVisible -> null
+                id in surfaceEyes -> eyeMaterial
+                id == "FJ2814" && isNormallyVisible(id) -> lipMaterial
+                else -> null
+            }
+            val cutSign = if (isNormallyVisible(id)) CutawayPolicy.fragmentCutSign(
+                id, cutawaySide, cover, cutawayStructureIds, underSkinIds) else 0
+            val cutaway = cutSign != 0
             entities.forEach entityLoop@ { entity ->
                 val instance = manager.getInstance(entity)
                 if (instance == 0) return@entityLoop
@@ -797,20 +813,25 @@ class AnatomySurfaceView(context: Context) : SurfaceView(context), AutoCloseable
                     val appearance = AnatomyAppearance.forMaterialName(original.name)
                     if (appearance != null && updatedMaterials.add(original.nativeObject)) appearance.applyTo(original)
                     val skin = catalogSkin || original.name == "skin"
-                    if (!skin && !eye && !reference && !selected && !cutaway) continue
+                    if (!skin && surfaceMaterial == null && !reference && !selected && !cutaway) continue
                     // The source skin is BLEND for the optional reference shell. Normal skin
                     // instead uses the lit masked material, giving it the opaque depth/AO pass.
                     val opaqueSkin = skin && !reference
                     // Our GLBs use standard glTF PBR, whose ubershader declares this factor.
                     val replacement = when {
-                        eye -> eyeMaterial.createInstance(if (cutaway) "atlas-eye-cutaway" else "atlas-eye")
+                        surfaceMaterial != null -> surfaceMaterial.createInstance(when {
+                            cutaway && surfaceMaterial === eyeMaterial -> "atlas-eye-cutaway"
+                            cutaway -> "atlas-cutaway"
+                            surfaceMaterial === eyeMaterial -> "atlas-eye"
+                            else -> "atlas-lip"
+                        })
                         cutaway || opaqueSkin -> cutawayMaterial.createInstance("atlas-cutaway")
                         else -> MaterialInstance.duplicate(original, "atlas-override")
                     }
-                    if (eye || cutaway || opaqueSkin) {
-                        replacement.setParameter("cutSign", if (cutaway) cutawaySide.toFloat() else 0f)
+                    if (surfaceMaterial != null || cutaway || opaqueSkin) {
+                        replacement.setParameter("cutSign", cutSign.toFloat())
                     }
-                    if (!eye && (cutaway || opaqueSkin)) {
+                    if (surfaceMaterial == null && (cutaway || opaqueSkin)) {
                         val color = appearance?.color() ?: cutawayBaseColors[id]?.getOrNull(primitive)
                             ?: floatArrayOf(1f, 1f, 1f, 1f)
                         replacement.setParameter("baseColorFactor", color[0], color[1], color[2], color[3])

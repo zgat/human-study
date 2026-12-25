@@ -1,6 +1,6 @@
 # 1 人体资产构建
 
-面向维护者；需要 Python 3.10 以上、Node.js 20 以上、curl 及能够访问官方数据源的网络环境。Python 转换脚本仅使用标准库，不需要 Blender、NumPy 或其他 pip 依赖；肌肉简化和遮挡网格使用随附的 meshoptimizer 模块。所有原始模型下载保存在本目录的 `source/`。
+资产维护需要 Python 3.10 以上、Node.js 20 以上、curl 及能够访问官方数据源的网络环境。配准与空间回归脚本还需要 NumPy。肌肉简化和遮挡网格使用随附的 meshoptimizer 模块。原始模型下载保存在本目录的 `source/`。
 
 ## 1.1 取得输入与构建
 
@@ -34,19 +34,33 @@ Z-Anatomy 只引入明确白名单中的74个肌肉网格及60个结缔组织网
 
 皮肤 FJ2810 的内外层间距约 2 mm，因此流畅档皮肤复用标准档几何。`manifests/model-low-skin-fix.json` 是此前皮肤修复阶段的历史证据，其中整包 SHA 不表示后续肌肉修复后的当前 GLB；当前文件与输入哈希以 `model-build.json`、`model-validation.json` 为准。
 
-## 1.3 半身剖露与眼部材质
+## 1.3 半身剖露与面部材质
 
-两种材质都按原始人体坐标的 `x=0` 正中矢状面裁切指定半侧皮肤、肌肉及眼和口唇等外表面片元。颜色、深度和点选使用一致的裁切规则。深部内脏、骨骼、牙齿和穴位坐标保持原样，切换模型精度时沿用同一裁切状态。
+半身剖露沿 `x=0` 正中矢状面裁切皮肤、肌肉和五官表面。保留侧有不透明皮肤时，鼻软骨、胸骨体、剑突、部分结缔组织及眼前房采用反向遮挡。颜色、深度和点选使用相同规则。关闭皮肤后可查看这些结构的两侧。
 
-体表眼睛复用两侧角膜、虹膜和巩膜的六个网格。着色器以虹膜中心为基准，沿视线在近似球面上计算颜色，减轻两档网格交界处的暗圈。原始顶点、深度和穴位锚点保持不变。更换模型后需核对 `AnatomyAppearance.surfaceEyes` 的结构编号、`eye.mat` 的左右中心及半径。
+体表眼睛复用两侧角膜、虹膜和巩膜的六个网格。着色器将眼白边缘延伸到外眼角内侧，沿视线在近似球面上计算颜色。唇缝明暗作用于原口唇网格。两者仅用于体表显示，原始网格和穴位锚点保持不变。更换模型后需核对结构编号、眼睑边界、虹膜中心和口唇位置。
 
-APK 和源码包包含已编译的 `materials/cutaway.filamat` 和 `materials/eye.filamat`，常规 Android 构建无需重新编译。修改材质源文件后可用与运行时匹配的官方 Filament 1.78.0 `matc` 生成两份材质。仅重建眼部材质时追加 `--material eye`。
+APK 和源码包包含 `materials/` 下的 cutaway、eye、lip 三份已编译材质，常规 Android 构建无需重新编译。修改材质源文件后可用与运行时匹配的官方 Filament 1.78.0 `matc` 生成材质。仅重建眼部材质时追加 `--material eye`。
 
 ```sh
 python3 tools/assets/build_cutaway_material.py --matc /path/to/filament-1.78.0/bin/matc
 ```
 
-输入、参数、产物和 SHA-256 记录在 `manifests/cutaway-material.json` 和 `manifests/eye-material.json`。编译工具只在重建材质时使用。
+输入、参数、产物和 SHA-256 记录在 `manifests/*-material.json`。编译工具只在重建材质时使用。
+
+### 1.3.1 浅表筋膜、支持带和相邻肌肉配准
+
+使用 Python 3、NumPy 和 0.5.11 发布的原版 APK 复现配准。先按每 2 mm 一个横截面、每圈 180 条射线估算皮肤内的肌肉与骨骼外缘，调整两侧八组浅表筋膜。再沿局部方向投影到 1 mm 网格，处理膝踝、腕部、手足背和躯干等处，包含双侧腕伸肌支持带及踝上、下伸肌支持带。两档共用这 22 片修正结果。
+
+局部间隙不足时，按骨面距离衰减位移，调整缝匠肌、股外侧肌、腹外斜肌、腓骨长肌和腓肠肌内侧头的局部轮廓。两档共用位移场，保留各自的三角形索引。标准档固定小腿后侧辅助线所依附的三角面，重新核对参考区、路径坐标、法线和重心权重。网格整体摘要会随其他顶点变化。脚趾和指间等部位没有补造网格，边缘仍可能交叠。
+
+```sh
+python3 tools/assets/fit_fascia_surfaces.py /path/to/human-study-0.5.11-arm64.apk outputs/surface-fit --apply
+node tools/assets/export_tissue_occlusion.mjs
+python3 tools/content/build_fascia.py
+```
+
+省略 `--apply` 可只生成暂存模型和报告，此时无需运行后两条命令。遮挡数据使用流畅档模型导出。筋膜数据需重新核验参考区和路径，并记录当前标准档模型的 SHA-256。
 
 ## 1.4 验证范围
 

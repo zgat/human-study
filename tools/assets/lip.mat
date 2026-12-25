@@ -1,0 +1,32 @@
+// The original lip is a single coarse mesh. Avoid faceted inner-wall normals
+// appearing as tears across its surface. Use only on the closed skin display.
+material {
+    name : "Atlas surface lip",
+    shadingModel : unlit,
+    blending : masked,
+    maskThreshold : 0.5,
+    alphaToCoverage : false,
+    doubleSided : true,
+    useDefaultDepthVariant : false,
+    parameters : [ { type : float, name : cutSign } ],
+    variantFilter : [ skinning, fog, vsm, ssr, stereo ]
+}
+fragment {
+    void material(inout MaterialInputs material) {
+        prepareMaterial(material);
+        highp vec3 p = getUserWorldPosition();
+        material.baseColor.a = materialParams.cutSign * p.x > 0.0 ? 0.0 : 1.0;
+        highp float x = abs(p.x * 1000.0 + 0.65);
+        highp float line = 1535.25 + 0.70 * smoothstep(1.0, 5.5, x)
+                - 0.60 * smoothstep(6.0, 14.0, x) + 0.90 * smoothstep(15.0, 23.0, x);
+        highp float y = p.y * 1000.0 - line;
+        highp float aa = max(0.1, fwidth(y) * 0.55);
+        float opening = 1.0 - smoothstep(0.06 - aa, 0.89 + aa, abs(y));
+        float edge = smoothstep(13.0, 25.0, x);
+        vec3 color = mix(vec3(0.445, 0.166, 0.115), vec3(0.295, 0.098, 0.071),
+                smoothstep(-2.1, 1.4, y));
+        color *= 1.0 - 0.25 * edge - 0.22 * smoothstep(3.2, 8.2, -y);
+        color *= 0.75 + 0.25 * max(dot(getWorldViewVector(), normalize(vec3(p.x * 27.0, 0.0, 1.0))), 0.0);
+        material.baseColor.rgb = mix(color, vec3(0.073, 0.023, 0.017), opening);
+    }
+}

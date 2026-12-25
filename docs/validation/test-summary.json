@@ -1,9 +1,9 @@
 {
   "schemaVersion": 1,
-  "targetApplicationVersion": "0.5.11",
+  "targetApplicationVersion": "0.5.12",
   "evidenceApplicationVersion": "0.2.2",
   "targetVersionFullSuiteExecuted": false,
-  "versionBoundaryZh": "0.5.11 已完成本地构建和离屏外观检查。几何复核与平板抽查沿用 0.5.10 的记录，两档 GLB 与内容数据逐字节一致。",
+  "versionBoundaryZh": "0.5.12 发布包为 versionCode 23，未安装到设备。OPD2404 眼部实测来自 versionCode 22。历史回归与性能结果仅适用于各自版本。",
   "historicalRegression": {
     "buildVariant": "debug",
     "unit": {
@@ -30,19 +30,19 @@
     "models": [
       {
         "path": "app/src/main/assets/models/body-standard.glb",
-        "bytes": 63196884,
-        "sha256": "79ba3b1b6352abb4abba67e116eead3afcf0d37d5cd94bca830cd5390ebe6822"
+        "bytes": 63196888,
+        "sha256": "338b6601aaeb922e882d08dcc88b8cc7d48010f7b8f601daac0fb31bf2596ba2"
       },
       {
         "path": "app/src/main/assets/models/body-low.glb",
-        "bytes": 51370900,
-        "sha256": "6448babd3a0cdbb074e8b39223e02595555384ed03de4f936268a5e1c452a141"
+        "bytes": 51370908,
+        "sha256": "e47d49041d4bb82146a3caac26f984e5f2b5d89d640a93dd2675a555ae484af1"
       }
     ],
     "anatomy": {
       "path": "app/src/main/assets/anatomy.json",
-      "bytes": 2145357,
-      "sha256": "aa40b400792a59eeb17086c7e786c6bb8ffe7b68926654cb11fffb8dec1e15ab"
+      "bytes": 2146309,
+      "sha256": "747a50c27da6cc9a0f30bcdf24b38aa155fcbf1062cb15f3eeb6bce589f74f22"
     },
     "structuresBySystem": {
       "organ": 382,
@@ -87,27 +87,29 @@
     "limitsZh": "这是所标版本的Debug短时统计；不作为目标版本、十分钟稳定性或Release性能证明。"
   },
   "currentUnitTests": {
-    "tests": 162,
+    "tests": 163,
+    "skipped": 0,
     "failures": 0,
     "errors": 0,
-    "skipped": 0,
-    "passed": 162
+    "passed": 163
   },
   "currentGeometryChecks": {
-    "applicationVersion": "0.5.10",
-    "pythonTests": 81,
-    "positionReplay": 843,
-    "surfaceFocusChecks": 836,
-    "viewAnglesAdjusted": 51,
-    "relationSegmentsPerTier": 144,
-    "boneCrossingsDetected": 0,
-    "shortIntervalThresholdMm": 0.05,
-    "positionChanges": 104,
-    "registeredSupplements": 134,
-    "limitationsZh": "几何分析和局部真机抽查，未做专业逐点医学审校。"
+    "applicationVersion": "0.5.12",
+    "versionCode": 23,
+    "pythonTests": 82,
+    "registeredSurfaceMeshes": 22,
+    "adjacentMuscleMeshes": 10,
+    "matchedQualityTiers": 2,
+    "depthProbeSitesPerTier": 34,
+    "unchangedReferenceRegions": 38,
+    "unchangedPaths": 48,
+    "unchangedAcupointInstances": 843,
+    "previewBackend": "Filament 1.78.0 / macOS Metal",
+    "offlineFramesPerTier": 10,
+    "limitsZh": "固定采样仅核对局部组织前后顺序。指趾、踝部及部分筋膜边缘仍有交叠，未做专业医学审校。"
   },
   "eyeAppearanceChecks": {
-    "backend": "Filament 1.78.0 / Metal",
+    "backend": "Filament 1.78.0 / Android OpenGL",
     "models": [
       "standard",
       "low"
@@ -115,16 +117,32 @@
     "views": [
       "front",
       "closeup",
-      "three-quarter",
-      "profile",
+      "oblique",
+      "below",
       "left-cut",
-      "right-cut"
+      "right-cut",
+      "with-cavities",
+      "skin-off"
     ],
-    "pythonTests": 81,
+    "androidTestCompiled": true,
+    "androidTestExecuted": true,
+    "androidTestsPassed": 7,
+    "modelCaptures": 58,
+    "androidInstalled": true,
+    "installedOn": {
+      "model": "OPD2404",
+      "androidApi": 37,
+      "versionCode": 22,
+      "apkHashMatched": true,
+      "runtimeTested": true
+    },
+    "limitationsZh": "OPD2404 的 58 张画面和 7 项回归来自早期独立测试副本。版本号 22 的本地包另验证启动、角膜定位与皮肤、小腿图层。发布包保留相同的眼部与口唇材质，四肢及躯干模型已更新。",
+    "versionCode": 22
+  },
+  "releaseDeviceChecks": {
+    "versionCode": 23,
     "androidTestCompiled": true,
     "androidTestExecuted": false,
-    "androidInstalled": true,
-    "installedOn": {"model": "OPD2404", "androidApi": 37, "versionCode": 21, "apkHashMatched": true, "runtimeTested": false},
-    "limitationsZh": "使用应用模型与同一材质源码在 macOS 离屏检查。未验证 Android OpenGL 真机画面。"
+    "androidInstalled": false
   }
 }

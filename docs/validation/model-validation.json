@@ -4,22 +4,22 @@
   "models": [
     {
       "path": "app/src/main/assets/models/body-standard.glb",
-      "sha256": "79ba3b1b6352abb4abba67e116eead3afcf0d37d5cd94bca830cd5390ebe6822",
-      "bytes": 63196884,
+      "sha256": "338b6601aaeb922e882d08dcc88b8cc7d48010f7b8f601daac0fb31bf2596ba2",
+      "bytes": 63196888,
       "structures": 1291,
       "vertices": 1701130,
       "triangles": 2744721
     },
     {
       "path": "app/src/main/assets/models/body-low.glb",
-      "sha256": "6448babd3a0cdbb074e8b39223e02595555384ed03de4f936268a5e1c452a141",
-      "bytes": 51370900,
+      "sha256": "e47d49041d4bb82146a3caac26f984e5f2b5d89d640a93dd2675a555ae484af1",
+      "bytes": 51370908,
       "structures": 1291,
       "vertices": 1382485,
       "triangles": 2095851
     }
   ],
-  "anatomySha256": "aa40b400792a59eeb17086c7e786c6bb8ffe7b68926654cb11fffb8dec1e15ab",
+  "anatomySha256": "747a50c27da6cc9a0f30bcdf24b38aa155fcbf1062cb15f3eeb6bce589f74f22",
   "checks": [
     "source SHA-256",
     "ZIP CRC",
@@ -38,7 +38,8 @@
     "historical trapezius fix and subsequent expansion lineage",
     "explicitly enumerated genuine source connective-tissue additions",
     "regional registration limited to Z-Anatomy supplements, indices preserved and Jacobians positive",
-    "skin occlusion file unchanged"
+    "skin occlusion file unchanged",
+    "22 fascia/retinaculum meshes identical in both tiers, 10 adjacent muscles fitted, topology preserved"
   ],
   "limitsZh": [
     "未验证真实 Android 帧率。",

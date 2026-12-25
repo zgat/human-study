@@ -21,6 +21,31 @@ class CutawayPolicyTest {
     private val tooth = structure("tooth", "left lower central secondary incisor tooth", "bone")
     private val chamber = structure("chamber", "anterior chamber of right eyeball", "space")
 
+    @Test fun contactSurfacesUseTheComplementOfSkinOnlyUnderOpaqueHalfSkin() {
+        val contacts = listOf("left major alar cartilage", "right major alar cartilage",
+            "left lateral nasal cartilage", "right lateral nasal cartilage", "septal nasal cartilage",
+            "body of sternum", "xiphoid process").map { structure(it, it, "bone") } +
+            listOf("dense-connective-plate", "aponeurosis", "fascia", "retinaculum").map {
+                structure(it, it, "connective").copy(tissueType = it)
+            } + chamber + internal.filter { it.id in setOf("lens", "retina") } +
+            structure("vitreous", "left vitreous body", "organ") +
+            structure("ligament", "suspensory ligament of right lens", "connective")
+        val deep = internal.filterNot { it.id in setOf("cartilage", "lens", "retina") } + tooth +
+            structure("other", "anterior chamber of right eyeball", "organ")
+        val surfaces = facial + skin + muscle
+        val parts = contacts + deep + surfaces
+        val outer = CutawayPolicy.outerIds(parts)
+        val under = CutawayPolicy.underSkinIds(parts)
+        assertEquals(contacts.map { it.id }.toSet(), under)
+        assertTrue(outer.intersect(under).isEmpty())
+        for (side in CutawaySide.entries) for (opaque in listOf(true, false)) {
+            fun sign(s: AnatomyStructure) = CutawayPolicy.fragmentCutSign(s.id, side.sign, opaque, outer, under)
+            contacts.forEach { assertEquals(it.nameEn, if (opaque) -side.sign else 0, sign(it)) }
+            surfaces.forEach { assertEquals(it.nameEn, side.sign, sign(it)) }
+            deep.forEach { assertEquals(it.nameEn, 0, sign(it)) }
+        }
+    }
+
     @Test fun halfBodyCutsMusclesSkinAndFacialSurfacesWhileKeepingDeepOrgansAndBonesWhole() {
         val parts = listOf(skin, muscle, tooth, chamber) + facial + internal
         assertEquals(setOf(skin.id, muscle.id) + facial.map { it.id }, CutawayPolicy.outerIds(parts))
@@ -30,7 +55,7 @@ class CutawayPolicyTest {
 
     @Test fun opaqueSkinAllowsFacialSurfacesAndTeethWithoutEnablingTheirLayers() {
         val parts = listOf(skin, muscle, tooth, chamber) + facial + internal
-        assertEquals(setOf(skin.id, tooth.id, chamber.id) + facial.map { it.id }, CutawayPolicy.exteriorIds(parts))
+        assertEquals(setOf(skin.id, tooth.id) + facial.map { it.id }, CutawayPolicy.exteriorIds(parts))
         assertTrue(CutawayPolicy.exteriorIds(internal).isEmpty())
         val surface = LayerState(muscle = false, organ = false, bone = false)
         assertEquals(setOf(skin.id) + facial.map { it.id }, VisibilityPolicy.visibleIds(parts, surface))
@@ -81,8 +106,9 @@ class CutawayPolicyTest {
     }
 
     @Test fun fullyOpaqueSkinKeepsTheExistingExteriorOnlyDisplay() {
-        val parts = listOf(skin, muscle, tooth) + facial + internal
+        val parts = listOf(skin, muscle, tooth, chamber) + facial + internal
         val exterior = CutawayPolicy.exteriorIds(parts)
+        assertFalse(chamber.id in exterior)
         parts.forEach { part ->
             assertEquals(part.id !in exterior, CutawayPolicy.isOccludedBySkin(part.id, true, false,
                 setOf(skin.id), exterior, CutawayPolicy.outerIds(parts)))

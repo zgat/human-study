@@ -136,6 +136,9 @@ class HalfBodyFaceDeviceTest {
             outerIds, field<Set<String>>(viewer, "cutawayStructureIds"))
         assertTrue("Internal organs, skull and teeth must not receive the surface cut material",
             cutMaterialIds(viewer).intersect(deepIds).isEmpty())
+        val contacts = setOf("FJ2554", "FJ2555", "FJ2556", "FJ2557", "FJ2558", "FJ3153", "FJ3178")
+        assertEquals("Contact meshes must be clipped only while the retained skin is opaque",
+            if (skinVisible) contacts else emptySet<String>(), cutMaterialIds(viewer).intersect(contacts))
         val engine = field<Engine>(viewer, "engine")
         val entities = field<Map<String, List<Int>>>(viewer, "entitiesById")
         compose.runOnUiThread {
@@ -252,6 +255,50 @@ class HalfBodyFaceDeviceTest {
                     }
                 } finally { bitmap.recycle() }
             }
+        }
+    }
+
+    @Test fun boneAndCavityLayersDoNotPaintOverTheIntactNoseOrEyes() {
+        val viewer = surface()
+        for (quality in ModelQuality.entries) {
+            compose.runOnUiThread { model.quality(quality) }
+            awaitModel()
+            fun face(cut: CutawaySide, deep: Boolean): Bitmap {
+                compose.runOnUiThread {
+                    model.layer {
+                        it.copy(skin = true, organ = deep, bone = deep, muscle = deep,
+                            connective = deep, spaces = deep, cutawaySide = cut,
+                            points = false, lines = false, labels = false)
+                    }
+                    viewer.focusOn(Vec3(0f, 1.58f, .16f), .25f, Vec3(0f, 0f, 1f), animated = false)
+                }
+                compose.waitUntil(30_000) { field<Int>(viewer, "cutawaySide") == cut.sign }
+                return copyModelPixels(viewer)
+            }
+            val skin = face(CutawaySide.NONE, false)
+            try {
+                for (cut in CutawaySide.entries) {
+                    val layers = face(cut, true)
+                    try {
+                        for (side in listOf(-1, 1)) {
+                            if (side == cut.sign) continue
+                            val iris = if (side > 0) .02975f else -.03105f
+                            val checks = listOf(Vec3(.006f*side, 1.56f, .20f),
+                                Vec3(iris, 1.5998f, .163f), Vec3(iris, 1.592f, .163f))
+                            for (probe in checks) {
+                                val (x, y) = projectPixel(viewer, probe)
+                                val delta = (-2..2).flatMap { dx -> (-2..2).map { dy ->
+                                    val a = skin.getPixel(x+dx, y+dy)
+                                    val b = layers.getPixel(x+dx, y+dy)
+                                    maxOf(abs(Color.red(a)-Color.red(b)), abs(Color.green(a)-Color.green(b)),
+                                        abs(Color.blue(a)-Color.blue(b)))
+                                } }.sorted()[12]
+                                assertTrue("$quality $cut $probe median channel change=$delta", delta < 25)
+                            }
+                        }
+                    } finally { layers.recycle() }
+                }
+            } finally { skin.recycle() }
         }
     }
 

@@ -28,7 +28,9 @@ class FasciaGeometryTest(unittest.TestCase):
         identity = geometry_identity(self.groups)
         self.assertEqual('74c6f5815efde579b8da949352ddfd9814675fb2807327969069a122512ecbc3', identity['first20TargetsSha256'])
         self.assertEqual('d23178b5b1df53d59c6d14e6bdcbfdf71a6f7159f3c0f20f399c4aaa6679a6e2', identity['all38TargetsSha256'])
-        self.assertEqual('122c6ef09fac63a3ff24fe5a3e4f2084f89aaf8312f774ccb651a2699643b7f9', identity['all48PathsSha256'])
+        # Same binding checksum as v0.5.11, including triangle IDs, weights, normals and coordinates.
+        self.assertEqual('d07e7de37212bb0586bb83f0ccaea94a6650eea29313444716f62f99787830ab', identity['all48PathBindingsSha256'])
+        self.assertEqual('f78e1d986136e290b64fca8dd968f69b3b3056b529b9a588458a626e8c7d314f', identity['all48PathsSha256'])
 
     def test_seven_distinct_bilateral_research_groups_keep_evidence_and_limits(self):
         self.assertEqual(7, len(self.groups))

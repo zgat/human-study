@@ -21,8 +21,8 @@
     {
       "quality": "standard",
       "path": "app/src/main/assets/models/body-standard.glb",
-      "bytes": 63196884,
-      "sha256": "79ba3b1b6352abb4abba67e116eead3afcf0d37d5cd94bca830cd5390ebe6822",
+      "bytes": 63196888,
+      "sha256": "338b6601aaeb922e882d08dcc88b8cc7d48010f7b8f601daac0fb31bf2596ba2",
       "structures": 1291,
       "vertices": 1701130,
       "triangles": 2744721,
@@ -31,8 +31,8 @@
     {
       "quality": "low",
       "path": "app/src/main/assets/models/body-low.glb",
-      "bytes": 51370900,
-      "sha256": "6448babd3a0cdbb074e8b39223e02595555384ed03de4f936268a5e1c452a141",
+      "bytes": 51370908,
+      "sha256": "e47d49041d4bb82146a3caac26f984e5f2b5d89d640a93dd2675a555ae484af1",
       "structures": 1291,
       "vertices": 1382485,
       "triangles": 2095851,
@@ -4660,14 +4660,14 @@
       "nodeName": "FJ1397",
       "bounds": {
         "min": [
-          -0.0742357,
-          0.2009442,
-          0.0136614
+          -0.07405920326709747,
+          0.20132820308208466,
+          0.01378179993480444
         ],
         "max": [
-          -0.0217597,
-          0.5102132,
-          0.0926934
+          -0.02588304504752159,
+          0.5102131962776184,
+          0.09269340336322784
         ]
       },
       "sourceConceptId": "FMA45957",
@@ -4695,7 +4695,8 @@
       "sourceConceptNameEn": "medial head of right gastrocnemius",
       "sourceConceptNoteZh": "对应官方原始网格元件；应用系统分组不等同于 FMA 本体中的 organ 大类。",
       "taxonomyPreviousSystem": "muscle",
-      "taxonomyReviewStatus": "source-checked-professional-review-pending"
+      "taxonomyReviewStatus": "source-checked-professional-review-pending",
+      "registrationMethod": "local-surface-contact-v1"
     },
     {
       "id": "FJ1397M",
@@ -4707,14 +4708,14 @@
       "nodeName": "FJ1397M",
       "bounds": {
         "min": [
-          0.0217597,
-          0.2009442,
-          0.0136614
+          0.025174666196107864,
+          0.20098720490932465,
+          0.014141201041638851
         ],
         "max": [
-          0.0742358,
-          0.5102132,
-          0.0926934
+          0.07405920326709747,
+          0.5102131962776184,
+          0.09269340336322784
         ]
       },
       "sourceConceptId": "FMA45958",
@@ -4742,7 +4743,8 @@
       "sourceConceptNameEn": "medial head of left gastrocnemius",
       "sourceConceptNoteZh": "对应官方原始网格元件；应用系统分组不等同于 FMA 本体中的 organ 大类。",
       "taxonomyPreviousSystem": "muscle",
-      "taxonomyReviewStatus": "source-checked-professional-review-pending"
+      "taxonomyReviewStatus": "source-checked-professional-review-pending",
+      "registrationMethod": "local-surface-contact-v1"
     },
     {
       "id": "FJ1398",
@@ -5878,14 +5880,14 @@
       "nodeName": "FJ1410",
       "bounds": {
         "min": [
-          -0.126428,
-          0.025306299999999993,
-          0.0408001
+          -0.12642799317836761,
+          0.025306299328804016,
+          0.040800098329782486
         ],
         "max": [
-          -0.08240420000000001,
-          0.42988119999999996,
-          0.136529
+          -0.08240420371294022,
+          0.42988118529319763,
+          0.13652899861335754
         ]
       },
       "sourceConceptId": "FMA22552",
@@ -5913,7 +5915,8 @@
       "sourceConceptNameEn": "right fibularis longus",
       "sourceConceptNoteZh": "对应官方原始网格元件；应用系统分组不等同于 FMA 本体中的 organ 大类。",
       "taxonomyPreviousSystem": "muscle",
-      "taxonomyReviewStatus": "source-checked-professional-review-pending"
+      "taxonomyReviewStatus": "source-checked-professional-review-pending",
+      "registrationMethod": "local-surface-contact-v1"
     },
     {
       "id": "FJ1410M",
@@ -5925,14 +5928,14 @@
       "nodeName": "FJ1410M",
       "bounds": {
         "min": [
-          0.08240420000000001,
-          0.025306299999999993,
-          0.0408001
+          0.08240420371294022,
+          0.025306299328804016,
+          0.040800098329782486
         ],
         "max": [
-          0.126428,
-          0.42988119999999996,
-          0.136529
+          0.12642799317836761,
+          0.42988118529319763,
+          0.13652899861335754
         ]
       },
       "sourceConceptId": "FMA22553",
@@ -5960,7 +5963,8 @@
       "sourceConceptNameEn": "left fibularis longus",
       "sourceConceptNoteZh": "对应官方原始网格元件；应用系统分组不等同于 FMA 本体中的 organ 大类。",
       "taxonomyPreviousSystem": "muscle",
-      "taxonomyReviewStatus": "source-checked-professional-review-pending"
+      "taxonomyReviewStatus": "source-checked-professional-review-pending",
+      "registrationMethod": "local-surface-contact-v1"
     },
     {
       "id": "FJ1411",
@@ -8108,14 +8112,14 @@
       "nodeName": "FJ1434",
       "bounds": {
         "min": [
-          -0.131186,
-          0.3523012,
-          0.0839907
+          -0.13118599355220795,
+          0.3523012101650238,
+          0.0836612656712532
         ],
         "max": [
-          -0.0206605,
-          0.9799032,
-          0.140956
+          -0.021716637536883354,
+          0.9799032211303711,
+          0.14095520973205566
         ]
       },
       "sourceConceptId": "FMA22354",
@@ -8143,7 +8147,8 @@
       "sourceConceptNameEn": "right sartorius",
       "sourceConceptNoteZh": "对应官方原始网格元件；应用系统分组不等同于 FMA 本体中的 organ 大类。",
       "taxonomyPreviousSystem": "muscle",
-      "taxonomyReviewStatus": "source-checked-professional-review-pending"
+      "taxonomyReviewStatus": "source-checked-professional-review-pending",
+      "registrationMethod": "local-surface-contact-v1"
     },
     {
       "id": "FJ1434M",
@@ -8155,14 +8160,14 @@
       "nodeName": "FJ1434M",
       "bounds": {
         "min": [
-          0.0206605,
-          0.3523012,
-          0.0839907
+          0.021342521533370018,
+          0.3523012101650238,
+          0.08387728035449982
         ],
         "max": [
-          0.131186,
-          0.9799032,
-          0.140956
+          0.13118599355220795,
+          0.9799032211303711,
+          0.14095520973205566
         ]
       },
       "sourceConceptId": "FMA22355",
@@ -8190,7 +8195,8 @@
       "sourceConceptNameEn": "left sartorius",
       "sourceConceptNoteZh": "对应官方原始网格元件；应用系统分组不等同于 FMA 本体中的 organ 大类。",
       "taxonomyPreviousSystem": "muscle",
-      "taxonomyReviewStatus": "source-checked-professional-review-pending"
+      "taxonomyReviewStatus": "source-checked-professional-review-pending",
+      "registrationMethod": "local-surface-contact-v1"
     },
     {
       "id": "FJ1435",
@@ -8860,14 +8866,14 @@
       "nodeName": "FJ1442",
       "bounds": {
         "min": [
-          -0.159632,
-          0.39604320000000004,
-          0.057503200000000004
+          -0.1596319079399109,
+          0.3965142071247101,
+          0.05750320106744766
         ],
         "max": [
-          -0.0840565,
-          0.8662782,
-          0.13705099999999998
+          -0.08487790077924728,
+          0.8660761713981628,
+          0.13705100119113922
         ]
       },
       "sourceConceptId": "FMA38930",
@@ -8895,7 +8901,8 @@
       "sourceConceptNameEn": "right vastus lateralis",
       "sourceConceptNoteZh": "对应官方原始网格元件；应用系统分组不等同于 FMA 本体中的 organ 大类。",
       "taxonomyPreviousSystem": "muscle",
-      "taxonomyReviewStatus": "source-checked-professional-review-pending"
+      "taxonomyReviewStatus": "source-checked-professional-review-pending",
+      "registrationMethod": "local-surface-contact-v1"
     },
     {
       "id": "FJ1442M",
@@ -8907,14 +8914,14 @@
       "nodeName": "FJ1442M",
       "bounds": {
         "min": [
-          0.0840565,
-          0.39604320000000004,
-          0.057503200000000004
+          0.08405649662017822,
+          0.3965142071247101,
+          0.05750320106744766
         ],
         "max": [
-          0.15963300000000002,
-          0.8662782,
-          0.13705099999999998
+          0.15963289141654968,
+          0.8662781715393066,
+          0.13705089688301086
         ]
       },
       "sourceConceptId": "FMA38931",
@@ -8942,7 +8949,8 @@
       "sourceConceptNameEn": "left vastus lateralis",
       "sourceConceptNoteZh": "对应官方原始网格元件；应用系统分组不等同于 FMA 本体中的 organ 大类。",
       "taxonomyPreviousSystem": "muscle",
-      "taxonomyReviewStatus": "source-checked-professional-review-pending"
+      "taxonomyReviewStatus": "source-checked-professional-review-pending",
+      "registrationMethod": "local-surface-contact-v1"
     },
     {
       "id": "FJ1443",
@@ -9707,14 +9715,14 @@
       "nodeName": "FJ1452",
       "bounds": {
         "min": [
-          -0.140823,
-          0.8717372000000001,
-          0.0370208
+          -0.14082300662994385,
+          0.8717371821403503,
+          0.03702079877257347
         ],
         "max": [
-          -0.00344858,
-          1.2896912,
-          0.218766
+          -0.003448579926043749,
+          1.2896912097930908,
+          0.21862290799617767
         ]
       },
       "sourceConceptId": "FMA13336",
@@ -9742,7 +9750,8 @@
       "sourceConceptNameEn": "right external oblique",
       "sourceConceptNoteZh": "对应官方原始网格元件；应用系统分组不等同于 FMA 本体中的 organ 大类。",
       "taxonomyPreviousSystem": "muscle",
-      "taxonomyReviewStatus": "source-checked-professional-review-pending"
+      "taxonomyReviewStatus": "source-checked-professional-review-pending",
+      "registrationMethod": "local-surface-contact-v1"
     },
     {
       "id": "FJ1452M",
@@ -9754,14 +9763,14 @@
       "nodeName": "FJ1452M",
       "bounds": {
         "min": [
-          0.00344857,
-          0.8717362000000001,
-          0.0370208
+          0.0034485699143260717,
+          0.8717362284660339,
+          0.03702079877257347
         ],
         "max": [
-          0.140823,
-          1.2896912,
-          0.218766
+          0.14082300662994385,
+          1.2896912097930908,
+          0.2186231166124344
         ]
       },
       "sourceConceptId": "FMA13337",
@@ -9789,7 +9798,8 @@
       "sourceConceptNameEn": "left external oblique",
       "sourceConceptNoteZh": "对应官方原始网格元件；应用系统分组不等同于 FMA 本体中的 organ 大类。",
       "taxonomyPreviousSystem": "muscle",
-      "taxonomyReviewStatus": "source-checked-professional-review-pending"
+      "taxonomyReviewStatus": "source-checked-professional-review-pending",
+      "registrationMethod": "local-surface-contact-v1"
     },
     {
       "id": "FJ1453M",
@@ -52915,14 +52925,14 @@
       "layer": 0,
       "bounds": {
         "min": [
-          -0.16895192861557007,
+          -0.1693568229675293,
           1.2259585857391357,
-          0.10582795739173889
+          0.10584598779678345
         ],
         "max": [
-          -6.151412890176289e-06,
+          -6.206408215803094e-06,
           1.4224166870117188,
-          0.219367116689682
+          0.22113631665706635
         ]
       },
       "tissueType": "fascia",
@@ -52978,7 +52988,7 @@
           "url": "https://github.com/LluisV/Z-Anatomy/blob/PC-Version/Resources/Models/FBX/MuscularSystem100.fbx"
         }
       ],
-      "registrationMethod": "base-translation-then-regional-map-v1"
+      "registrationMethod": "regional-map-v1-and-surface-fit-v1"
     },
     {
       "id": "ZA_480595436",
@@ -52990,14 +53000,14 @@
       "layer": 0,
       "bounds": {
         "min": [
-          -1.2104365850973409e-05,
+          -1.2207437066535931e-05,
           1.2259583473205566,
-          0.10582791268825531
+          0.10583049058914185
         ],
         "max": [
-          0.1689337193965912,
+          0.16934283077716827,
           1.4224164485931396,
-          0.21936708688735962
+          0.22113633155822754
         ]
       },
       "tissueType": "fascia",
@@ -53053,7 +53063,7 @@
           "url": "https://github.com/LluisV/Z-Anatomy/blob/PC-Version/Resources/Models/FBX/MuscularSystem100.fbx"
         }
       ],
-      "registrationMethod": "base-translation-then-regional-map-v1"
+      "registrationMethod": "regional-map-v1-and-surface-fit-v1"
     },
     {
       "id": "ZA_182375068",
@@ -53067,12 +53077,12 @@
         "min": [
           -0.1662682294845581,
           0.8649774193763733,
-          -0.026871128007769585
+          -0.026871338486671448
         ],
         "max": [
-          -8.990386959339958e-06,
+          -9.061609489435796e-06,
           1.4050124883651733,
-          0.2169727385044098
+          0.21991321444511414
         ]
       },
       "tissueType": "fascia",
@@ -53128,7 +53138,7 @@
           "url": "https://github.com/LluisV/Z-Anatomy/blob/PC-Version/Resources/Models/FBX/MuscularSystem100.fbx"
         }
       ],
-      "registrationMethod": "base-translation-then-regional-map-v1"
+      "registrationMethod": "regional-map-v1-and-surface-fit-v1"
     },
     {
       "id": "ZA_210225933",
@@ -53140,14 +53150,14 @@
       "layer": 0,
       "bounds": {
         "min": [
-          -9.167034477286506e-06,
+          -9.789527211978566e-06,
           0.8649773001670837,
-          -0.026871297508478165
+          -0.026871509850025177
         ],
         "max": [
           0.1662500947713852,
           1.4050124883651733,
-          0.21697267889976501
+          0.21993371844291687
         ]
       },
       "tissueType": "fascia",
@@ -53203,7 +53213,7 @@
           "url": "https://github.com/LluisV/Z-Anatomy/blob/PC-Version/Resources/Models/FBX/MuscularSystem100.fbx"
         }
       ],
-      "registrationMethod": "base-translation-then-regional-map-v1"
+      "registrationMethod": "regional-map-v1-and-surface-fit-v1"
     },
     {
       "id": "ZA_451051828",
@@ -53815,14 +53825,14 @@
       "layer": 0,
       "bounds": {
         "min": [
-          -0.2271352857351303,
+          -0.22845010459423065,
           1.2794181108474731,
           -0.005095603410154581
         ],
         "max": [
-          -0.09152581542730331,
-          1.4351180791854858,
-          0.1201312467455864
+          -0.08761092275381088,
+          1.4353125095367432,
+          0.12307698279619217
         ]
       },
       "tissueType": "fascia",
@@ -53878,7 +53888,7 @@
           "url": "https://github.com/LluisV/Z-Anatomy/blob/PC-Version/Resources/Models/FBX/MuscularSystem100.fbx"
         }
       ],
-      "registrationMethod": "base-translation-then-regional-map-v1"
+      "registrationMethod": "regional-map-v1-and-surface-fit-v1"
     },
     {
       "id": "ZA_869110256",
@@ -53890,14 +53900,14 @@
       "layer": 0,
       "bounds": {
         "min": [
-          0.09150726348161697,
+          0.08708816021680832,
           1.2794181108474731,
           -0.005095602013170719
         ],
         "max": [
-          0.22711801528930664,
-          1.4351180791854858,
-          0.1201312467455864
+          0.22844979166984558,
+          1.4352272748947144,
+          0.12307418882846832
         ]
       },
       "tissueType": "fascia",
@@ -53953,7 +53963,7 @@
           "url": "https://github.com/LluisV/Z-Anatomy/blob/PC-Version/Resources/Models/FBX/MuscularSystem100.fbx"
         }
       ],
-      "registrationMethod": "base-translation-then-regional-map-v1"
+      "registrationMethod": "regional-map-v1-and-surface-fit-v1"
     },
     {
       "id": "ZA_311271772",
@@ -53965,14 +53975,14 @@
       "layer": 0,
       "bounds": {
         "min": [
-          -0.23724736273288727,
+          -0.23948800563812256,
           1.1438019275665283,
-          0.014310820028185844
+          0.014310240745544434
         ],
         "max": [
           -0.15493588149547577,
           1.3389933109283447,
-          0.11092820018529892
+          0.11224077641963959
         ]
       },
       "tissueType": "fascia",
@@ -54028,7 +54038,7 @@
           "url": "https://github.com/LluisV/Z-Anatomy/blob/PC-Version/Resources/Models/FBX/MuscularSystem100.fbx"
         }
       ],
-      "registrationMethod": "base-translation-then-regional-map-v1"
+      "registrationMethod": "regional-map-v1-and-surface-fit-v1"
     },
     {
       "id": "ZA_911661179",
@@ -54045,9 +54055,9 @@
           0.014310807920992374
         ],
         "max": [
-          0.2372300624847412,
+          0.23994922637939453,
           1.3389933109283447,
-          0.11092820018529892
+          0.11221200972795486
         ]
       },
       "tissueType": "fascia",
@@ -54103,7 +54113,7 @@
           "url": "https://github.com/LluisV/Z-Anatomy/blob/PC-Version/Resources/Models/FBX/MuscularSystem100.fbx"
         }
       ],
-      "registrationMethod": "base-translation-then-regional-map-v1"
+      "registrationMethod": "regional-map-v1-and-surface-fit-v1"
     },
     {
       "id": "ZA_333450372",
@@ -54115,14 +54125,14 @@
       "layer": 0,
       "bounds": {
         "min": [
-          -0.2773858904838562,
+          -0.27974411845207214,
           0.8942042589187622,
-          0.03595273196697235
+          0.03447899967432022
         ],
         "max": [
-          -0.17826059460639954,
+          -0.1759616583585739,
           1.1712788343429565,
-          0.13455331325531006
+          0.1345696747303009
         ]
       },
       "tissueType": "fascia",
@@ -54178,7 +54188,7 @@
           "url": "https://github.com/LluisV/Z-Anatomy/blob/PC-Version/Resources/Models/FBX/MuscularSystem100.fbx"
         }
       ],
-      "registrationMethod": "base-translation-then-regional-map-v1"
+      "registrationMethod": "regional-map-v1-and-surface-fit-v1"
     },
     {
       "id": "ZA_244669373",
@@ -54190,14 +54200,14 @@
       "layer": 0,
       "bounds": {
         "min": [
-          0.17824327945709229,
+          0.1759762465953827,
           0.8942042589187622,
-          0.035952720791101456
+          0.03448093682527542
         ],
         "max": [
-          0.27736860513687134,
+          0.27974236011505127,
           1.1712788343429565,
-          0.13455332815647125
+          0.1345844715833664
         ]
       },
       "tissueType": "fascia",
@@ -54253,7 +54263,7 @@
           "url": "https://github.com/LluisV/Z-Anatomy/blob/PC-Version/Resources/Models/FBX/MuscularSystem100.fbx"
         }
       ],
-      "registrationMethod": "base-translation-then-regional-map-v1"
+      "registrationMethod": "regional-map-v1-and-surface-fit-v1"
     },
     {
       "id": "ZA_647872028",
@@ -54266,13 +54276,13 @@
       "bounds": {
         "min": [
           -0.31969335675239563,
-          0.7325832843780518,
-          0.10674319416284561
+          0.7311215996742249,
+          0.10397642850875854
         ],
         "max": [
           -0.22024992108345032,
-          0.884372889995575,
-          0.1971425563097
+          0.8843122124671936,
+          0.19470693171024323
         ]
       },
       "tissueType": "fascia",
@@ -54328,7 +54338,7 @@
           "url": "https://github.com/LluisV/Z-Anatomy/blob/PC-Version/Resources/Models/FBX/MuscularSystem100.fbx"
         }
       ],
-      "registrationMethod": "base-translation-then-regional-map-v1"
+      "registrationMethod": "regional-map-v1-and-surface-fit-v1"
     },
     {
       "id": "ZA_916496480",
@@ -54341,13 +54351,13 @@
       "bounds": {
         "min": [
           0.22023285925388336,
-          0.7325833439826965,
-          0.10674318671226501
+          0.7311846613883972,
+          0.10364949703216553
         ],
         "max": [
           0.31967705488204956,
-          0.884372889995575,
-          0.1971425712108612
+          0.8843164443969727,
+          0.19523563981056213
         ]
       },
       "tissueType": "fascia",
@@ -54403,7 +54413,7 @@
           "url": "https://github.com/LluisV/Z-Anatomy/blob/PC-Version/Resources/Models/FBX/MuscularSystem100.fbx"
         }
       ],
-      "registrationMethod": "base-translation-then-regional-map-v1"
+      "registrationMethod": "regional-map-v1-and-surface-fit-v1"
     },
     {
       "id": "ZA_547570908",
@@ -54565,9 +54575,9 @@
       "layer": 0,
       "bounds": {
         "min": [
-          -0.15584230422973633,
+          -0.15836893022060394,
           0.4391964077949524,
-          -0.022547153756022453
+          -0.022555973380804062
         ],
         "max": [
           -9.512738870398607e-06,
@@ -54628,7 +54638,7 @@
           "url": "https://github.com/LluisV/Z-Anatomy/blob/PC-Version/Resources/Models/FBX/MuscularSystem100.fbx"
         }
       ],
-      "registrationMethod": "base-translation-then-regional-map-v1"
+      "registrationMethod": "regional-map-v1-and-surface-fit-v1"
     },
     {
       "id": "ZA_664437283",
@@ -54642,10 +54652,10 @@
         "min": [
           -1.0275210115651134e-05,
           0.4391963481903076,
-          -0.022547194734215736
+          -0.022555220872163773
         ],
         "max": [
-          0.15582428872585297,
+          0.15836593508720398,
           1.026471495628357,
           0.15477411448955536
         ]
@@ -54703,7 +54713,7 @@
           "url": "https://github.com/LluisV/Z-Anatomy/blob/PC-Version/Resources/Models/FBX/MuscularSystem100.fbx"
         }
       ],
-      "registrationMethod": "base-translation-then-regional-map-v1"
+      "registrationMethod": "regional-map-v1-and-surface-fit-v1"
     },
     {
       "id": "ZA_743661520",
@@ -54867,12 +54877,12 @@
         "min": [
           -0.16555389761924744,
           0.0058101024478673935,
-          0.006520059425383806
+          0.00427919952198863
         ],
         "max": [
-          -0.026011167094111443,
+          -0.023562703281641006,
           0.45853713154792786,
-          0.23562398552894592
+          0.2356240302324295
         ]
       },
       "tissueType": "fascia",
@@ -54928,7 +54938,7 @@
           "url": "https://github.com/LluisV/Z-Anatomy/blob/PC-Version/Resources/Models/FBX/MuscularSystem100.fbx"
         }
       ],
-      "registrationMethod": "base-translation-then-regional-map-v1"
+      "registrationMethod": "regional-map-v1-and-surface-fit-v1"
     },
     {
       "id": "ZA_27084790",
@@ -54940,14 +54950,14 @@
       "layer": 0,
       "bounds": {
         "min": [
-          0.025992678478360176,
+          0.02269165962934494,
           0.005810009781271219,
-          0.006520027760416269
+          0.004282224923372269
         ],
         "max": [
           0.16553550958633423,
           0.45853710174560547,
-          0.23562759160995483
+          0.23562762141227722
         ]
       },
       "tissueType": "fascia",
@@ -55003,7 +55013,7 @@
           "url": "https://github.com/LluisV/Z-Anatomy/blob/PC-Version/Resources/Models/FBX/MuscularSystem100.fbx"
         }
       ],
-      "registrationMethod": "base-translation-then-regional-map-v1"
+      "registrationMethod": "regional-map-v1-and-surface-fit-v1"
     },
     {
       "id": "ZA_330125342",
@@ -55016,13 +55026,13 @@
       "bounds": {
         "min": [
           -0.28284385800361633,
-          0.8654991388320923,
-          0.09831748157739639
+          0.8649841547012329,
+          0.0971970185637474
         ],
         "max": [
           -0.2290869653224945,
-          0.9043008089065552,
-          0.12051866203546524
+          0.9034436941146851,
+          0.11942711472511292
         ]
       },
       "tissueType": "retinaculum",
@@ -55078,7 +55088,7 @@
           "url": "https://github.com/LluisV/Z-Anatomy/blob/PC-Version/Resources/Models/FBX/MuscularSystem100.fbx"
         }
       ],
-      "registrationMethod": "base-translation-then-regional-map-v1"
+      "registrationMethod": "regional-map-v1-and-surface-fit-v1"
     },
     {
       "id": "ZA_971929399",
@@ -55091,13 +55101,13 @@
       "bounds": {
         "min": [
           0.22906960546970367,
-          0.8654991388320923,
-          0.09831749647855759
+          0.864979088306427,
+          0.09728600829839706
         ],
         "max": [
           0.2828265130519867,
-          0.9043008089065552,
-          0.12051868438720703
+          0.9034558534622192,
+          0.11937739700078964
         ]
       },
       "tissueType": "retinaculum",
@@ -55153,7 +55163,7 @@
           "url": "https://github.com/LluisV/Z-Anatomy/blob/PC-Version/Resources/Models/FBX/MuscularSystem100.fbx"
         }
       ],
-      "registrationMethod": "base-translation-then-regional-map-v1"
+      "registrationMethod": "regional-map-v1-and-surface-fit-v1"
     },
     {
       "id": "ZA_497593817",
@@ -55466,13 +55476,13 @@
       "bounds": {
         "min": [
           -0.10108283162117004,
-          0.1114380732178688,
-          0.06438426673412323
+          0.11153066158294678,
+          0.06536760181188583
         ],
         "max": [
           -0.06673736125230789,
-          0.14399653673171997,
-          0.09313157200813293
+          0.14449314773082733,
+          0.09647944569587708
         ]
       },
       "tissueType": "retinaculum",
@@ -55528,7 +55538,7 @@
           "url": "https://github.com/LluisV/Z-Anatomy/blob/PC-Version/Resources/Models/FBX/MuscularSystem100.fbx"
         }
       ],
-      "registrationMethod": "base-translation-then-regional-map-v1"
+      "registrationMethod": "regional-map-v1-and-surface-fit-v1"
     },
     {
       "id": "ZA_134091191",
@@ -55541,13 +55551,13 @@
       "bounds": {
         "min": [
           0.06671971082687378,
-          0.11143800616264343,
-          0.06438518315553665
+          0.11156772077083588,
+          0.065558522939682
         ],
         "max": [
           0.10106536000967026,
-          0.1439964771270752,
-          0.09313232451677322
+          0.14449813961982727,
+          0.09644230455160141
         ]
       },
       "tissueType": "retinaculum",
@@ -55603,7 +55613,7 @@
           "url": "https://github.com/LluisV/Z-Anatomy/blob/PC-Version/Resources/Models/FBX/MuscularSystem100.fbx"
         }
       ],
-      "registrationMethod": "base-translation-then-regional-map-v1"
+      "registrationMethod": "regional-map-v1-and-surface-fit-v1"
     },
     {
       "id": "ZA_372542288",
@@ -55617,12 +55627,12 @@
         "min": [
           -0.10097632557153702,
           0.07835372537374496,
-          0.06444645673036575
+          0.06466411054134369
         ],
         "max": [
           -0.051711421459913254,
-          0.10771304368972778,
-          0.10137522220611572
+          0.10803669691085815,
+          0.10187097638845444
         ]
       },
       "tissueType": "retinaculum",
@@ -55678,7 +55688,7 @@
           "url": "https://github.com/LluisV/Z-Anatomy/blob/PC-Version/Resources/Models/FBX/MuscularSystem100.fbx"
         }
       ],
-      "registrationMethod": "base-translation-then-regional-map-v1"
+      "registrationMethod": "regional-map-v1-and-surface-fit-v1"
     },
     {
       "id": "ZA_360316970",
@@ -55692,12 +55702,12 @@
         "min": [
           0.05169353261590004,
           0.0783536285161972,
-          0.06444776058197021
+          0.06466558575630188
         ],
         "max": [
           0.10095826536417007,
-          0.10771294683218002,
-          0.10137664526700974
+          0.10799584537744522,
+          0.10276057571172714
         ]
       },
       "tissueType": "retinaculum",
@@ -55753,7 +55763,7 @@
           "url": "https://github.com/LluisV/Z-Anatomy/blob/PC-Version/Resources/Models/FBX/MuscularSystem100.fbx"
         }
       ],
-      "registrationMethod": "base-translation-then-regional-map-v1"
+      "registrationMethod": "regional-map-v1-and-surface-fit-v1"
     },
     {
       "id": "ZA_653592180",

@@ -11,8 +11,8 @@ android {
         applicationId = "com.zga.meridianatlas"
         minSdk = 29
         targetSdk = 36
-        versionCode = 21
-        versionName = "0.5.11"
+        versionCode = 23
+        versionName = "0.5.12"
         ndk { abiFilters += "arm64-v8a" }
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }
@@ -56,6 +56,8 @@ dependencies {
     testImplementation("junit:junit:4.13.2")
     androidTestImplementation("androidx.test.ext:junit:1.3.0")
     androidTestImplementation("androidx.test:runner:1.7.0")
+    // Older transitive Espresso uses InputManager.getInstance(), absent on API 37.
+    androidTestImplementation("androidx.test.espresso:espresso-core:3.7.0")
     androidTestImplementation("androidx.compose.ui:ui-test-junit4")
     debugImplementation("androidx.compose.ui:ui-tooling")
     debugImplementation("androidx.compose.ui:ui-test-manifest")

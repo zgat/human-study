@@ -137,6 +137,36 @@ def main():
     expansion_path=ROOT/'manifests/model-fascia-expansion.json'
     original={q:geometry(ASSETS/f'models/body-{q}.glb')[0] for q in ('standard','low')}
     previous_anatomy=digest(ASSETS/'anatomy.json')
+    previous_glb={q:digest(ASSETS/f'models/body-{q}.glb') for q in original}
+    if manifest.get('surfaceFitManifest'):
+        fit=json.loads((ROOT/manifest['surfaceFitManifest']).read_text())
+        assert fit['algorithmSha256']==digest(ROOT/'tools/assets/fit_fascia_surfaces.py')
+        assert fit['anatomySha256']==previous_anatomy
+        previous_anatomy=fit['previousAnatomySha256']
+        regional=json.loads((ROOT/manifest['registrationManifest']).read_text())
+        linked={k for c in json.loads((ASSETS/'content/fascia.json').read_text())['connections'] for k in c['structureIds']}
+        sheets={s['id'] for s in structures if s.get('registrationMethod')=='regional-map-v1-and-surface-fit-v1'}
+        muscles={s['id'] for s in muscle if s.get('registrationMethod')=='local-surface-contact-v1'}
+        assert muscles=={f'FJ{i}{side}' for side in ('','M') for i in (1434,1442,1452,1410,1397)}
+        expected=sheets | muscles
+        assert len(sheets)==22 and expected.intersection(linked)=={'FJ1397','FJ1397M'}
+        before=json.loads(expansion_path.read_text())['modelsBefore']
+        for q,actual in original.items():
+            step=fit['qualities'][q]
+            assert step['after']==previous_glb[q] and set(step['nodes'])==expected
+            previous_glb[q]=step['before']
+            for key,entry in step['nodes'].items():
+                if key in sheets:
+                    assert key.startswith('ZA_')
+                    old=regional['qualities'][q]['nodes'][key]['payloads']
+                    assert entry['payloads']==fit['qualities']['standard']['nodes'][key]['payloads']
+                else:
+                    old=before[q]['nodes'][key]
+                assert entry['minJacobian']>.4 and entry['minFaceCosine']>=.25
+                assert actual['nodes'][key]==entry['payloads']
+                assert old['indices']==entry['payloads']['indices']
+                assert all(old[a]['count']==entry['payloads'][a]['count'] for a in ('position','normal'))
+                actual['nodes'][key]=old
     if manifest.get('registrationManifest'):
         registration=json.loads((ROOT/manifest['registrationManifest']).read_text())
         assert registration['algorithmSha256']==digest(ROOT/'tools/assets/local_registration.py')
@@ -145,7 +175,7 @@ def main():
         expansion=json.loads(expansion_path.read_text())
         for q,actual in original.items():
             step=registration['qualities'][q]
-            assert step['after']==digest(ASSETS/f'models/body-{q}.glb')
+            assert step['after']==previous_glb[q]
             old=expansion['modelsBefore'][q]['nodes'].copy()
             old.update({m['id']:m['targetPayloads'] for m in expansion['addedMeshes']})
             assert old.keys()==actual['nodes'].keys()
@@ -212,6 +242,8 @@ def main():
                         'regional registration limited to Z-Anatomy supplements, indices preserved and Jacobians positive',
                         'skin occlusion file unchanged'],
               'limitsZh':['未验证真实 Android 帧率。','未进行医学专业审校或完整视觉验收。']}
+    if manifest.get('surfaceFitManifest'):
+        report['checks'].append('22 fascia/retinaculum meshes identical in both tiers, 10 adjacent muscles fitted, topology preserved')
     (ROOT/'manifests/model-validation.json').write_text(json.dumps(report,ensure_ascii=False,indent=2)+'\n')
     print(json.dumps(report,ensure_ascii=False,indent=2))
 

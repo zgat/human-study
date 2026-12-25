@@ -2,28 +2,28 @@
   "schemaVersion": 1,
   "generator": {
     "path": "tools/content/build_fascia.py",
-    "sha256": "e797fc68dc65757fb08585c6dc118356470a6034ab4f54f9b23c0a76650cc522"
+    "sha256": "219177f07f8619b2a08d16d3ea09ccbc9a583403e5a120253068fe9cb20f5828"
   },
   "reproduceCommand": "python3 tools/content/build_fascia.py",
   "purposeZh": "核验筋膜关系示意的真实网格表面来源与双档坐标一致性，不是医学审校。",
   "inputs": [
     {
       "path": "app/src/main/assets/models/body-standard.glb",
-      "sha256": "79ba3b1b6352abb4abba67e116eead3afcf0d37d5cd94bca830cd5390ebe6822"
+      "sha256": "338b6601aaeb922e882d08dcc88b8cc7d48010f7b8f601daac0fb31bf2596ba2"
     },
     {
       "path": "app/src/main/assets/models/body-low.glb",
-      "sha256": "6448babd3a0cdbb074e8b39223e02595555384ed03de4f936268a5e1c452a141"
+      "sha256": "e47d49041d4bb82146a3caac26f984e5f2b5d89d640a93dd2675a555ae484af1"
     },
     {
       "path": "app/src/main/assets/anatomy.json",
-      "sha256": "aa40b400792a59eeb17086c7e786c6bb8ffe7b68926654cb11fffb8dec1e15ab"
+      "sha256": "747a50c27da6cc9a0f30bcdf24b38aa155fcbf1062cb15f3eeb6bce589f74f22"
     }
   ],
   "outputs": [
     {
       "path": "app/src/main/assets/content/fascia.json",
-      "sha256": "fb5ce8a19b93330fefee34737dfbb92116dbf6ce3da2fcae7cc8c1131aa8d635"
+      "sha256": "d4d918e17f86e8f9b3bade6426ad08400d107cb362a18571609adadb5a6f158d"
     }
   ],
   "connections": 7,
@@ -37,7 +37,8 @@
   "geometryIdentity": {
     "first20TargetsSha256": "74c6f5815efde579b8da949352ddfd9814675fb2807327969069a122512ecbc3",
     "all38TargetsSha256": "d23178b5b1df53d59c6d14e6bdcbfdf71a6f7159f3c0f20f399c4aaa6679a6e2",
-    "all48PathsSha256": "122c6ef09fac63a3ff24fe5a3e4f2084f89aaf8312f774ccb651a2699643b7f9"
+    "all48PathsSha256": "f78e1d986136e290b64fca8dd968f69b3b3056b529b9a588458a626e8c7d314f",
+    "all48PathBindingsSha256": "d07e7de37212bb0586bb83f0ccaea94a6650eea29313444716f62f99787830ab"
   },
   "routedPaths": [
     "ld-tlf-right",
@@ -4772,7 +4773,7 @@
       "sampleIndex": 7,
       "nodeName": "FJ1397M",
       "standardReconstructionErrorM": 4.104592734805887e-11,
-      "distanceToLowSurfaceM": 1.7551094099065687e-12
+      "distanceToLowSurfaceM": 1.7533156149224337e-12
     },
     {
       "pathId": "context-calf-left",
@@ -4780,7 +4781,7 @@
       "sampleIndex": 8,
       "nodeName": "FJ1397M",
       "standardReconstructionErrorM": 4.415253941781908e-11,
-      "distanceToLowSurfaceM": 2.076854545035226e-05
+      "distanceToLowSurfaceM": 2.0802562283023465e-05
     },
     {
       "pathId": "context-calf-left",
@@ -4788,7 +4789,7 @@
       "sampleIndex": 9,
       "nodeName": "FJ1397M",
       "standardReconstructionErrorM": 6.442278886131384e-11,
-      "distanceToLowSurfaceM": 7.168480706882571e-05
+      "distanceToLowSurfaceM": 7.154782205165885e-05
     },
     {
       "pathId": "context-calf-left",
@@ -4796,7 +4797,7 @@
       "sampleIndex": 10,
       "nodeName": "FJ1397M",
       "standardReconstructionErrorM": 5.608523290557435e-11,
-      "distanceToLowSurfaceM": 0.0001908552271631851
+      "distanceToLowSurfaceM": 0.00018213792918122588
     },
     {
       "pathId": "context-calf-left",
@@ -4804,7 +4805,7 @@
       "sampleIndex": 11,
       "nodeName": "FJ1397M",
       "standardReconstructionErrorM": 4.746155448905172e-11,
-      "distanceToLowSurfaceM": 0.00024305447268890934
+      "distanceToLowSurfaceM": 0.00021813382622043362
     },
     {
       "pathId": "context-calf-left",
@@ -4812,7 +4813,7 @@
       "sampleIndex": 12,
       "nodeName": "FJ1397M",
       "standardReconstructionErrorM": 1.73399834271788e-11,
-      "distanceToLowSurfaceM": 0.00029525380406989697
+      "distanceToLowSurfaceM": 0.000254129807375918
     },
     {
       "pathId": "context-calf-left",
@@ -4820,7 +4821,7 @@
       "sampleIndex": 13,
       "nodeName": "FJ1397M",
       "standardReconstructionErrorM": 2.314868294931967e-11,
-      "distanceToLowSurfaceM": 0.00034745313545087226
+      "distanceToLowSurfaceM": 0.0002901257885313929
     },
     {
       "pathId": "context-calf-left",
@@ -4828,7 +4829,7 @@
       "sampleIndex": 14,
       "nodeName": "FJ1397M",
       "standardReconstructionErrorM": 5.438895858878961e-11,
-      "distanceToLowSurfaceM": 0.0003996524668318599
+      "distanceToLowSurfaceM": 0.00032612176968687664
     },
     {
       "pathId": "context-calf-left",
@@ -4836,7 +4837,7 @@
       "sampleIndex": 15,
       "nodeName": "FJ1397M",
       "standardReconstructionErrorM": 2.6817749761332047e-11,
-      "distanceToLowSurfaceM": 0.00020343212962492267
+      "distanceToLowSurfaceM": 0.00012068186025936829
     },
     {
       "pathId": "context-calf-left",
@@ -4844,7 +4845,7 @@
       "sampleIndex": 16,
       "nodeName": "FJ1397M",
       "standardReconstructionErrorM": 7.001656539892739e-11,
-      "distanceToLowSurfaceM": 7.211828376414806e-06
+      "distanceToLowSurfaceM": 8.475800992519388e-05
     },
     {
       "pathId": "context-calf-left",
@@ -4852,7 +4853,7 @@
       "sampleIndex": 17,
       "nodeName": "FJ1397M",
       "standardReconstructionErrorM": 3.011839612826191e-11,
-      "distanceToLowSurfaceM": 0.00010966851242716405
+      "distanceToLowSurfaceM": 0.00021610496307287633
     },
     {
       "pathId": "context-calf-left",
@@ -4860,7 +4861,7 @@
       "sampleIndex": 18,
       "nodeName": "FJ1397M",
       "standardReconstructionErrorM": 6.156903425007093e-11,
-      "distanceToLowSurfaceM": 0.00022654890312758444
+      "distanceToLowSurfaceM": 0.00034745196109389146
     },
     {
       "pathId": "context-calf-left",
@@ -4868,7 +4869,7 @@
       "sampleIndex": 19,
       "nodeName": "FJ1397M",
       "standardReconstructionErrorM": 4.036689261166143e-11,
-      "distanceToLowSurfaceM": 0.0003434292574350462
+      "distanceToLowSurfaceM": 0.00047879892744120435
     },
     {
       "pathId": "context-calf-left",
@@ -4876,7 +4877,7 @@
       "sampleIndex": 20,
       "nodeName": "FJ1397M",
       "standardReconstructionErrorM": 5.857046133848359e-11,
-      "distanceToLowSurfaceM": 0.00046030968409390533
+      "distanceToLowSurfaceM": 0.0006101459647051649
     },
     {
       "pathId": "context-calf-left",
@@ -4884,7 +4885,7 @@
       "sampleIndex": 21,
       "nodeName": "FJ1397M",
       "standardReconstructionErrorM": 6.253547244489606e-11,
-      "distanceToLowSurfaceM": 0.00010895125755419608
+      "distanceToLowSurfaceM": 0.00021430416983050208
     },
     {
       "pathId": "context-calf-left",
@@ -4892,7 +4893,7 @@
       "sampleIndex": 22,
       "nodeName": "FJ1397M",
       "standardReconstructionErrorM": 3.4338049993967624e-11,
-      "distanceToLowSurfaceM": 0.00016430648619402747
+      "distanceToLowSurfaceM": 0.00012310468586820253
     },
     {
       "pathId": "context-calf-left",
@@ -4900,7 +4901,7 @@
       "sampleIndex": 23,
       "nodeName": "FJ1397M",
       "standardReconstructionErrorM": 5.3988573482162735e-11,
-      "distanceToLowSurfaceM": 0.0002734687161404995
+      "distanceToLowSurfaceM": 0.00027340650453257156
     },
     {
       "pathId": "context-calf-left",
@@ -4908,7 +4909,7 @@
       "sampleIndex": 24,
       "nodeName": "FJ1397M",
       "standardReconstructionErrorM": 5.2839140267169195e-11,
-      "distanceToLowSurfaceM": 0.00010826348960417144
+      "distanceToLowSurfaceM": 0.00010804117148053883
     },
     {
       "pathId": "context-calf-left",
@@ -4916,7 +4917,7 @@
       "sampleIndex": 25,
       "nodeName": "FJ1397M",
       "standardReconstructionErrorM": 3.85286784594981e-11,
-      "distanceToLowSurfaceM": 5.6941698120560725e-05
+      "distanceToLowSurfaceM": 5.732412276831403e-05
     },
     {
       "pathId": "context-calf-left",
@@ -4924,7 +4925,7 @@
       "sampleIndex": 26,
       "nodeName": "FJ1397M",
       "standardReconstructionErrorM": 5.305398077998932e-11,
-      "distanceToLowSurfaceM": 5.9783261058135714e-05
+      "distanceToLowSurfaceM": 6.016759646534284e-05
     },
     {
       "pathId": "context-calf-left",
@@ -4932,7 +4933,7 @@
       "sampleIndex": 27,
       "nodeName": "FJ1397M",
       "standardReconstructionErrorM": 4.6238048256435436e-11,
-      "distanceToLowSurfaceM": 0.0002400058024002426
+      "distanceToLowSurfaceM": 0.000253696602909401
     },
     {
       "pathId": "context-calf-left",
@@ -4940,7 +4941,7 @@
       "sampleIndex": 28,
       "nodeName": "FJ1397M",
       "standardReconstructionErrorM": 5.51835583826298e-11,
-      "distanceToLowSurfaceM": 0.000749074900824212
+      "distanceToLowSurfaceM": 0.0007843487499002881
     },
     {
       "pathId": "context-calf-left",
@@ -4948,7 +4949,7 @@
       "sampleIndex": 29,
       "nodeName": "FJ1397M",
       "standardReconstructionErrorM": 5.6323876237308916e-11,
-      "distanceToLowSurfaceM": 0.0012581439672373492
+      "distanceToLowSurfaceM": 0.0013150008650224306
     },
     {
       "pathId": "context-calf-left",
@@ -4956,7 +4957,7 @@
       "sampleIndex": 30,
       "nodeName": "FJ1397M",
       "standardReconstructionErrorM": 4.1050033613228224e-11,
-      "distanceToLowSurfaceM": 0.0017672130656613237
+      "distanceToLowSurfaceM": 0.0018456530120133235
     },
     {
       "pathId": "context-calf-left",
@@ -4964,7 +4965,7 @@
       "sampleIndex": 31,
       "nodeName": "FJ1397M",
       "standardReconstructionErrorM": 6.310029640706814e-11,
-      "distanceToLowSurfaceM": 0.0018688806466442246
+      "distanceToLowSurfaceM": 0.0019671741311673074
     },
     {
       "pathId": "context-calf-left",
@@ -4972,7 +4973,7 @@
       "sampleIndex": 32,
       "nodeName": "FJ1397M",
       "standardReconstructionErrorM": 1.97695912216248e-11,
-      "distanceToLowSurfaceM": 0.0019705480909939827
+      "distanceToLowSurfaceM": 0.0020886951135092166
     },
     {
       "pathId": "context-calf-left",
@@ -4980,7 +4981,7 @@
       "sampleIndex": 33,
       "nodeName": "FJ1397M",
       "standardReconstructionErrorM": 6.926433244049991e-11,
-      "distanceToLowSurfaceM": 0.0020722155458075936
+      "distanceToLowSurfaceM": 0.0022102161066224865
     },
     {
       "pathId": "context-calf-left",
@@ -4988,7 +4989,7 @@
       "sampleIndex": 34,
       "nodeName": "FJ1397M",
       "standardReconstructionErrorM": 3.981880191827224e-11,
-      "distanceToLowSurfaceM": 0.0020230711359075495
+      "distanceToLowSurfaceM": 0.0021816324409488536
     },
     {
       "pathId": "context-calf-left",
@@ -4996,7 +4997,7 @@
       "sampleIndex": 35,
       "nodeName": "FJ1397M",
       "standardReconstructionErrorM": 5.0934818570960734e-11,
-      "distanceToLowSurfaceM": 0.0019739265998382064
+      "distanceToLowSurfaceM": 0.0021530486492344967
     },
     {
       "pathId": "context-calf-left",
@@ -5004,7 +5005,7 @@
       "sampleIndex": 36,
       "nodeName": "FJ1397M",
       "standardReconstructionErrorM": 3.830255612732895e-11,
-      "distanceToLowSurfaceM": 0.001924782106243555
+      "distanceToLowSurfaceM": 0.002124464900160245
     },
     {
       "pathId": "context-calf-left",
@@ -5012,7 +5013,7 @@
       "sampleIndex": 37,
       "nodeName": "FJ1397M",
       "standardReconstructionErrorM": 4.8276544430020506e-11,
-      "distanceToLowSurfaceM": 0.00114153695567874
+      "distanceToLowSurfaceM": 0.001352741216660732
     },
     {
       "pathId": "context-calf-left",
@@ -5020,7 +5021,7 @@
       "sampleIndex": 38,
       "nodeName": "FJ1397M",
       "standardReconstructionErrorM": 5.801082318070761e-11,
-      "distanceToLowSurfaceM": 0.00020889402675845
+      "distanceToLowSurfaceM": 0.0004283188068554436
     },
     {
       "pathId": "context-calf-left",
@@ -5028,7 +5029,7 @@
       "sampleIndex": 39,
       "nodeName": "FJ1397M",
       "standardReconstructionErrorM": 5.5245149659611044e-11,
-      "distanceToLowSurfaceM": 0.00047378650292605434
+      "distanceToLowSurfaceM": 0.0002972688987041827
     },
     {
       "pathId": "context-calf-left",
@@ -5036,7 +5037,7 @@
       "sampleIndex": 40,
       "nodeName": "FJ1397M",
       "standardReconstructionErrorM": 5.508601101604635e-11,
-      "distanceToLowSurfaceM": 0.00010833241586771419
+      "distanceToLowSurfaceM": 5.028643170871353e-05
     },
     {
       "pathId": "context-calf-left",
@@ -5044,7 +5045,7 @@
       "sampleIndex": 41,
       "nodeName": "FJ1397M",
       "standardReconstructionErrorM": 6.630108061339548e-11,
-      "distanceToLowSurfaceM": 5.416618053802762e-05
+      "distanceToLowSurfaceM": 2.5143243449523158e-05
     },
     {
       "pathId": "context-calf-left",
@@ -5052,7 +5053,7 @@
       "sampleIndex": 42,
       "nodeName": "FJ1397M",
       "standardReconstructionErrorM": 5.2358285375754606e-11,
-      "distanceToLowSurfaceM": 2.996327726917235e-11
+      "distanceToLowSurfaceM": 2.9110850185673836e-11
     },
     {
       "pathId": "context-calf-left",

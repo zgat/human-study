@@ -21,12 +21,12 @@
   ],
   "source": {
     "path": "tools/assets/eye.mat",
-    "sha256": "711427f28306eb8b332196010c8a7b36abb4ace5c43d6f8db5cf1f89307d42ee"
+    "sha256": "264b5869c69966cb4dbee83aed4fc0c7eb2598bc14cb5fd8bc755a152411db8e"
   },
   "output": {
     "path": "app/src/main/assets/materials/eye.filamat",
-    "bytes": 17851,
-    "sha256": "7dd2be6448352a2a8921e8391715f7365f6350079342e7fc3d261f2957a9621e"
+    "bytes": 18508,
+    "sha256": "5918ef520394ae041545ceef900fe3a5f836c3acf0ff2ce5dca60553f290adf4"
   },
   "coordinates": {
     "units": "metres",
@@ -39,6 +39,6 @@
   ],
   "behaviorZh": "皮肤可见且同侧角膜、虹膜和巩膜完整时，按原模型虹膜中心显示眼白、棕色虹膜、瞳孔和高光。半身透视沿用正中矢状面裁切。",
   "limitationsZh": [
-    "外观用于体表辨识，瞳孔和反光由材质模拟，未加入独立解剖部件。"
+    "外观用于体表辨识。体表着色器在睑缘内侧延伸眼白，解剖网格和锚点不变。"
   ]
 }

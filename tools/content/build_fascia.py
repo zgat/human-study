@@ -276,7 +276,14 @@ def geometry_identity(connections):
            {'sourceGeometrySamples':[geom(g) for g in p['sourceGeometrySamples']]}
            for c in connections for p in c['paths']]
     def sha(rows):return hashlib.sha256(json.dumps(rows,sort_keys=True,separators=(',',':')).encode()).hexdigest()
-    return {'first20TargetsSha256':sha(targets[:20]),'all38TargetsSha256':sha(targets),'all48PathsSha256':sha(paths)}
+    # An unrelated vertex move changes the whole mesh digest. Track positions,
+    # normals, triangle references and weights separately from that digest.
+    result={'first20TargetsSha256':sha(targets[:20]),'all38TargetsSha256':sha(targets),'all48PathsSha256':sha(paths)}
+    for path in paths:
+        for source in path['sourceGeometrySamples']:
+            del source['meshGeometrySha256']
+    result['all48PathBindingsSha256']=sha(paths)
+    return result
 
 
 def validate_evidence(connections):
@@ -396,10 +403,18 @@ def tighten_surface_corridor(mesh,walk):
         'maximumOffSurfaceDisplacementM':0.}
 
 
+# Triangles carrying the 0.5.11 calf guides. Fitting the medial edge changes
+# bounding-box seeds and the shortest graph path, even on an unchanged strip.
+CALF_GUIDES = {
+    'FJ1397': [205,196,173,174,155,135,70,54,44,31,10,15,6,2],
+    'FJ1397M': [322,306,292,264,176,225,220,195,141,140,117,88,60,40,30,25,10],
+}
+
+
 def surface_context(model,key,pid,side,start,end,rule):
     """Walk connected, genuine triangles; samples remain real surface barycentres.
 
-    This shortest surface walk is a display aid for tissue extent, NOT a reconstruction
+    This connected surface walk is a display aid for tissue extent, NOT a reconstruction
     of fibre orientation. Exact-position edge keys bridge GLB normal seams without
     welding nearby distinct vertices or crossing disconnected anatomical surfaces.
     """
@@ -423,19 +438,24 @@ def surface_context(model,key,pid,side,start,end,rule):
     requested_first=first
     if first not in component:
         first=min(component,key=lambda index:norm(sub(mesh['centers'][index],start['position'])))
-    queue=[(0.,first)]; distances={first:0.};previous={}
-    while queue:
-        distance,current=heapq.heappop(queue)
-        if distance!=distances[current]:continue
-        if current==last:break
-        for other in sorted(mesh['neighbors'][current]):
-            candidate=distance+norm(sub(mesh['centers'][current],mesh['centers'][other]))
-            if candidate<distances.get(other,float('inf')):
-                distances[other]=candidate;previous[other]=current;heapq.heappush(queue,(candidate,other))
-    if last not in distances:raise ValueError(f'Disconnected context endpoints: {key}/{pid}')
-    walk=[last]
-    while walk[-1]!=first:walk.append(previous[walk[-1]])
-    walk.reverse()
+    if key in CALF_GUIDES:
+        walk=CALF_GUIDES[key]
+        assert (first,last)==(walk[0],walk[-1])
+        assert all(b in mesh['neighbors'][a] for a,b in zip(walk,walk[1:]))
+    else:
+        queue=[(0.,first)]; distances={first:0.};previous={}
+        while queue:
+            distance,current=heapq.heappop(queue)
+            if distance!=distances[current]:continue
+            if current==last:break
+            for other in sorted(mesh['neighbors'][current]):
+                candidate=distance+norm(sub(mesh['centers'][current],mesh['centers'][other]))
+                if candidate<distances.get(other,float('inf')):
+                    distances[other]=candidate;previous[other]=current;heapq.heappush(queue,(candidate,other))
+        if last not in distances:raise ValueError(f'Disconnected context endpoints: {key}/{pid}')
+        walk=[last]
+        while walk[-1]!=first:walk.append(previous[walk[-1]])
+        walk.reverse()
     edges,parameters,optimization=tighten_surface_corridor(mesh,walk)
     # Tighten a string through shared edges, with its ends fixed at the same actual
     # face centres. Every segment remains inside a common real triangle. No free
@@ -469,7 +489,7 @@ def surface_context(model,key,pid,side,start,end,rule):
         'startResolutionShiftM':norm(sub(mesh['centers'][first],mesh['centers'][requested_first])),
         'endpointPolicyZh':'保持末端参考面；近端范围候选若位于另一独立肌束或薄片，只在末端所属真实连通曲面内重新取最近面，不跨缺口补线。',
         'surfaceWalkTriangleCount':len(walk),'sampleSpacingPolicyZh':'固定真实起止面中心，在相邻三角面共有边内约束收紧折线路径，再在每个真实三角面内以重心坐标细分至最多8毫米间隔；不使用自由样条，不跨曲面或缺口平滑。',
-        'descriptionZh':'涉及组织的范围参考段，采样点来自真实网格表面；表面最短走向只用于看清位置及范围，不代表纤维方向、精确附着范围、整条筋膜链或实测受力路径。'}
+        'descriptionZh':'涉及组织的范围参考段，采样点来自真实网格表面；沿表面的示意走向只用于看清位置及范围，不代表纤维方向、精确附着范围、整条筋膜链或实测受力路径。'}
 
 
 def context_between_seeds(model,key,pid,side,start_fractions,end_fractions,rule):
@@ -593,8 +613,10 @@ def add_context_paths(model,connections):
             (.82 if other=='right' else .18,.90,.12),(.35 if other=='right' else .65,.10,.12),
             '对侧臀大肌后表面的上部至下部范围参考；不延伸成完整后功能线。'))
         heel=byid['achilles-calcaneal-region-plantar-aponeurosis']; targets={t['id']:t for t in heel['targets']}
-        calf=ids['calf'];heel['paths'].append(context_between_seeds(model,calf,f'context-calf-{side}',side,
-            (.5,.92,.08),(.5,.06,.08),'腓肠肌内侧头后表面近端至远端的组织范围参考；不表示力线方向。'))
+        calf=ids['calf']
+        guide=CALF_GUIDES[calf]
+        heel['paths'].append(surface_context(model,calf,f'context-calf-{side}',side,
+            sample(model,calf,guide[0]),sample(model,calf,guide[-1]),'腓肠肌内侧头后表面近端至远端的组织范围参考；不表示力线方向。'))
         at=model.mesh(ids['at'])
         heel['paths'].append(surface_context(model,ids['at'],f'context-achilles-{side}',side,
             pick(model,ids['at'],seed(at,.5,.94,.15)),targets[f'heel-{side}-at'],
@@ -807,7 +829,8 @@ def main():
     preserved=geometry_identity(connections)
     assert preserved=={'first20TargetsSha256':'74c6f5815efde579b8da949352ddfd9814675fb2807327969069a122512ecbc3',
         'all38TargetsSha256':'d23178b5b1df53d59c6d14e6bdcbfdf71a6f7159f3c0f20f399c4aaa6679a6e2',
-        'all48PathsSha256':'122c6ef09fac63a3ff24fe5a3e4f2084f89aaf8312f774ccb651a2699643b7f9'},'Registered local geometry changed'
+        'all48PathsSha256':'f78e1d986136e290b64fca8dd968f69b3b3056b529b9a588458a626e8c7d314f',
+        'all48PathBindingsSha256':'d07e7de37212bb0586bb83f0ccaea94a6650eea29313444716f62f99787830ab'},'Registered local geometry changed'
     document={'schemaVersion':3,'modelId':anatomy['modelId'],'sex':'male',
         'displayPolicy':{'lineKind':'unoriented_connection_schematic','forceVectors':False,'forceMagnitudes':False,
             'targetMeaningZh':'连接参考区：真实模型局部表面上的教学参照，不是触发点、治疗点或个体病灶。',

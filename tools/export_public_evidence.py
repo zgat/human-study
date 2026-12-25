@@ -23,7 +23,7 @@ PUBLIC_MANIFESTS = (
     "model-connective-supplement.json", "model-fascia-expansion.json", "model-landmarks.json", "model-muscle-content.json",
     "model-muscle-fix.json", "model-muscle-simplification.json", "model-muscle-topology.json",
     "model-skin-occlusion.json", "model-supplement.json", "model-taxonomy.json",
-    "model-registration.json", "model-tissue-occlusion.json",
+    "model-registration.json", "model-surface-fit.json", "model-tissue-occlusion.json", "lip-material.json",
     "model-trapezius-fix.json", "model-validation.json", "route-rendering.json",
 )
 GENERATED_FILES = {"test-summary.json", "build-evidence.json", "delivery-evidence.json"}

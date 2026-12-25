@@ -41,6 +41,58 @@ def winding(triangles, position):
 
 
 class SpatialIntegrityTest(unittest.TestCase):
+    def test_superficial_sheets_between_skin_and_muscle_at_contact_sites(self):
+        # Fixed rays through prior visible intersections. These check local depth
+        # order only; an uncovered anatomical opening is not a failed fit.
+        sites = [
+            ('crural fascia', 108, 358, 1), ('fascia lata', 45, 573, 1),
+            ('brachial fascia', 188, 1248, -1), ('antebrachial fascia', 263, 1038, 1),
+            ('deltoid fascia', 170, 1398, 1), ('pectoral fascia', 113, 1238, 1),
+            ('investing abdominal fascia', 133, 1171, 1), ('dorsal fascia of hand', 288, 825, -1),
+            ('crural fascia', 43, 402, 1), ('fascia lata', 21, 530, 1), ('crural fascia', 37, 257, -1),
+            ('crural fascia', 87, 115, 1), ('superior extensor retinaculum of ankle', 95, 118, 1),
+            ('inferior extensor retinaculum of ankle', 94, 103, 1),
+            ('extensor retinaculum of wrist', 276, 900, -1), ('dorsal fascia of hand', 263, 788, -1),
+            # From above, limit the ray to the foot to exclude the leg.
+            ('crural fascia', 118, 137, 'top')
+        ]
+        parts = read('anatomy.json')['structures']
+        names = {p['nameEn']: p['id'] for p in parts}
+        linked = {k for c in read('content/fascia.json')['connections'] for k in c['structureIds']}
+        for quality in ('standard', 'low'):
+            model = Model(ASSETS / f'models/body-{quality}.glb')
+            cache = {}
+            def depth(key, x, y, sign):
+                if key not in cache:
+                    mesh = model.mesh(key)
+                    cache[key] = np.asarray(mesh['vertices'])[mesh['faces']]*1000
+                tris = cache[key]
+                axis = 2 if sign == 'top' else 1
+                use = ((tris[:, :, 0].min(axis=1) <= x) & (tris[:, :, 0].max(axis=1) >= x)
+                       & (tris[:, :, axis].min(axis=1) <= y) & (tris[:, :, axis].max(axis=1) >= y))
+                if sign == 'top':
+                    use &= tris[:, :, 1].max(axis=1) < 106
+                    hits = crossings(tris[use], np.array([x, 0., y]), np.array([0., 1., 0.]))
+                else:
+                    hits = crossings(tris[use], np.array([x, y, 0.]), np.array([0., 0., sign]))
+                return max(hits, default=-np.inf)
+            for side, sx in [('left', 1), ('right', -1)]:
+                for name, lateral, y, sign in sites:
+                    key = names[side+' '+name]
+                    self.assertNotIn(key, linked)
+                    x = lateral*sx
+                    axis = 2 if sign == 'top' else 1
+                    with self.subTest(quality=quality, side=side, sheet=name, ray=(x, y, sign)):
+                        inner = max(depth(p['id'], x, y, sign) for p in parts
+                                    if p['system'] in ('muscle', 'bone')
+                                    and p['bounds']['min'][0]*1000 <= x <= p['bounds']['max'][0]*1000
+                                    and p['bounds']['min'][axis]*1000 <= y <= p['bounds']['max'][axis]*1000)
+                        outer = depth('FJ2810', x, y, sign)
+                        sheet = depth(key, x, y, sign)
+                        self.assertTrue(np.isfinite([inner, sheet, outer]).all())
+                        self.assertLess(inner, sheet)
+                        self.assertLess(sheet, outer)
+
     def test_point_bindings_and_sacral_coverage(self):
         points = {p['id']: p for p in read('content/acupoints.json')['points']}
         instances = [i for p in points.values() for i in p['instances']]
